@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c2e25">
+<title>Сад слов</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Montserrat:wght@500;600&family=Prata&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a241d;--card:#12382e;--ink:#f3ebdc;--mut:#b9b39c;--line:#2c5446;--bad:#ff9c8c;--em:#0c2e25;--gold:#f4ca84;--sand:#debd92;--se:Prata,"Playfair Display",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 "Avenir Next",Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#app{min-height:100dvh;display:flex;flex-direction:column;background:linear-gradient(#154438,#0c2e25 320px,var(--bg) 900px)}
+.w{width:100%;max-width:600px;margin:0 auto;padding:0 18px}
+header{padding-top:calc(8px + env(safe-area-inset-top))}nav{display:flex;align-items:center;min-height:46px}nav .lang{margin-left:auto}
+h1{font:400 30px/1.15 var(--se);margin:4px 0}h2{font:400 23px/1.25 var(--se);margin:0;text-wrap:balance}p{margin:0}small,.mut{font-size:15px;color:var(--mut)}
+button{font:inherit;font-weight:600;font-size:16px;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;min-height:54px;padding:10px 18px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}button.go{background:var(--gold);color:#241a0e;border-color:transparent}button.no{color:var(--bad);border-color:var(--bad)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+nav button,.tx{background:none;border:0;border-radius:0;min-height:44px;padding:8px 10px;font-size:15px;color:#ffffffb8}.lang [aria-pressed=true]{color:#fff;box-shadow:inset 0 -2px var(--gold)}
+.a{font-family:Amiri,"Geeza Pro",serif;font-weight:400;direction:rtl;unicode-bidi:isolate;line-height:1.7}.a b{color:var(--gold);font-weight:inherit}
+main{flex:1;display:flex;flex-direction:column}main>.w{flex:1;display:flex;flex-direction:column;padding-block:14px calc(18px + env(safe-area-inset-bottom));gap:10px}
+.ch{display:flex;flex-wrap:wrap;gap:8px}.ch button{flex:1 1 auto;min-height:46px;padding:6px 12px;font-size:15px;border-radius:999px;background:#ffffff0d}
+.wt{position:sticky;bottom:0;margin:0 -18px calc(-18px - env(safe-area-inset-bottom));padding:22px 18px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 34%);z-index:3}.wt button{width:100%;min-height:68px;border-radius:18px;display:grid;font:400 21px/1.25 var(--se)}.wt small{font:500 14px/1.3 "Avenir Next",Montserrat,system-ui,sans-serif;color:inherit}.wt button:disabled{opacity:1;background:var(--card);border-color:var(--line);color:var(--ink)}
+.rw{position:relative;margin:0 -18px}.rw svg{display:block;width:100%;overflow:visible}.rw+.rw svg{overflow:hidden}.rw button{position:absolute;bottom:0;top:0;background:none;border:0;padding:0;display:grid;align-content:end;justify-items:center;line-height:1.2;border-radius:18px}.rw .a{font-size:25px;line-height:1.15}.rw button{padding-bottom:4px}.rw small{font-size:14px;color:#e9e0cdd9}.rw .br{top:auto;bottom:34px;height:56px;min-height:44px;z-index:1}
+.lf{transform-box:fill-box}.new .lf{animation:lf .7s cubic-bezier(.2,1.3,.4,1) both}@keyframes lf{from{transform:scale(0)}}.sp{animation:sp .9s both}@keyframes sp{from{stroke-dashoffset:120}}
+.pc{display:flex;align-items:center;gap:6px;margin-top:12px}.pc span{flex:1;font-size:15px;color:var(--mut)}.pc button{min-height:44px;min-width:50px;padding:6px}.pc [aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
+.tr{position:relative;width:340px;height:336px;margin:0 auto;align-self:center;max-width:none}.tr svg{position:absolute;inset:0;overflow:visible}.tr button{position:absolute;transform:translate(-50%,-50%);width:110px;min-height:70px;padding:2px 4px 6px;border-radius:62% 14% 62% 14%;display:grid;place-content:center;justify-items:center;border-width:1.5px}.tr button:nth-of-type(even){border-radius:14% 62% 14% 62%}.tr .a{font-size:25px;line-height:1.55;white-space:nowrap}.tr button small{font-size:13px;line-height:1.1;color:inherit}
+.tr .s0{background:#123329;border-style:dashed;border-color:#5f8c7a}.tr .s1{background:#123329;border-color:#9fcf8a}.tr .s2{background:#2d6a43;border-color:#9fcf8a}.tr .s3{background:#1f6e50;border-color:#6fc49b}.tr .s4{background:#5b4517;border-color:var(--gold);box-shadow:0 0 18px #f4ca8455}.tr .dry{background:#4a4a2e;border-color:#a89a55;border-style:dashed;box-shadow:none}.tr .dry::after{content:"💧";position:absolute;top:-8px;left:-2px;font-size:17px}.tr [aria-pressed=true]{outline:2px solid #fff;outline-offset:2px}
+.rt{text-align:center}.rt .a{font-size:38px;line-height:1.3;color:var(--gold);letter-spacing:.12em}
+.c{flex:1;min-height:260px;display:grid;align-content:center;justify-items:center;gap:6px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px;animation:in .25s}.c.sm{flex:none;min-height:0}
+.c>.a{font-size:clamp(54px,17vw,78px);line-height:1.5}.c.sm>.a{font-size:44px}.c h2{font-size:26px}.pl{font-size:27px;color:var(--mut)}.tag{font-size:15px;color:var(--sand);min-height:22px;margin-bottom:10px}.tag .a{font-size:24px;line-height:1.2;color:var(--gold)}.gl{width:74px;height:74px;overflow:visible}
+.op{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);width:min(100%,280px);color:var(--mut);font-size:16px}.op .a{font-size:28px;color:var(--ink)}
+.act{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px}.st{display:grid;gap:8px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1;grid-auto-rows:minmax(84px,1fr)}.g button{display:grid;place-content:center;justify-items:center;padding:4px 8px;font-size:15px}.g .a{font-size:32px;line-height:1.5}
+.g [aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold)}.g .x{border-color:var(--bad);box-shadow:inset 0 0 0 2px var(--bad)}.g .y:disabled{opacity:.6;background:#1f6e50;border-color:#6fc49b}
+.bad{color:var(--bad);font-weight:600}.msg{min-height:26px;text-align:center}.msg .a{font-size:24px;line-height:1.1}
+.wd{font-size:50px;min-height:1.7em}.lt{display:flex;flex-wrap:wrap;justify-content:center;direction:rtl;gap:8px}.lt button{min-width:60px;min-height:66px;padding:0 10px}.lt .a{font-size:34px}
+.li{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-size:15px}.li span:last-child{text-align:end}.li b{font-size:20px}#tm{font:400 26px/1 var(--se);color:var(--gold)}.sw{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}.li~.c{animation:none}.an{min-height:76px;line-height:1.25}.big{font:400 88px/1 var(--se);color:var(--gold)}
+.r{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding:6px 2px;text-align:start}.r .a{font-size:30px}.r svg{width:34px;height:34px;overflow:visible}
+.e{margin:auto;width:100%;text-align:center;display:grid;gap:12px;justify-items:center}.e>button{min-width:220px}.e .r{width:100%}
+.bar{height:5px;border-radius:5px;overflow:hidden;background:#ffffff26;margin-top:8px}.bar i{display:block;height:100%;background:var(--gold);transition:width .4s}
+.rs{align-self:center}.sn .a{font-size:clamp(30px,9vw,40px);line-height:1.8}.sn u{text-decoration-color:var(--gold);text-underline-offset:8px}.op4 .a{font-size:27px}.sr{display:grid;gap:2px;border-bottom:1px solid var(--line);padding:8px 2px}.sr .a{font-size:29px;line-height:1.6;text-align:right}.wy{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px 0 0;padding:0}.wy li{font-size:14px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}.wy .d{color:#9fcf8a}.wy .n{border-color:var(--gold);color:var(--gold)}@keyframes in{from{opacity:0;transform:translateY(8px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lawn" x2="0" y2="1"><stop offset="0" stop-color="#0d3129"/><stop offset=".3" stop-color="#19503e"/><stop offset=".75" stop-color="#2f7350"/><stop offset="1" stop-color="#4b8d58"/></linearGradient><linearGradient id="wat" x2="0" y2="1"><stop offset="0" stop-color="#3c929c"/><stop offset="1" stop-color="#a9e0de"/></linearGradient><radialGradient id="shd"><stop offset="0" stop-color="#03140f" stop-opacity=".75"/><stop offset=".6" stop-color="#03140f" stop-opacity=".35"/><stop offset="1" stop-color="#03140f" stop-opacity="0"/></radialGradient><radialGradient id="pool"><stop offset="0" stop-color="#cfe08e" stop-opacity=".42"/><stop offset=".55" stop-color="#9cc877" stop-opacity=".16"/><stop offset="1" stop-color="#9cc877" stop-opacity="0"/></radialGradient><linearGradient id="vig"><stop offset="0" stop-color="#04170f" stop-opacity=".55"/><stop offset=".22" stop-color="#04170f" stop-opacity="0"/><stop offset=".78" stop-color="#04170f" stop-opacity="0"/><stop offset="1" stop-color="#04170f" stop-opacity=".55"/></linearGradient><linearGradient id="m1" x2="0" y2="1"><stop offset="0" stop-color="#5f8f8b"/><stop offset="1" stop-color="#c9b48c"/></linearGradient><linearGradient id="m2" x2="0" y2="1"><stop offset="0" stop-color="#3d7370"/><stop offset="1" stop-color="#8fa588"/></linearGradient><linearGradient id="m3" x2="0" y2="1"><stop offset="0" stop-color="#23554c"/><stop offset="1" stop-color="#4d8069"/></linearGradient><linearGradient id="pth" x2="0" y2="1"><stop offset="0" stop-color="#7d7158"/><stop offset="1" stop-color="#c5b08a"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#ffdf9c" stop-opacity=".55"/><stop offset="1" stop-color="#ffdf9c" stop-opacity="0"/></radialGradient><linearGradient id="sky" x2="0" y2="1"><stop offset="0" stop-color="#1d4a4a" stop-opacity="0"/><stop offset=".45" stop-color="#2f6664" stop-opacity=".9"/><stop offset=".78" stop-color="#a39a7c"/><stop offset="1" stop-color="#e9c48c"/></linearGradient></defs></svg><div id="app"></div>
+<script>
+// Корни: [буквы, смысл рус, узб, каз]. Общий смысл корня сформулирован для сада, в словаре его нет.
+const ROOTS={ktb:["ك ت ب","писать","yozish","жазу"],drs:["د ر س","учёба","o‘qish","оқу"],alm:["ع ل م","знание","bilim","білім"],fth:["ف ت ح","открывать","ochish","ашу"],dxl:["د خ ل","входить","kirish","кіру"],xrj:["خ ر ج","выходить","chiqish","шығу"],sdq:["ص د ق","правдивость","rostgo‘ylik","шыншылдық"],kdb:["ك ذ ب","ложь","yolg‘on","өтірік"],sal:["س أ ل","спрашивать","so‘rash","сұрау"],jwb:["ج و ب","отвечать","javob berish","жауап беру"]};
+// Слова из словаря владельца: [id, корень, слово, номера букв корня (с нуля, размечено вручную), мн., номера во мн., рус, узб, каз, стр/№]
+// Узбекский и казахский носитель не проверял. id не менять: по ним хранится прогресс.
+const WORDS=[
+[1,"ktb","كَتَبَ","012","","","написал","yozdi","жазды","7/12"],
+[2,"ktb","كِتَاب","013","كُتُب","012","книга","kitob","кітап","2/48"],
+[3,"ktb","مَكْتَب","123","مَكَاتِب","134","рабочий стол","yozuv stoli","жазу үстелі","34/31"],
+[4,"ktb","مَكْتَبَة","123","مَكْتَبَات","123","библиотека","kutubxona","кітапхана","52/36"],
+[5,"drs","دَرَسَ","012","","","учился","o‘qidi (ta’lim oldi)","оқыды (білім алды)","7/6"],
+[6,"drs","دَرْس","012","دُرُوس","013","урок","dars","сабақ","2/45"],
+[7,"drs","مَدْرَسَة","123","مَدَارِس","134","школа","maktab","мектеп","12/17"],
+[8,"drs","تَدْرِيس","124","","","преподавание","dars berish","сабақ беру","64/35"],
+[9,"alm","عَلِمَ","012","","","узнал, знал","bildi","білді","7/33"],
+[10,"alm","عِلْم","012","عُلُوم","013","наука","fan, ilm","ғылым","21/9"],
+[11,"alm","عَالِم","023","عُلَمَاء","012","учёный","olim","ғалым","21/10"],
+[12,"alm","تَعَلَّمَ","123","","","выучил, изучил","o‘rgandi","үйренді","7/7"],
+[13,"alm","مُعَلِّم","123","مُعَلِّمُون","123","учитель","o‘qituvchi","мұғалім","2/42"],
+[14,"fth","فَتَحَ","012","","","открыл","ochdi","ашты","37/3"],
+[15,"fth","مَفْتُوح","124","","","открытый","ochiq","ашық","6/32"],
+[16,"fth","مِفْتَاح","124","مَفَاتِيح","135","ключ","kalit","кілт","19/5"],
+[17,"dxl","دَخَلَ","012","","","вошёл","kirdi","кірді","48/25"],
+[18,"dxl","دُخُول","013","","","въезд, вступление","kirish","кіріс","21/70"],
+[19,"dxl","أَدْخَلَ","123","","","ввёл","kiritdi","кіргізді","48/26"],
+[20,"dxl","دَاخِلَ","023","","","внутри","ichida","ішінде","69/18"],
+[21,"xrj","خَرَجَ","012","","","вышел","chiqdi","шықты","49/58"],
+[22,"xrj","خُرُوج","013","","","выход, выезд","chiqish","шығыс","48/27"],
+[23,"xrj","أَخْرَجَ","123","","","вынул, вынес","chiqardi","шығарды","50/64"],
+[24,"xrj","خَارِجَ","023","","","снаружи","tashqarida","сыртында","69/17"],
+[25,"sdq","صِدْق","012","","","правда","rostlik","шындық","54/27"],
+[26,"sdq","صَادِق","023","","","честный","rostgo‘y","адал","46/33"],
+[27,"sdq","صَدِيق","013","أَصْدِقَاء","123","друг","do‘st","дос","1/22"],
+[28,"sdq","صَدَقَة","012","صَدَقَات","012","благотворительность","sadaqa","садақа","77/22"],
+[29,"kdb","كَذَبَ","012","","","солгал","yolg‘on gapirdi","өтірік айтты","54/29"],
+[30,"kdb","كَذِب","012","","","ложь","yolg‘on","өтірік","54/28"],
+[31,"kdb","كَاذِب","023","كَاذِبُونَ","023","лжец","yolg‘onchi","өтірікші","19/3"],
+[32,"sal","سَأَلَ","012","","","спросил","so‘radi","сұрады","9/8"],
+[33,"sal","سُؤَال","013","أَسْئِلَة","123","вопрос","savol","сұрақ","9/7"],
+[34,"sal","مَسْؤُولِيَّة","124","مَسْؤُولِيَّات","124","ответственность","mas’uliyat","жауапкершілік","55/59"],
+[35,"jwb","جَوَاب","013","أَجْوِبَة","123","ответ","javob","жауап","9/10"],
+[36,"jwb","أَجَابَ","123","","","ответил","javob berdi","жауап берді","9/11"],
+[37,"","كَبِير","013","كِبَار","013","большой","katta","үлкен","15/31"],
+[38,"","صَغِير","013","صِغَار","013","маленький","kichik","кішкентай","15/34"],
+[39,"","جَدِيد","013","جُدُد","012","новый","yangi","жаңа","15/56"],
+[40,"","قَدِيم","013","قُدَمَاء","012","старый (о вещи)","eski","ескі","15/57"],
+[41,"","سَهْل","012","","","лёгкий, простой","oson","оңай","15/46"],
+[42,"","صَعْب","012","","","сложный","qiyin","қиын","15/47"],
+[43,"","قَوِيّ","012","","","сильный","kuchli","күшті","69/23"],
+[44,"","ضَعِيف","013","","","слабый","kuchsiz","әлсіз","69/22"]
+].map(([id,r,ar,i,pl,j,ru,uz,kk,src])=>({id,r,ar,i,pl,j,ru,uz,kk,src}));
+const BR=[[17,21],[25,30],[33,35],[37,38],[39,40],[41,42],[43,44]]; // мостики: пары антонимов
+// Предложения: [текст, id слова на каждом месте (0 — предлог), рус, узб, каз]. Составлены для сада из слов выше, в словаре их нет; владелец ещё не проверял
+const SENT=[
+["كَتَبَ المُعَلِّمُ الدَّرْسَ",[1,13,6],"Учитель написал урок.","O‘qituvchi darsni yozdi.","Мұғалім сабақты жазды."],
+["الكِتَابُ جَدِيدٌ",[2,39],"Книга новая.","Kitob yangi.","Кітап жаңа."],
+["المَكْتَبُ كَبِيرٌ",[3,37],"Рабочий стол большой.","Yozuv stoli katta.","Жазу үстелі үлкен."],
+["المَكْتَبَةُ مَفْتُوحَةٌ",[4,15],"Библиотека открыта.","Kutubxona ochiq.","Кітапхана ашық."],
+["دَرَسَ الصَّدِيقُ فِي المَدْرَسَةِ",[5,27,0,7],"Друг учился в школе.","Do‘st maktabda o‘qidi.","Дос мектепте оқыды."],
+["الدَّرْسُ سَهْلٌ",[6,41],"Урок лёгкий.","Dars oson.","Сабақ оңай."],
+["التَّدْرِيسُ مَسْؤُولِيَّةٌ كَبِيرَةٌ",[8,34,37],"Преподавание — большая ответственность.","Dars berish — katta mas’uliyat.","Сабақ беру — үлкен жауапкершілік."],
+["عَلِمَ المُعَلِّمُ الجَوَابَ",[9,13,35],"Учитель узнал ответ.","O‘qituvchi javobni bildi.","Мұғалім жауапты білді."],
+["تَعَلَّمَ الصَّدِيقُ عِلْمًا جَدِيدًا",[12,27,10,39],"Друг изучил новую науку.","Do‘st yangi ilmni o‘rgandi.","Дос жаңа ғылымды үйренді."],
+["سَأَلَ العَالِمُ سُؤَالًا صَعْبًا",[32,11,33,42],"Учёный задал сложный вопрос.","Olim qiyin savol so‘radi.","Ғалым қиын сұрақ сұрады."],
+["فَتَحَ المُعَلِّمُ المَكْتَبَةَ بِالمِفْتَاحِ",[14,13,4,16],"Учитель открыл библиотеку ключом.","O‘qituvchi kutubxonani kalit bilan ochdi.","Мұғалім кітапхананы кілтпен ашты."],
+["دَخَلَ العَالِمُ المَكْتَبَةَ",[17,11,4],"Учёный вошёл в библиотеку.","Olim kutubxonaga kirdi.","Ғалым кітапханаға кірді."],
+["الدُّخُولُ سَهْلٌ وَالخُرُوجُ صَعْبٌ",[18,41,22,42],"Въезд лёгкий, а выезд сложный.","Kirish oson, chiqish esa qiyin.","Кіру оңай, ал шығу қиын."],
+["أَدْخَلَ العَالِمُ صَدِيقَهُ إِلَى المَكْتَبَةِ",[19,11,27,0,4],"Учёный ввёл своего друга в библиотеку.","Olim do‘stini kutubxonaga kiritdi.","Ғалым досын кітапханаға кіргізді."],
+["الكِتَابُ دَاخِلَ المَكْتَبِ",[2,20,3],"Книга внутри рабочего стола.","Kitob yozuv stolining ichida.","Кітап жазу үстелінің ішінде."],
+["خَرَجَ الصَّدِيقُ مِنَ المَدْرَسَةِ",[21,27,0,7],"Друг вышел из школы.","Do‘st maktabdan chiqdi.","Дос мектептен шықты."],
+["أَخْرَجَ المُعَلِّمُ الكِتَابَ مِنَ المَكْتَبِ",[23,13,2,0,3],"Учитель вынул книгу из рабочего стола.","O‘qituvchi kitobni yozuv stolidan chiqardi.","Мұғалім кітапты жазу үстелінен шығарды."],
+["المَكْتَبَةُ خَارِجَ المَدْرَسَةِ",[4,24,7],"Библиотека снаружи школы.","Kutubxona maktab tashqarisida.","Кітапхана мектептің сыртында."],
+["الصِّدْقُ قَوِيٌّ وَالكَذِبُ ضَعِيفٌ",[25,43,30,44],"Правда сильна, а ложь слаба.","Rostlik kuchli, yolg‘on esa kuchsiz.","Шындық күшті, ал өтірік әлсіз."],
+["المُعَلِّمُ صَادِقٌ",[13,26],"Учитель честный.","O‘qituvchi rostgo‘y.","Мұғалім адал."],
+["الصَّدَقَةُ سَهْلَةٌ",[28,41],"Благотворительность — дело лёгкое.","Sadaqa berish oson.","Садақа беру оңай."],
+["كَذَبَ الكَاذِبُ",[29,31],"Лжец солгал.","Yolg‘onchi yolg‘on gapirdi.","Өтірікші өтірік айтты."],
+["السُّؤَالُ صَعْبٌ وَالجَوَابُ سَهْلٌ",[33,42,35,41],"Вопрос сложный, а ответ лёгкий.","Savol qiyin, javob esa oson.","Сұрақ қиын, ал жауап оңай."],
+["أَجَابَ الصَّدِيقُ عَنِ السُّؤَالِ",[36,27,0,33],"Друг ответил на вопрос.","Do‘st savolga javob berdi.","Дос сұраққа жауап берді."],
+["المِفْتَاحُ صَغِيرٌ",[16,38],"Ключ маленький.","Kalit kichik.","Кілт кішкентай."],
+["الكِتَابُ قَدِيمٌ",[2,40],"Книга старая.","Kitob eski.","Кітап ескі."]
+].map(([ar,ids,ru,uz,kk])=>({t:ar.split(" "),ids,ru,uz,kk}));
+const ROWS=[[37,38,39,40],[41,42,43,44]];
+// Подписи: [рус, узб, каз]
+const U={ph:["Предложения","Gaplar","Сөйлемдер"],pho:["Открыто предложений:","Ochilgan gaplar:","Ашылған сөйлемдер:"],phn:["Предложение открывается, когда ты начал учить все его слова.","Gap uning hamma so‘zlarini o‘rganishni boshlaganingizda ochiladi.","Сөйлем оның барлық сөзін үйрене бастағанда ашылады."],pg:["Тренировать","Mashq qilish","Жаттығу"],
+fi:["Какое слово пропущено?","Qaysi so‘z tushib qolgan?","Қай сөз түсіп қалған?"],se:["Собери предложение","Gapni tuzing","Сөйлемді құра"],
+way:[["новое","значение","пара","по буквам","во фразе","предложение"],["yangi","ma’no","juft","harflab","iborada","gap"],["жаңа","мағына","жұп","әріптеп","тіркесте","сөйлем"]],
+rw:["Учить слово заново","So‘zni qaytadan o‘rganish","Сөзді қайтадан үйрену"],rd:["Сбросить это дерево","Bu daraxtni boshidan boshlash","Бұл ағашты басынан бастау"],sure:["Прогресс сотрётся. Нажми ещё раз","Natija o‘chadi. Yana bir marta bosing","Нәтиже өшеді. Тағы бір рет бас"],
+t:["Сад слов","So‘zlar bog‘i","Сөздер бағы"],gr:["Выросло листьев:","O‘sgan barglar:","Өскен жапырақ:"],
+wt:["Полить сад","Bog‘ni sug‘orish","Бақты суару"],wtr:["Полить дерево","Daraxtni sug‘orish","Ағашты суару"],wl:["пора полить","sug‘orish kerak","суару керек"],nb:["новых почек","yangi kurtak","жаңа бүршік"],wd:["На сегодня сад полит","Bugun bog‘ sug‘orildi","Бүгін бақ суарылды"],wn:["Возвращайся завтра","Ertaga qayting","Ертең қайта кел"],
+ck:["Отметить знакомые слова","Bilganlarimni belgilash","Білетін сөздерді белгілеу"],li:["Молния","Chaqmoq","Найзағай"],hd:["Трудные","Qiyinlari","Қиындары"],pc:["Новых почек в день","Kuniga yangi kurtak","Күніне жаңа бүршік"],
+s0:["почка","kurtak","бүршік"],s1:["почка раскрывается","kurtak ochilmoqda","бүршік ашылуда"],s2:["росток","nihol","өскін"],s3:["зелёный лист","yashil barg","жасыл жапырақ"],s4:["золотой лист","oltin barg","алтын жапырақ"],nx2:["Полить:","Sug‘orish:","Суару:"],hid:["Смысл откроется, когда дойдёт очередь","Ma’nosi navbati kelganda ochiladi","Мағынасы кезегі келгенде ашылады"],
+e0:["Откроется сегодня. Нажми «Полить дерево» или «Полить сад».","Bugun ochiladi. «Daraxtni sug‘orish» yoki «Bog‘ni sug‘orish» tugmasini bosing.","Бүгін ашылады. «Ағашты суару» немесе «Бақты суару» түймесін бас."],
+e1:["Новые слова открываются по порядку, по {n} в день. Сегодня очередь других слов, этого — примерно {d}. Темп выбирается внизу сада.","Yangi so‘zlar tartib bilan, kuniga {n} tadan ochiladi. Bugun boshqa so‘zlar navbati, bu so‘z taxminan {d} ochiladi. Sur’atni bog‘ pastida tanlang.","Жаңа сөздер ретімен, күніне {n}-нен ашылады. Бүгін басқа сөздердің кезегі, бұл сөз шамамен {d} ашылады. Қарқынды бақтың төменінде таңда."],
+e2:["Не хочется ждать? Начни раньше срока кнопкой ниже.","Kutgingiz kelmayaptimi? Pastdagi tugma bilan muddatidan oldin boshlang.","Күткің келмей тұр ма? Төмендегі түймемен мерзімінен бұрын баста."],
+ex:["Начать раньше срока","Muddatidan oldin boshlash","Мерзімінен бұрын бастау"],
+pc2:["Новые слова открываются по {n} в день, следующие придут завтра. Ждать необязательно.","Yangi so‘zlar kuniga {n} tadan ochiladi, keyingilari ertaga keladi. Kutish shart emas.","Жаңа сөздер күніне {n}-нен ашылады, келесілері ертең келеді. Күту міндетті емес."],
+
+rt:["Корень","O‘zak","Түбір"],gs:["Что значит это слово?","Bu so‘z nimani anglatadi?","Бұл сөз нені білдіреді?"],nwt:["Новое слово","Yangi so‘z","Жаңа сөз"],
+bk:["← В сад","← Bog‘ga","← Баққа"],y:["Знаю","Bilaman","Білемін"],n:["Не знаю","Bilmayman","Білмеймін"],nx:["Дальше","Davom etish","Әрі қарай"],ac:["Всё-таки нет","Yo‘q, bilmas ekanman","Жоқ, білмеппін"],yes:["Верно","To‘g‘ri","Дұрыс"],err:["Ошибка. Правильно так:","Xato. To‘g‘risi:","Қате. Дұрысы:"],
+pr:["Найди пару","Juftini top","Жұбын тап"],bl:["Собери слово","So‘zni yig‘","Сөзді құра"],cl:["Стереть","O‘chirish","Өшіру"],
+lis:["60 секунд: выбери перевод, смахни влево или вправо","60 soniya: tarjimani tanlang, chapga yoki o‘ngga suring","60 секунд: аударманы таңда, солға не оңға сырғыт"],st:["Старт","Boshlash","Бастау"],sr:["Серия","Ketma-ket","Қатарынан"],rg:["Верно","To‘g‘ri","Дұрыс"],bs:["Лучшая серия:","Eng uzun seriya:","Ең ұзақ қатар:"],rec:["Рекорд:","Rekord:","Рекорд:"],nr:["Новый рекорд!","Yangi rekord!","Жаңа рекорд!"],mr:["Ещё раз","Yana","Тағы"],
+hde:["Здесь соберутся листья, которые чаще вянут","Ko‘proq so‘ladigan barglar shu yerda yig‘iladi","Жиі солатын жапырақтар осында жиналады"],hw:["Полить трудные","Qiyinlarini sug‘orish","Қиындарын суару"],
+br:["Противоположность","Zidlik","Қарама-қарсылық"],bo:["Огоньки горят: эти слова противоположны","Chiroqlar yonadi: bu so‘zlar zid ma’noli","Шамдар жанды: бұл сөздер қарама-қарсы"],bc:["Откроется, когда оба листа станут зелёными","Ikkala barg yashil bo‘lganda ochiladi","Екі жапырақ жасыл болғанда ашылады"],op:["Противоположное","Ziddi","Қарама-қарсысы"],
+dn:["Сад полит","Bog‘ sug‘orildi","Бақ суарылды"],cd:["Проверено","Tekshirildi","Тексерілді"],pl:["мн.","ko‘plik","көпше"],hm:["В сад","Bog‘ga","Баққа"],rs:["Сбросить весь сад","Butun bog‘ni boshidan boshlash","Бүкіл бақты басынан бастау"]};
+const KEY="nahv-garden-proba",STEP=[0,0,1,3,7,16,16]; // через сколько дней поливать на каждой ступени
+// Ступень b: 0 почка, 1 показано, 2 росток, 3–5 зелёный, 6 золотой (вспомнилось через 16 дней)
+let S={l:0,w:{},n:10,day:[0,0],r:{}};try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.w)S={...S,...v}}catch{}
+const put=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const $=document.getElementById("app"),$$=q=>$.querySelector(q),u=k=>U[k][S.l],LN=["ru","uz","kk"],tr=w=>w[LN[S.l]],sh=w=>tr(w).split(/,| \(/)[0],by=Object.fromEntries(WORDS.map(w=>[w.id,w]));
+const letters=s=>s.match(/\p{L}\p{M}*/gu),A=s=>`<span class="a" lang="ar">${s}</span>`;
+const gild=(s,i)=>A(letters(s).map((c,n)=>i.includes(n)?`<b>${c}</b>`:c).join("").replaceAll("</b><b>","")),ar=w=>gild(w.ar,w.i);
+const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const day=(n,now)=>{const d=new Date(now);d.setHours(0,0,0,0);d.setDate(d.getDate()+n);return+d};
+const st=id=>S.w[id]||{b:0,d:0,h:0},set=(id,s)=>{S.w[id]=s;put()};
+function rate(s,ok,now){
+ if(!ok)return{b:1,d:now,h:Math.min(s.h+1,3)};
+ if(s.d>now)return{...s,h:Math.max(s.h-1,0)}; // полив раньше срока не растит
+ const b=Math.min(Math.max(s.b,1)+1,6);return{b,d:day(STEP[b],now),h:s.b>1?Math.max(s.h-1,0):s.h}}
+const stage=b=>b<3?b:b<6?3:4,dry=s=>s.b>1&&s.d<=Date.now(),grown=id=>st(id).b>2,opp=id=>{const p=BR.find(p=>p.includes(id));return p&&by[p[0]==id?p[1]:p[0]]},open=p=>p.every(grown);
+const miss=id=>{const s=st(id);if(s.b)set(id,{...s,h:Math.min(s.h+1,3)})};
+const taken=()=>S.day[0]==day(0,Date.now())?S.day[1]:0;
+const due=(W=WORDS)=>W.filter(w=>st(w.id).b&&st(w.id).d<=Date.now()),rr=W=>{const g=new Map;W.filter(w=>!st(w.id).b).forEach(w=>g.set(w.r||w.id,[...g.get(w.r||w.id)||[],w]));const k=[...g.values()],o=[];for(let i=0;k.some(a=>i<a.length);i++)k.forEach(a=>a[i]&&o.push(a[i]));return o},fresh=(W=WORDS,x=0)=>rr(W).slice(0,Math.max(S.n-taken(),0)+x),hard=()=>WORDS.filter(w=>st(w.id).h),unk=()=>WORDS.filter(w=>!S.w[w.id]);
+// Через сколько дней по обычному темпу откроется слово: 0 — сегодня (в порядке сада или в своём дереве)
+const eta=(w,W)=>{const r=Math.max(S.n-taken(),0),o=rr(WORDS),c=Math.min(o.indexOf(w),rr(W).indexOf(w));return c<r?0:1+Math.floor((c-r)/S.n)};
+const fmt=d=>new Date(day(d,Date.now())).toLocaleDateString(["ru","uz-Latn","kk"][S.l],{day:"numeric",month:"long"});
+const pool=n=>{const a=mix(WORDS.filter(w=>st(w.id).b));return a.length<n?[...a,...mix(WORDS.filter(w=>!st(w.id).b))].slice(0,n):a};
+// Похожие варианты: сначала слова того же корня, потом противоположное дерево, потом остальные
+const near=w=>{const g=v=>v.r==w.r?0:BR.some(p=>p.some(i=>by[i].r==w.r)&&p.some(i=>by[i].r==v.r))?1:2;return mix(WORDS.filter(v=>v!=w)).sort((a,b)=>g(a)-g(b))};
+const trees=k=>WORDS.filter(w=>w.r==k||w.id==k);
+
+// Рисунок
+const LEAF="M0 0C-12 -8 -12 -25 0 -36C12 -25 12 -8 0 0Z";
+const FILL=["#d5dcc2","#9fcf8a","#8fca7c","#3f9b70","#f4ca84"];
+function leaf(s,anim,K){const g=stage(s.b),d=dry(s),sp=K&&!d&&g>2,c=d?"#c2a23c":sp?K[g==4?3:2]:FILL[g],c2=d?"#8f7429":sp?K[g==4?2:1]:g==4?"#dba64e":g==3?"#2b7a56":"#6fb06a";
+ const L=(r,k,f=c)=>`<g transform="rotate(${r}) scale(${k})"><path class="lf" style="transform-origin:50% 100%" d="${LEAF}" fill="${f}" stroke="#0b2f25" stroke-width="1.1" stroke-opacity=".6"/><path d="M0 -3V-28" stroke="#0003" stroke-width="1.3"/></g>`;
+ if(g<2)return`<g class="${anim?"new":""}"><path class="lf" style="transform-origin:50% 100%" d="M0 2C-6 -2 -5 -11 0 -15C5 -11 6 -2 0 2Z" fill="${FILL[g]}" stroke="#0b2f25" stroke-opacity=".7"/>${g?L(38,.3,"#8fca7c"):""}</g>`;
+ const w=d?[58,96,20]:[42,-42,0];
+ return`<g class="${anim?"new":""}">${g==2?L(d?70:32,.5)+L(d?-64:-32,.5,c2):L(w[0]+36,.56,c2)+L(w[1]-36,.56,c2)+L(w[0],.76,c2)+L(w[1],.76,c2)+L(w[2],1)}${g==4&&!d?(K?`<g transform="translate(0 -16)">${fl(K)}</g>`:'<circle r="4.5" fill="#fff6e0"/><circle r="2" fill="#8c1b22"/>'):g==3&&!d&&K?`<circle cy="-6" r="3" fill="${K[4]}" opacity=".85"/>`:""}</g>`}
+// Выученное слово на дереве: цветок или плод той же породы, что и крона
+const fl=K=>K[5]?`<g fill="${K[4]}">${[0,1,2,3,4].map(j=>`<circle cx="${f1(Math.cos(j*1.257)*4.1)}" cy="${f1(Math.sin(j*1.257)*4.1)}" r="3.1"/>`).join("")}</g><circle r="2.3" fill="#d99a3d"/>`:`<circle r="6.2" fill="${K[4]}"/><circle cx="-2.100" cy="-2.300" r="2" fill="#fff" opacity=".55"/>`
+const PT={1:[[0,-46]],2:[[-34,-106],[34,-112]],3:[[-48,-88],[0,-130],[48,-84]],4:[[-54,-70],[-27,-122],[27,-126],[54,-74]],5:[[-58,-62],[-44,-110],[0,-136],[44,-112],[58,-64]]};
+const WOOD="#a07a4c";
+// Рисунок сада. Случайность с зерном: сад при каждой перерисовке одинаковый
+const rnd=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const f1=n=>+n.toFixed(1),TAU=Math.PI*2;
+const dab=(x,y,a,s)=>{const c=Math.cos(a)*s,d=Math.sin(a)*s;return`M${f1(x)} ${f1(y)}q${f1(c/2-d*.42)} ${f1(d/2+c*.42)} ${f1(c)} ${f1(d)}q${f1(-c/2+d*.42)} ${f1(-d/2-c*.42)} ${f1(-c)} ${f1(-d)}`};
+const cloud=(x,y,r,q)=>{const n=Math.max(6,Math.round(r/3.4)),o=q()*TAU,p=Array.from({length:n},(_,i)=>{const a=o+i/n*TAU,k=r*(.9+q()*.16);return[f1(x+Math.cos(a)*k),f1(y+Math.sin(a)*k*.9)]}),R=f1(r*Math.sin(Math.PI/n)*1.15);return"M"+p[0]+[...p.slice(1),p[0]].map(v=>`A${R} ${R} 0 0 1 ${v}`).join("")+"Z"};
+const pa=(d,f,x="")=>`<path d="${d}" fill="${f}" ${x}/>`,ln=(d,c,w,x="")=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${x}/>`;
+// Породы: тень, середина, свет, блик листвы; цветы или плоды
+const KIND=[["#14503c","#24704f","#3d9468","#7cc48f","#fff3e2",1],["#1f4f34","#35733f","#5a9a50","#a3cc78","#f0a9a0",1],["#0f4a45","#1d6a60","#36917f","#7cc9b2","#f6e3b0",1],["#274b2c","#436c37","#6d9447","#b4c872","#c9503f",0],["#154a38","#276b4a","#459060","#8cc58a","#f3c9d6",1],["#1c4d3f","#2f7159","#4f9a78","#97cfaa","#fffaf0",1],["#2c4a2a","#4d6f38","#7a9850","#bccb83","#e89a45",0],["#13483f","#226657","#3a8b73","#82c3a5","#e9b8c9",1],["#21512f","#3a7640","#629e55","#a9d080","#b8423a",0],["#174c3a","#2a6d50","#48946a","#8fca98","#fbe6b5",1]];
+const bough=([x,y],w,y0=-34,young)=>{const b=x?0:w*1.3,c1=Math.min(y*.6,y0*1.25),c2=Math.min(y*.62,y0*1.3),B=(k,f)=>pa(`M${-w*k} ${y0}C${x*.1-w*k+b} ${c1} ${x*.75-w*.6*k-b} ${c2} ${x} ${y}C${x*.75+w*.4*k-b} ${c2+w*.8*k} ${x*.1+w*k+b} ${c1} ${w*k} ${y0}Q${w*.3*k} ${y0+w*3} 0 ${y0+w*6*k}Q${-w*.5*k} ${y0+w*3} ${-w*k} ${y0}Z`,f),s=Math.sign(x)||1;
+ return B(1.15,young?"#4c6b35":"#5d4227")+B(.8,young?"#86a95a":"#9b7448")+ln(`M${f1(x*.6)} ${f1(y*.7)}q${s*w} ${-w*3} ${s*w*3} ${-w*4}M${f1(x*.42)} ${f1(y*.62)}q${-s*w*.4} ${-w*3} ${-s*w*2.4} ${-w*4.4}`,young?"#6f9449":"#7d5b36",w*.45)};
+const TRUNK=pa("M-25 10C-15 7 -10 2 -8.500 -9C-7 -24 -9 -38 -6 -52Q0 -60 6 -52C9 -38 6 -24 8 -9C10 2 15 6 27 9C17 11 12 9 8 7C7 11 5 12 2 8C-2 13 -6 12 -8 7C-13 11 -18 12 -25 10Z","#6f4f2e")+pa("M-19 9C-11 4 -8 0 -7 -10C-5 -25 -7 -38 -5 -51Q-2 -55 1 -53C-1 -36 1 -18 -1 0Q-3 7 -8 6Q-12 9 -19 9Z","#a67e4f")+ln("M-4 2C-5 -14 -3 -26 -4 -42M1.500 5C2 -8 1 -22 2.500 -36M5 -2C4 -12 5 -20 4.500 -30","#4a331c",.9,'opacity=".65"')+ln("M-6 -8C-4.500 -20 -5.500 -32 -4 -46","#d3ab77",1,'opacity=".7"')+pa("M2 -26q3 -4 4 1q-1 4 -4 -1","#4a331c");
+// Рост корня 0..1: сколько его слов уже выросло до зелёного листа
+const age=W=>W.reduce((s,w)=>s+Math.min(st(w.id).b,3),0)/W.length/3;
+const shade=(x,y,a,b)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="url(#shd)"/>`;
+// Росток из земли: ни одно слово корня ещё не открыто
+const SEED=shade(0,7,34,9)+pa("M-19 8Q-12 -1 0 -1T19 8Q0 13 -19 8Z","#4b3524")+pa("M-14 6Q-8 0 1 0Q-4 4 -14 6Z","#6d5138")+ln("M0 1C2 -6 -1 -12 0 -19","#86b865",3.2)+pa("M0 -18C-5 -29 -15 -29 -19 -25C-16 -17 -8 -14 0 -18Z","#7fbf6b")+pa("M0 -18C4 -31 14 -33 19 -29C17 -20 9 -14 0 -18Z","#a5d98a")+ln("M-2 -19Q-9 -23 -15 -24M2 -19Q9 -24 15 -27","#4f8a48",.9);
+// Дерево: с возрастом ствол толстеет и темнеет, крона набирает листву, взрослое цветёт
+function wood(P,W,n,z){const q=rnd(n*97+W.length*7+5),K=KIND[n%KIND.length],g=age(W),young=g<.3,tw=.34+.66*g,r=34*z*(.5+.56*g),my=P.reduce((s,p)=>s+p[1],0)/P.length;
+ const clump=([x,y],r)=>{let hi="",md="",dk="";for(let i=0;i<r/z*.75;i++){const a=q()*TAU,k=Math.sqrt(q());dk+=dab(x+Math.cos(a)*r*.96,y+3*z+Math.sin(a)*r*.86,a+q()-.5,5.5*z);md+=dab(x+Math.cos(a)*r*.75*k,y+Math.sin(a)*r*.7*k,q()*TAU,5*z);if(i%2)hi+=dab(x-r*.22+Math.cos(a)*r*.5*k,y-r*.34+Math.sin(a)*r*.36*k,-2.4+q()*1.8,5*z)}
+  return pa(cloud(x+1.5*z,y+4*z,r,q)+dk,K[0])+pa(cloud(x-1*z,y-2*z,r*.84,q),K[1])+pa(md,K[0],'opacity=".5"')+pa(cloud(x-r*.2,y-r*.3,r*.52,q),K[2])+pa(hi,K[3],'opacity=".85"')};
+ const tips=P.map(([x,y])=>[x*.82,y*.92]),back=(g<.5?tips:[[0,my*1.02],...tips,...P.slice(1).map((p,i)=>[(p[0]+P[i][0])*.42,(p[1]+P[i][1])*.49])]).sort((a,b)=>a[1]-b[1]),front=P.filter(p=>p[0]).map(([x,y])=>[x*.5+(q()-.5)*8*z,y*.66+6*z]);
+ let dots="";if(g>=.75)for(let i=0,m=Math.round(4+14*(g-.75)*4);i<m;i++){const c=back[i%back.length],a=q()*TAU,k=r*.75*Math.sqrt(q()),x=f1(c[0]+Math.cos(a)*k),y=f1(c[1]+Math.sin(a)*k);
+  dots+=K[5]?`<g fill="${K[4]}">${[0,1,2,3,4].map(j=>`<circle cx="${f1(x+Math.cos(j*1.257)*1.9*z)}" cy="${f1(y+Math.sin(j*1.257)*1.9*z)}" r="${f1(1.45*z)}"/>`).join("")}</g><circle cx="${x}" cy="${y}" r="${f1(z)}" fill="#d99a3d"/>`:`<circle cx="${x}" cy="${y}" r="${f1(3.5*z)}" fill="${K[4]}"/><circle cx="${f1(x-1.1*z)}" cy="${f1(y-1.2*z)}" r="${f1(1.1*z)}" fill="#fff" opacity=".55"/>`}
+ // у саженца вместо кроны отдельные листочки вдоль веток
+ let lv="",lw="";if(young)for(const [x,y] of P)for(let i=1;i<5;i++){const t=.3+i*.15,s=i%2?1:-1,X=x*(t*t*.6+t*.4),Y=-40*z+(y+40*z)*t,a=Math.atan2(y+40*z,x)+s*.9;i%2?lv+=dab(X,Y,a,12*z):lw+=dab(X,Y,a,11*z)}
+ const base=young?pa(`M${-22*z} ${8*z}Q0 ${-5*z} ${22*z} ${8*z}Q0 ${14*z} ${-22*z} ${8*z}Z`,"#4b3524")+ln(`M0 ${5*z}C${3*z} ${-12*z} ${-2*z} ${-28*z} 0 ${-46*z}`,"#4c6b35",7*z*tw*1.4)+ln(`M${-.6*z} ${5*z}C${2.4*z} ${-12*z} ${-2.600*z} ${-28*z} ${-.6*z} ${-46*z}`,"#86a95a",4*z*tw*1.4):`<g transform="scale(${f1(z*tw*100)/100} ${z})">${TRUNK}</g>`;
+ return shade(3*z,8*z,(26+38*g)*z,(6+5*g)*z)+(young?"":back.map(c=>clump(c,r)).join(""))+base+P.map(p=>bough(p,3.9*z*(.45+.55*g),-40*z,young)).join("")+pa(lv,K[2])+pa(lw,K[3])+(g<.5?"":front.map(([x,y],i)=>clump([x+(i%2?-7:7)*z,y-5*z],r*.3)+clump([x,y],r*.36)).join(""))+dots}
+const sprout=(x,y)=>ln(`M${x} ${y}C${x+3} ${y-18} ${x-3} ${y-32} ${x} ${y-50}`,"#5c8f52",4)+ln(`M${x-1} ${y-4}C${x+1.5} ${y-18} ${x-4} ${y-32} ${x-1} ${y-48}`,"#a9d492",1.3)+pa(dab(x,y-12,-2.7,15)+dab(x,y-24,-.5,14),"#6fae62","stroke='#0b2f25' stroke-opacity='.5'");
+function plant(W,x,y,k,n){const P=PT[W.length],one=W.length==1,g=age(W);if(!W.some(w=>st(w.id).b))return`<g transform="translate(${x} ${y}) scale(${one?.8:1.25})">${SEED}</g>`;
+ const c=one?1:.5+.5*g,L=1.22/Math.sqrt(c);
+ return`<g transform="translate(${x} ${y}) scale(${k*c})">${one?sprout(0,4):wood(P,W,n,1)}
+ ${P.map((p,i)=>`<g transform="translate(${p}) rotate(${one?0:Math.atan2(p[0],-p[1]-50)*57.3*.75})"><g transform="scale(${L})">${leaf(st(W[i].id),grew.has(W[i].id),KIND[n%10])}</g></g>`).join("")}</g>`}
+// Украшение у каждого уступа своё
+const bush=(x,y,r,q,K,c)=>{let d="",h="",f="";for(let i=0;i<r*1.1;i++){const a=-q()*Math.PI,k=r*(.5+q()*.5);d+=dab(x+Math.cos(a)*k,y+Math.sin(a)*k*.8,a+q()-.5,6);if(i%2)h+=dab(x-r*.2+Math.cos(a)*k*.7,y-2+Math.sin(a)*k*.65,-2+q(),4.5);if(c&&i%3==0)f+=`<g transform="translate(${f1(x+Math.cos(a)*k*.8)} ${f1(y+Math.sin(a)*k*.72)})"><circle r="3.300" fill="${c}"/><path d="M-1.700 .3a1.700 1.700 0 1 1 2.500 1.300" fill="none" stroke="#0003" stroke-width=".9"/></g>`}return pa(`M${x-r} ${y}A${r} ${f1(r*.82)} 0 0 1 ${x+r} ${y}Z`+d,K[1])+pa(h,K[3])+f};
+const cyp=(x,y,h,q)=>{let d="",l="";for(let i=0;i<h*.7;i++){const t=q(),w=h*.13*Math.sin(Math.PI*Math.min(1,.12+t*.88)),u=(q()*2-1)*w;(u<-w*.1?l+=dab(x+u,y-6-t*h*.86,-1.8,6):d+=dab(x+u,y-6-t*h*.86,-1.3,7))}return pa(`M${x-2} ${y}h4v-9h-4Z`,"#6f4f2e")+pa(`M${x} ${y-h}C${x+h*.07} ${y-h*.72} ${x+h*.17} ${y-h*.3} ${x+h*.1} ${y-6}Q${x} ${y-1} ${x-h*.1} ${y-6}C${x-h*.17} ${y-h*.3} ${x-h*.07} ${y-h*.72} ${x} ${y-h}Z`,"#113f33")+pa(d,"#1c5744")+pa(l,"#3b8465")};
+const pot=(x,y,s,q,c)=>bush(x,y-15*s,12*s,q,KIND[1],c)+pa(`M${x-10*s} ${y-17*s}h${20*s}l${-4*s} ${17*s}h${-12*s}Z`,"#a65f3c")+pa(`M${x-10*s} ${y-17*s}h${7*s}l${1*s} ${17*s}h${-4*s}Z`,"#c98258")+pa(`M${x-11.5*s} ${y-20*s}h${23*s}v${4.5*s}h${-23*s}Z`,"#bb7049");
+const ST=["#8b8069","#766d5a","#9d9178"],DECO=[
+ (x,y,q)=>bush(x-20,y,18,q,KIND[0],"#d9737f")+bush(x+20,y+3,20,q,KIND[4],"#f2b6ad")+bush(x,y+9,17,q,KIND[1],"#fbe9dc"),
+ (x,y,q)=>cyp(x-17,y-4,96,q)+cyp(x+17,y,122,q)+bush(x,y+6,13,q,KIND[2],"#f6e3b0"),
+ (x,y)=>`<ellipse cx="${x}" cy="${y+8}" rx="42" ry="12" fill="#06201a" opacity=".4"/>`+pa(`M${x-40} ${y-4}l6 14q34 9 68 0l6-14Z`,ST[1])+pa(`M${x-40} ${y-4}l6 14q14 4 24 5l-4-17Z`,ST[2])+`<ellipse cx="${x}" cy="${y-4}" rx="40" ry="9.500" fill="#b9ab8c"/><ellipse cx="${x}" cy="${y-4}" rx="34" ry="7" fill="#2f7f8b"/><ellipse cx="${x}" cy="${y-3}" rx="17" ry="3" fill="none" stroke="#a5dfe0" opacity=".7"/>`+pa(`M${x-4} ${y-4}l1-24h6l1 24Z`,ST[2])+pa(`M${x-17} ${y-31}q17 13 34 0Z`,"#b9ab8c")+`<ellipse cx="${x}" cy="${y-31}" rx="17" ry="3.500" fill="#5fb3b8"/>`+ln(`M${x} ${y-32}v-15M${x} ${y-47}q-9 1-10 15M${x} ${y-47}q9 1 10 15M${x-16} ${y-30}q-5 6-5 24M${x+16} ${y-30}q5 6 5 24`,"#c4ecea",1.6,'opacity=".85"'),
+ (x,y,q)=>pot(x-25,y,1,q,"#f4ca84")+pot(x+24,y-2,1.1,q,"#e98f86")+pot(x,y+9,1.35,q,"#fff3e2"),
+ (x,y,q)=>{let s="",f="",h="";for(let i=0;i<44;i++){const X=x-38+i*1.76,b=y+6+(i%3)*4,t=b-24-q()*14;s+=`M${f1(X)} ${b}L${f1(X+(q()-.5)*7)} ${f1(t)}`;for(let j=0;j<4;j++)(i%2?f+=dab(X+(q()-.5)*3,t+j*3.4,-1.57+(j%2?.7:-.7),4.6):h+=dab(X+(q()-.5)*3,t+j*3.4,-1.57+(j%2?.7:-.7),4.6))}return ln(s,"#5f9468",1.1)+pa(f,"#8f7fc0")+pa(h,"#b9a9de")},
+ (x,y,q)=>{let v="",h="",f="";for(let i=0;i<110;i++){const a=Math.PI*(q()*1.5-.25),r=32+(q()-.5)*12,up=a<0||a>Math.PI,X=up?x+(a<0?32:-32)+(q()-.5)*9:x+Math.cos(a)*r,Y=up?y-40*q():y-44-Math.sin(a)*r;(i%3?v+=dab(X,Y,q()*TAU,10):h+=dab(X,Y,q()*TAU,8));if(i%5==0)f+=`<circle cx="${f1(X)}" cy="${f1(Y)}" r="2.200" fill="#fffaf0"/>`}return ln(`M${x-32} ${y+6}V${y-44}A32 32 0 0 1 ${x+32} ${y-44}V${y+6}M${x-24} ${y+6}V${y-44}A24 24 0 0 1 ${x+24} ${y-44}V${y+6}`,"#b9966a",3)+pa(v,"#1f6043")+pa(h,"#66ab78")+f},
+ (x,y,q)=>`<circle cx="${x}" cy="${y-58}" r="46" fill="url(#glow)"/>`+pa(`M${x-9} ${y+6}h18l-4-8h-10Z`,ST[2])+pa(`M${x-2} ${y}h4v-44h-4Z`,"#7a5c37")+pa(`M${x-10} ${y-66}L${x} ${y-80}L${x+10} ${y-66}Z`,"#8a6a3f")+pa(`M${x-9} ${y-66}h18l-3 22h-12Z`,"#ffdf9c")+ln(`M${x-9} ${y-66}l3 22h12l3-22ZM${x} ${y-66}v22`,"#7a5c37",1.8)+bush(x-22,y+7,15,q,KIND[3],"#f4ca84")+bush(x+23,y+7,14,q,KIND[0],"#fff3e2"),
+ (x,y,q)=>bush(x-28,y-4,17,q,KIND[7],"#e9b8c9")+bush(x+28,y-4,17,q,KIND[7],"#e9b8c9")+pa(`M${x-28} ${y+12}v-13h9v13ZM${x+19} ${y+12}v-13h9v13Z`,ST[1])+pa(`M${x-35} ${y-7}h70v7h-70Z`,"#b9ab8c")+pa(`M${x-35} ${y-7}h70v2.500h-70Z`,"#dccfae"),
+ (x,y,q)=>pa(`M${x-24} ${y-16}v20q24 10 48 0v-20Z`,ST[1])+[0,1,2].map(r=>[0,1,2,3].map(c=>`<rect x="${x-23+c*11.8-(r%2)*2}" y="${f1(y-11+r*6+Math.sin((c+.5)/4*Math.PI)*3)}" width="10.500" height="5" rx="1.800" fill="${ST[(r+c)%3]}"/>`).join("")).join("")+`<ellipse cx="${x}" cy="${y-16}" rx="25" ry="6.500" fill="#b9ab8c"/><ellipse cx="${x}" cy="${y-15.5}" rx="19" ry="4.200" fill="#123f45"/>`+ln(`M${x-22} ${y-15}v-38M${x+22} ${y-15}v-38M${x} ${y-50}v22`,"#8a6a3f",3)+pa(`M${x-32} ${y-50}L${x} ${y-70}L${x+32} ${y-50}Z`,"#9c5a3b")+ln(`M${x-28} ${y-51}L${x} ${y-68}`,"#cf8a60",2)+pa(`M${x-5} ${y-29}h10l-1.500 9h-7Z`,"#b08a58")+bush(x+30,y+8,11,q,KIND[8],"#e98f86"),
+ (x,y,q)=>{let t="";for(let i=0;i<9;i++)t+=`M${x-4+i*.5} ${y-i*8}l5 2l5-2`;return pa(`M${x-8} ${y+6}C${x-4} ${y-20} ${x-2} ${y-50} ${x+3} ${y-76}h5C${x+6} ${y-48} ${x+6} ${y-20} ${x+9} ${y+6}Z`,"#8a683f")+ln(t,"#5d4227",1.3)+[-2.95,-2.5,-2,-1.5,-1.05,-.6,-.15].map((a,i)=>{const X=x+5,Y=y-76,L=40,ex=X+Math.cos(a)*L,ey=Y+Math.sin(a)*L*.7+12;let l="";for(let j=2;j<11;j++){const t=j/10,bx=X+(ex-X)*t,by=Y+(ey-Y)*t-Math.sin(Math.PI*t)*9,s=Math.cos(a)<0?-1:1;l+=dab(bx,by,s>0?.95:2.2,11-t*5)+dab(bx,by,s>0?-.45:-2.7,8-t*4)}return pa(l,i%2?"#3f8a5c":"#2b6b4b")}).join("")+`<g fill="#c9773a">${[-7,-3,1,-5,0].map((d,i)=>`<circle cx="${x+3+d}" cy="${y-68+i*2.4}" r="2.400"/>`).join("")}</g>`+bush(x-18,y+8,13,q,KIND[6],"#e89a45")}];
+// Уступ: лужайка, каменная стенка по изогнутому краю, зелень свисает через край
+const HW=38,sag=x=>13*(1-((x-180)/180)**2);
+function wall(y,q){const c=["","",""];let cap="",gr="",gl="",fl="";
+ for(let r=0;r<3;r++)for(let x=-8-q()*14;x<362;){const w=16+q()*17,X=Math.max(x,0),E=Math.min(x+w-1.6,360);if(E>X+3)c[q()*3|0]+=`M${f1(X+2)} ${f1(y+6+r*10.6+sag(X))}L${f1(E-2)} ${f1(y+6+r*10.6+sag(E))}q2 0 2 2v5.500q0 2 -2 2L${f1(X+2)} ${f1(y+15.5+r*10.6+sag(X))}q-2 0 -2 -2v-5.500q0 -2 2 -2`;x+=w}
+ const top=d=>`M0 ${y+d}Q180 ${y+26+d} 360 ${y+d}`;
+ for(let i=0;i<7;i++){const x=q()*360,n=8+q()*16;for(let j=0;j<n;j++){const X=x+(q()-.5)*34,Y=y+sag(x)-3+q()*q()*26;(j%3?gr+=dab(X,Y,1.57+(q()-.5)*1.6,7):gl+=dab(X,Y-2,1.57+(q()-.5)*1.8,6));if(i%2&&j%5==0)fl+=`<circle cx="${f1(X)}" cy="${f1(Y)}" r="1.900"/>`}}
+ return pa(`${top(0)}V${y+HW}Q180 ${y+26+HW} 0 ${y+HW}Z`,"#453f34")+c.map((d,i)=>pa(d,ST[i])).join("")+ln(top(1),"#d8c8a4",6)+ln(top(4.5),"#3a3429",1.4,'opacity=".6"')+pa(gr,"#2f7a50")+pa(gl,"#74b677")+`<g fill="#f7ddd2">${fl}</g>`}
+const steps=(x,y,v=0)=>{let s="";for(let i=0;i<6;i++){const w=23+v+i*2.6,Y=y+i*7.6;s+=`<rect x="${x-w}" y="${f1(Y)}" width="${2*w}" height="8" fill="#7b715c"/><rect x="${x-w-1}" y="${f1(Y)}" width="${2*w+2}" height="3.600" rx="1.500" fill="#d3c5a3"/>`}return s};
+const fall=(x,y)=>pa(`M${x-17} ${y-3}h34l4 ${HW+8}h-42Z`,"url(#wat)")+ln([-11,-5,1,7,12].map((d,i)=>`M${x+d} ${y+(i%2)*4}l${f1(d*.14)} ${HW-2-(i%3)*5}`).join(""),"#e6fbf8",1.5,'opacity=".75"')+pa(`M${x-22} ${y-6}h7v${HW+6}h-9ZM${x+22} ${y-6}h-7v${HW+6}h9Z`,"#b9ab8c");
+const pond=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="47" ry="16" fill="#a39678"/><ellipse cx="${x}" cy="${y-.5}" rx="42" ry="12.500" fill="#2b7984"/><ellipse cx="${x}" cy="${y-6}" rx="22" ry="4" fill="#d4f3f0" opacity=".55"/>`+ln(`M${x-30} ${y+4}q8-3 16 0M${x+10} ${y+6}q8-3 16 0`,"#a5dfe0",1.3,'opacity=".7"');
+// Противоположные слова: гирлянда между ними, посередине медальон со стрелками; горит, когда оба слова выучены
+function link(x,y,w,s,p){const o=open(p),x0=x-w,x1=x+w,c=y+2*s,pt=t=>[f1((1-t)**2*x0+2*(1-t)*t*x+t*t*x1),f1((1-t)**2*y+2*(1-t)*t*c+t*t*y)],[mx,my]=pt(.5),r=Math.min(10,w*.24),k=o?"#f4ca84":"#8b8069";
+ return`<path ${o&&!shown.has(p[0])?'class="sp"':""} pathLength="120" stroke-dasharray="${o?120:"2.5 4"}" d="M${x0} ${y}Q${x} ${c} ${x1} ${y}" fill="none" stroke="${o?"#debd92":k}" stroke-width="${o?2.2:1.5}" stroke-linecap="round" ${o?"":'opacity=".7"'}/>`
+ +[.13,.27,.73,.87].map(v=>{const[a,b]=pt(v);return o?`<circle cx="${a}" cy="${b+3}" r="${f1(r*.9)}" fill="url(#glow)"/><circle cx="${a}" cy="${b+2}" r="${f1(r*.2)}" fill="#fff0cf"/>`:`<circle cx="${a}" cy="${b+2}" r="${f1(r*.17)}" fill="${k}" opacity=".7"/>`}).join("")
+ +(o?`<circle cx="${mx}" cy="${my}" r="${f1(r*2.4)}" fill="url(#glow)"/>`:"")+`<circle cx="${mx}" cy="${my}" r="${f1(r)}" fill="#0d2e25" stroke="${k}" stroke-width="1.4"/>`
+ +ln(`M${f1(mx-r*.55)} ${my}H${f1(mx+r*.55)}M${f1(mx-r*.27)} ${f1(my-r*.32)}L${f1(mx-r*.55)} ${my}L${f1(mx-r*.27)} ${f1(my+r*.32)}M${f1(mx+r*.27)} ${f1(my-r*.32)}L${f1(mx+r*.55)} ${my}L${f1(mx+r*.27)} ${f1(my+r*.32)}`,k,f1(r*.17))}
+function bridge(x,y,h,p,dryBed){const o=open(p),d=`M${x-h} ${y}Q${x} ${y-h*1.15} ${x+h} ${y}`,r=`M${x-h} ${y-9}Q${x} ${y-h*1.15-10} ${x+h} ${y-9}`;
+ return(dryBed?"":`<path d="M${x-h*.62} ${y+2}Q${x} ${y+9} ${x+h*.62} ${y+2}L${x+h*.8} ${y+26}Q${x} ${y+18} ${x-h*.8} ${y+26}Z" fill="#3c8f97" opacity=".55"/>`)+
+ (o?`<path class="${shown.has(p[0])?"":"sp"}" stroke-dasharray="120" d="${d}" fill="none" stroke="#debd92" stroke-width="6.5"/><path d="${r}" fill="none" stroke="#f4ca84" stroke-width="2"/>${[.12,.5,.88].map(t=>{const X=x-h+2*h*t,Y=y-h*1.15*2*t*(1-t);return`<path d="M${X} ${Y}v-10" stroke="#f4ca84" stroke-width="2"/>`}).join("")}`
+ :`<path d="${d}" fill="none" stroke="#debd92" stroke-width="3" stroke-dasharray="3 7" opacity=".6"/><path d="M${x-h-2} ${y+2}v-13M${x+h+2} ${y+2}v-13" stroke="#debd92" stroke-width="4" stroke-linecap="round"/>`)}
+let grew=new Set,shown=new Set(BR.filter(open).map(p=>p[0]));
+// Живая изгородь у подножия стенки: три плана зелени, дальний темнее
+const hedge=(y,q)=>{let o="";[["#0c3a2f",24,-3],["#14513f",17,4],["#1e6749",11,10]].forEach(([c,r,d],l)=>{let s="",t="",m="";for(let x=-10+l*9;x<372;x+=r*(1.05+q()*.7)){const k=r*(.75+q()*.5),Y=y+sag(x)+d;s+=cloud(x,Y,k,q);for(let i=0;i<k*.8;i++){const a=-q()*Math.PI,u=k*(.4+q()*.6);t+=dab(x+Math.cos(a)*u,Y+Math.sin(a)*u*.85,a+q()-.5,5);if(i%3==0)m+=dab(x-k*.2+Math.cos(a)*u*.6,Y-k*.2+Math.sin(a)*u*.5,-2+q(),4.5)}}o+=pa(s+t,c)+pa(m,["#1b5a47","#2c7a58","#4f9c68"][l],'opacity=".8"')});return o};
+// Травинки одной лужайки; рисуются один раз и переиспользуются
+const TURF=(()=>{const q=rnd(5),c=["","","",""];let d="";for(let i=0;i<950;i++){const v=Math.sqrt(q())*268,x=q()*366-3,s=3+v/268*7,r=q(),n=r<.35?0:r<.65?1:r<.92?2:3;c[n]+=`M${f1(x)} ${f1(v)}q${f1((q()-.5)*s*.6)} ${f1(-s*.6)} ${f1((q()-.5)*s)} ${f1(-s)}`;if(i%23==0)d+=`<circle cx="${f1(x)}" cy="${f1(v-s)}" r="1.200"/>`}return`<g id="turf">${c.map((d,i)=>ln(d,["#0f4534","#4f9a5e","#8cc47a","#c9e49a"][i],[1.5,1.1,.9,.8][i],`opacity="${[.45,.42,.38,.4][i]}"`)).join("")}<g fill="#fff6e0" opacity=".75">${d}</g></g>`})();
+// кромка травы над камнем
+ const fringe=(y,q)=>{let a="",c="";for(let x=0;x<360;x+=2.600){const t=dab(x,y+sag(x)+1,-1.57+(q()-.5)*.9,6+q()*6);q()<.6?a+=t:c+=t}return pa(a,"#3f8a54")+pa(c,"#7dbb6d")};
+// Цветок: 0 ромашка, 1 тюльпан, 2 мак, 3 лаванда, 4 россыпь
+const flo=(x,y,t,c,s,q)=>{const h=(8+q()*8)*s;let o=ln(`M${f1(x)} ${f1(y)}q${f1((q()-.5)*4)} ${f1(-h/2)} ${f1((q()-.5)*3)} ${f1(-h)}`,"#3f8a54",1.1*s)+pa(dab(x,y-h*.4,-.4,5*s)+dab(x,y-h*.25,-2.7,5*s),"#5fae64");const e=`translate(${f1(x)} ${f1(y-h)}) scale(${s})`;
+ return o+`<g transform="${e}">`+[
+  [0,1,2,3,4,5,6].map(j=>`<circle cx="${f1(Math.cos(j*.897)*2.6)}" cy="${f1(Math.sin(j*.897)*2.6)}" r="1.7" fill="${c}"/>`).join("")+`<circle r="1.5" fill="#e9a93c"/>`,
+  `<path d="M-3 0Q-3.600 -5 -1.500 -6.500L0 -3.800L1.500 -6.500Q3.600 -5 3 0Q0 2.600 -3 0Z" fill="${c}" stroke="#0003" stroke-width=".4"/>`,
+  `<circle cx="-2" cy="-1" r="2.700" fill="${c}"/><circle cx="2" cy="-1" r="2.700" fill="${c}"/><circle cx="0" cy="-3" r="2.500" fill="${c}"/><circle r="1.100" fill="#3a2430"/>`,
+  [0,1,2,3,4,5].map(j=>`<ellipse cx="${j%2?.7:-.7}" cy="${-j*2.1}" rx="1.300" ry="1.800" fill="${c}"/>`).join(""),
+  [0,1,2,3,4].map(j=>`<circle cx="${f1((q()-.5)*7)}" cy="${f1(-q()*5)}" r="1.500" fill="${c}"/>`).join("")][t%5]+"</g>"};
+// Грядка у дерева: цветы той же породы, что и крона; плодовые роняют плоды. Чем старше корень, тем гуще
+const bed=(n,X,y,g,q)=>{const K=KIND[n%10],m=6+Math.round(11*g);let o="";for(let i=0;i<m;i++){const side=i%3==2,x=X+(side?(i%2?1:-1)*(55+q()*14):(q()-.5)*112),v=side?y+14+q()*40:y-2+q()*14;o+=shade(x,v+1,7,2)+flo(x,v,n%5,i%4==3?"#fffaf0":K[4],1.1+q()*.5,q)}
+ if(!K[5])for(let i=0;i<3;i++){const x=X+(q()-.5)*70,v=y+4+q()*8;o+=`<circle cx="${f1(x)}" cy="${f1(v)}" r="3.200" fill="${K[4]}"/><circle cx="${f1(x-1)}" cy="${f1(v-1)}" r="1" fill="#fff" opacity=".5"/>`}return o};
+const FLW=["#f7ddd2","#f4ca84","#fffaf0","#e9a7a0","#c9bde8","#f2d94e","#e8837a"];
+function garden(){const R=Object.keys(ROOTS),N=R.length/2,TOP=212,K=.82,WL=66,P=i=>[R[2*i],R[2*i+1]],ys=Array.from({length:N}).reduce((a,_,i)=>[...a,i?a[i-1]+WL+HW+84+62*Math.max(...P(i).map(k=>age(trees(k)))):TOP],[]),H=ys[N-1]+WL+HW+14,q=rnd(11);let s="",b="";
+ const Y=i=>ys[i],tx=j=>j?272:88,T0=TOP-32;
+ // небо, луна, горы в дымке
+ s+=`<rect y="-30" width="360" height="${TOP+10}" fill="url(#sky)"/>`+`<g fill="#fff6dc">${Array.from({length:26},()=>`<circle cx="${f1(q()*360)}" cy="${f1(q()*82-12)}" r="${f1(.5+q()*.8)}" opacity="${f1(.3+q()*.6)}"/>`).join("")}</g><circle cx="286" cy="62" r="58" fill="url(#glow)"/><circle cx="286" cy="62" r="15" fill="#fff0cf"/><g fill="#e3cfa6" opacity=".6"><circle cx="281" cy="58" r="3.200"/><circle cx="291" cy="66" r="2.400"/><circle cx="289" cy="56" r="1.600"/></g>`
+  +pa(`M0 ${T0-44}L34 ${T0-74}L58 ${T0-58}L98 ${T0-98}L128 ${T0-70}L150 ${T0-82}L196 ${T0-52}L236 ${T0-86}L262 ${T0-66}L304 ${T0-104}L336 ${T0-72}L360 ${T0-84}V${TOP}H0Z`,"url(#m1)")+pa(`M98 ${T0-98}L128 ${T0-70}L112 ${T0-74}L104 ${T0-60}ZM304 ${T0-104}L336 ${T0-72}L318 ${T0-78}L310 ${T0-60}ZM236 ${T0-86}L262 ${T0-66}L246 ${T0-68}Z`,"#3d6f70",'opacity=".45"')
+  +pa(`M0 ${T0-26}C40 ${T0-58} 74 ${T0-56} 116 ${T0-32}S196 ${T0-58} 238 ${T0-40}S320 ${T0-62} 360 ${T0-36}V${TOP}H0Z`,"url(#m2)")
+  +ln(`M-10 ${T0-30}H150M190 ${T0-38}H380M60 ${T0-18}H300`,"#f3dcb0",7,'opacity=".16"')
+  +pa(`M0 ${T0-10}C60 ${T0-34} 120 ${T0-30} 180 ${T0-16}S300 ${T0-34} 360 ${T0-16}V${TOP}H0Z`,"url(#m3)")
+  +[222,231,241,330,341,350,12,22].map((x,i)=>cyp(x,T0-8,24+i*7%17,q)).join("");
+ for(let i=0;i<N;i++){const y=Y(i),t=i?Y(i-1)+WL+10:T0+6,f=180;
+  s+=pa(i?`M0 ${t}H360V${y+WL+4}Q180 ${y+WL+30} 0 ${y+WL+4}Z`:`M0 ${t}Q180 ${t-22} 360 ${t}V${y+WL+4}Q180 ${y+WL+30} 0 ${y+WL+4}Z`,"url(#lawn)");
+  s+=`<use href="#turf" transform="${i%2?`translate(360 ${y-196}) scale(-1 1)`:`translate(0 ${y-196})`}" ${i?"":'clip-path="inset(176px 0 0 0)"'}/><ellipse cx="${f}" cy="${y+12}" rx="165" ry="62" fill="url(#pool)"/>`}
+ s+=`<rect y="${T0}" width="360" height="${H-T0}" fill="url(#vig)"/>`;
+ const path=(x0,y0,x1,y1,m,w0)=>{const e=(a,c,d,f,t)=>(1-t)**3*a+3*(1-t)**2*t*c+3*(1-t)*t*t*d+t**3*f,L=[],Rr=[];let st="",ed="",y2=y1+5;
+  for(let j=0;j<=26;j++){const t=j/26,x=e(x0,x0,x1,x1,t),yy=e(y0,y0+(y2-y0)*.62,y0+(y2-y0)*.42,y2,t),w=w0+(20-w0)*t;L.push([f1(x-w),f1(yy)]);Rr.unshift([f1(x+w),f1(yy)]);
+   if(j<26)for(let k=0;k<3;k++){const X=x+(k-1)*w*.62+(q()-.5)*4,r=w*.27;st+=`M${f1(X-r)} ${f1(yy)}q${f1(r)} ${f1(-r*.75)} ${f1(2*r)} 0q${f1(-r)} ${f1(r*.75)} ${f1(-2*r)} 0`}
+   for(const sd of[-1,1])ed+=dab(x+sd*w,yy+2,-1.57+sd*(.3+q()*.8),6+q()*5)}
+  return pa("M"+L.join("L")+"L"+Rr.join("L")+"Z","url(#pth)",'opacity=".95"')+pa(st,"#e6d6b0",'opacity=".55"')+pa(ed,"#3f8a56")};
+ const tufts=(i,y)=>{let o="";for(let c=0;c<9;c++){const X=q()*340+10,V=y-8+q()*56,col=FLW[(i+c)%7];if((Math.abs(X-88)<70||Math.abs(X-272)<70||Math.abs(X-180)<30)&&V>y-16)continue;let g="",h="";for(let j=0;j<9;j++){const a=-1.57+(j-4)*.2+(q()-.5)*.2,l=10+q()*10;g+=dab(X+(j-4)*.9+Math.cos(a)*l*.5,V+Math.sin(a)*l*.5,a,l*.55);if(j%3==0)h+=dab(X+(j-4)*.9+Math.cos(a)*l*.5,V+Math.sin(a)*l*.5-1,a,l*.4)}o+=shade(X,V+1,15,4)+pa(g,c%2?"#4f9a5e":"#3b8a52")+pa(h,"#a6d98a");}return o};
+ s+=`<defs>${TURF}<g id="hdg">${hedge(0,q)}</g><g id="frg">${fringe(0,q)}</g></defs>`;
+ const ref=(id,y,i)=>`<use href="#${id}" transform="${i%2?`translate(360 ${y}) scale(-1 1)`:`translate(0 ${y})`}"/>`;
+ s+=path(180,TOP-8,180,Y(0)+WL+sag(180),0,9);
+ for(let i=0;i<N;i++){const y=Y(i),e=y+WL+sag(180),p=BR.find(p=>trees(P(i)[0]).some(w=>p.includes(w.id))&&trees(P(i)[1]).some(w=>p.includes(w.id)));
+  s+=pa(`M0 ${y+WL+HW-2}Q180 ${y+WL+HW+24} 360 ${y+WL+HW-2}v26Q180 ${y+WL+HW+50} 0 ${y+WL+HW+24}Z`,"#04170f",'opacity=".4"')+wall(y+WL,q)+ref("frg",y+WL-2,i);
+  if(i<N-1)s+=ref("hdg",y+WL+HW+2,i)+path(180,e+HW+2,180+(i%2?-8:8),i+1<N-1?Y(i+1)+WL+sag(180):Y(i+1)+52,0,19)+steps(180,e-2);
+  else s+=`<rect y="${y+WL+20}" width="360" height="${H-y-WL-19}" fill="#2f6f4d"/><rect y="${y+WL+20}" width="360" height="${H-y-WL-19}" fill="url(#vig)"/>`+wall(y+WL,q)+ref("frg",y+WL-2,i);
+  s+=tufts(i,y)+shade(146,y+30,16,4)+shade(214,y+30,16,4);
+  P(i).forEach((k,j)=>{const X=tx(j);s+=plant(trees(k),X,y,K,2*i+j)+`<rect x="${X-50}" y="${y+15}" width="100" height="47" rx="9" fill="#0d2e25" opacity=".9"/><rect x="${X-47}" y="${y+18}" width="94" height="41" rx="7" fill="none" stroke="#debd92" stroke-opacity=".45"/>`;
+   b+=`<button data-t="${k}" style="left:${(X-62)/3.6}%;width:${124/3.6}%;top:${(i?Y(i-1)+WL:y-196)/H*100}%;height:${(y+62-(i?Y(i-1)+WL:y-196))/H*100}%">${A(`<b>${ROOTS[k][0]}</b>`)}<small>${ROOTS[k][S.l+1]}</small></button>`});
+  if(p)s+=link(180,y-40,86,34,p),b+=`<button class="br" data-b="${p[0]}" aria-label="${u("br")}" style="left:${152/3.6}%;width:${56/3.6}%;top:${(y-28)/H*100}%;height:${40/H*100}%"></button>`}
+ // вход: арка с розами и два фонаря над началом дороги
+ s+=`<g transform="translate(180 ${TOP-4}) scale(1.15)">${DECO[5](0,0,q)}</g><g transform="translate(120 ${TOP-4}) scale(.6)">${DECO[6](0,0,q)}</g><g transform="translate(240 ${TOP-4}) scale(.6)">${DECO[6](0,0,q)}</g>`;
+ return`<div class="rw"><svg viewBox="0 0 360 ${H}" aria-hidden="true">${s}</svg>${b}</div>`}
+// Одиночные слова: каменная грядка
+function row(R,m){const n=R.length,H=160,X=R.map((_,i)=>360*(i+.5)/n),T=R.map(trees),q=rnd(m*31+3),bs=[],t0=R.some(k=>st(k).b)?-28:18;
+ for(let i=0;i<n;i+=2){const p=BR.find(p=>T[i].some(w=>p.includes(w.id))&&T[i+1].some(w=>p.includes(w.id)));if(p)bs.push([(X[i]+X[i+1])/2,p])}
+ let c="",e="";for(let x=10;x<346;){const w=Math.min(16+q()*16,350-x);c+=`<rect x="${f1(x)}" y="92" width="${f1(w-1.5)}" height="11" rx="3.500" fill="${ST[q()*3|0]}"/>`;x+=w}for(let i=0;i<40;i++)e+=dab(20+q()*320,74+q()*14,q()*3,4);
+ return`<div class="rw"><svg viewBox="0 ${t0} 360 ${H-t0}" aria-hidden="true"><rect y="-29" width="360" height="${H+30}" fill="#2f6f4d"/><use href="#turf" transform="${m?`translate(360 -22) scale(-1 .68)`:`translate(0 -22) scale(1 .68)`}"/><ellipse cx="180" cy="60" rx="190" ry="52" fill="url(#pool)"/><rect y="-29" width="360" height="${H+30}" fill="url(#vig)"/>${pa("M18 66H342L352 96H8Z","#4b3524")+pa("M18 66H342L344 72H16Z","#2d1f14")+pa(e,"#6d5138")+c}<rect x="4" y="107" width="352" height="51" rx="14" fill="#0b2a21" opacity=".72"/>${bs.map(([x,p])=>link(x,60,40,15,p)).join("")}${T.map((W,i)=>plant(W,X[i],80,1)).join("")}</svg>
+ ${R.map((k,i)=>`<button data-t="${k}" style="left:${100*i/n}%;width:${100/n}%">${ar(by[k])}<small>${st(k).b?sh(by[k]):"?"}</small></button>`).join("")}
+ ${bs.map(([x,p])=>`<button class="br" data-b="${p[0]}" aria-label="${u("br")}" style="left:${(x-28)/3.6}%;width:${56/3.6}%;bottom:${5600/(H-t0)}%"></button>`).join("")}</div>`}
+const mini=s=>`<svg class="gl" viewBox="-30 -38 60 60" aria-hidden="true"><path d="M0 0V20" stroke="${WOOD}" stroke-width="4" stroke-linecap="round"/>${leaf(s,1)}</svg>`;
+
+let V="home",Q=[],T={},G=null,L=null,F=null,done=0,was={};
+const go=v=>{V=v;draw();scrollTo(0,0)};
+const home=()=>{T={};go("home");grew=new Set;shown=new Set(BR.filter(open).map(p=>p[0]))};
+const task=b=>b<1?"new":b<2?"quiz":b<3?"pair":b<4?"build":b<5?"fill":"sen"; // задание растёт вместе с листом
+// Предложения: открыты те, где начаты все слова
+const ready=s=>s.ids.every(i=>!i||st(i).b),SA=s=>A(s.t.join(" ")),job=w=>{const k=task(st(w.id).b),s=k=="fill"||k=="sen"?mix(SENT).find(s=>s.ids.includes(w.id)&&ready(s)):0;return s?{k,i:w.id,s}:{k:k=="fill"||k=="sen"?"build":k,i:w.id}};
+const form=i=>{for(const s of SENT){const n=s.ids.indexOf(i);if(n>=0)return s.t[n]}};
+const ask=()=>{const q=Q[0];if(!q)T={};else{T={k:q.k,i:q.i,q:q.s};const w=by[q.i];
+ if(q.k=="quiz")T.o=mix([w,...near(w).slice(0,3)]).map(v=>v.id);
+ if(q.k=="fill")T.o=mix([q.i,...near(w).filter(v=>!q.s.ids.includes(v.id)).slice(0,3).map(v=>v.id)]);
+ if(q.k=="sen"){const t=q.s.t,x=mix(WORDS).filter(v=>!q.s.ids.includes(v.id)).slice(0,2).map(v=>form(v.id)),r=mix([...t.slice(t.length>2?1:0),...x]);T.o=t.length>2?[t[0],...r]:r;T.s=t.length>2?[0]:[]} // первое слово подсказано: иначе верных порядков несколько
+ if(q.k=="build"){const a=letters(w.ar);do T.o=mix(a);while(T.o.join("")==w.ar);T.s=[]}
+ if(q.k=="pair"){const i=q.ids,w=mix([...i,...near(by[i[0]]).filter(v=>!i.includes(v.id)).slice(0,Math.max(0,4-i.length)).map(v=>v.id)]),t=mix(w);
+  G={t:w.flatMap((v,n)=>["t"+t[n],"w"+v]),own:i,ok:[],s:0,x:[],bad:new Set}}}
+ draw();scrollTo(0,0)};
+function water(W,force,x){const D=mix(force?W.filter(w=>st(w.id).b):due(W)),p=D.filter(w=>task(st(w.id).b)=="pair").map(w=>w.id);Q=[];
+ for(let i=0;i<p.length;i+=5)Q.push({k:"pair",ids:p.slice(i,i+5)});
+ for(const w of D)if(!p.includes(w.id))Q.push(job(w));
+ // Новые слова: сначала показать всё дерево, потом вопросы по нему
+ const N=fresh(W,x);for(let i=0;i<N.length;i+=5){const g=N.slice(i,i+5);Q.push(...g.map(w=>({k:"new",i:w.id})),...mix(g).map(w=>({k:"quiz",i:w.id})))}
+ was=Object.fromEntries(WORDS.map(w=>[w.id,stage(st(w.id).b)]));done=0;V="wt";ask()}
+const next=()=>{Q.shift();done++;ask()};
+function answer(i,ok){T.ok=ok;if(!i)return;set(i,rate(st(i),ok,Date.now()));if(!ok)Q.push({k:"quiz",i})}
+function tap(k){G.x=[];const n=k=>+k.slice(1);
+ if(!G.s||G.s[0]==k[0]&&G.s!=k)G.s=k;else if(G.s==k)G.s=0;
+ else if(n(G.s)==n(k)){G.ok.push(G.s,k);G.s=0;if(G.ok.length==G.t.length)for(const i of G.own)answer(i,!G.bad.has(i))}
+ else{G.bad.add(n(G.s[0]=="w"?G.s:k));G.x=[G.s,k];G.s=0}
+ draw()}
+function flash(){const p=pool(8),a=p.find(w=>w.id!=L.i),o=opp(a.id);L.i=a.id;L.o=mix([a,o&&Math.random()<.3?o:near(a)[0]]).map(w=>w.id);draw()}
+function hit(n){if(!L||L.f)return;if(L.o[n]==L.i){L.n++;L.s++;L.m=Math.max(L.m,L.s);L.bad=0}else{miss(L.i);L.s=0;L.bad=L.i}flash()}
+const act={home,wt(){water(WORDS)},wf(){water(trees(F))},wx(){water(trees(F),0,99)},ws(){water(WORDS,0,S.n)},hw(){water(hard(),1)},hd(){go("hd")},
+ ck(){Q=mix(unk()).map(w=>({i:w.id}));T={};done=0;go("ck")},li(){L=null;go("li")},lg(){L={e:Date.now()+6e4,n:0,s:0,m:0,bad:0};flash()},
+ nx:next,
+ ok(){const i=Q[0].i;S.day=[day(0,Date.now()),taken()+1];set(i,{...st(i),b:1,d:Date.now()});next()},
+ cy(){T={open:1,said:1};set(Q[0].i,{b:4,d:day(STEP[4],Date.now()),h:0});draw()},cn(){T={open:1};set(Q[0].i,{b:0,d:0,h:0});draw()},ac(){set(Q[0].i,{b:0,d:0,h:0});act.cx()},cx(){Q.shift();done++;T={};draw()},
+ cl(){if(T.k!="sen"||T.s.length>1||T.q.t.length<3)T.s.pop();draw()},
+ ph(){Q=[];T={};go("ph")},pg(){Q=mix(SENT.filter(ready)).slice(0,10).map(s=>({k:"sen",i:0,s}));done=0;ask()},
+ rw(){sure("rw",()=>{delete S.w[T.i];put();draw()})},rd(){sure("rd",()=>{for(const w of trees(F))delete S.w[w.id];put();T.i=0;draw()})},rs(){sure("rs",()=>{S.w={};S.r={};S.day=[0,0];put();home()})}};
+// Сброс вторым нажатием: системное окно confirm во встроенных просмотрах не открывается
+const sure=(k,f)=>{if(T.c==k){T.c=0;f()}else{T.c=k;draw()}},wipe=k=>btn(k,T.c==k?"no":"tx rs",u(T.c==k?"sure":k));
+const btn=(k,c="",l=u(k))=>`<button class="${c}" data-a="${k}">${l}</button>`,root=w=>{const r=ROOTS[w.r];return r?`${u("rt")} ${A(r[0])}${LN.some((l,i)=>w[l].startsWith(r[i+1]))?"":" — "+r[S.l+1]}`:""}; // смысл корня не показываем, если он сам и есть ответ
+const full=w=>{const o=opp(w.id);return`<h2>${tr(w)}</h2>${w.pl?`<p class="pl"><small>${u("pl")}</small> ${gild(w.pl,w.j)}</p>`:""}${o?`<p class="op">${u("op")}<br>${ar(o)}${st(o.id).b?" — "+tr(o):""}</p>`:""}`};
+const card=(w,show,tag="",top="")=>`<div class="c" aria-live="polite">${top}<p class="tag">${tag}</p>${ar(w)}${show?full(w):""}</div>`;
+function quest(){const k=T.k,w=by[T.i],tag=w?root(w):"";
+ if(k=="new")return card(w,1,tag||u("nwt"))+`<div class="act">${btn("ok","go",u("nx"))}</div>`;
+ if(k=="pair"){const f=G.ok.length==G.t.length;return`<p class="msg" role="status">${u("pr")}${f?" ✓":""}</p><div class="g">${G.t.map(k=>{const i=+k.slice(1),ok=G.ok.includes(k);return`<button data-w="${k}" class="${ok?"y":G.x.includes(k)?"x":""}" aria-pressed="${G.s==k}" ${ok?"disabled":""}>${k[0]=="t"?tr(by[i]):ar(by[i])}</button>`}).join("")}</div>${f?`<div class="act">${btn("nx","go")}</div>`:""}`}
+ if(T.ok!==undefined&&T.q)return`<div class="c" aria-live="polite">${T.ok&&w?mini(st(w.id)):""}<p class="tag">${T.ok?`${u("yes")} ✓ ${w?u("s"+stage(st(w.id).b)):""}`:`<b class="bad">${u("err")}</b>`}</p><p class="sn">${SA(T.q)}</p><h2>${tr(T.q)}</h2>${w?`<p class="op">${ar(w)} — ${tr(w)}</p>`:""}</div><div class="act">${btn("nx","go")}</div>`;
+ if(T.ok!==undefined)return card(w,1,T.ok?`${u("yes")} ✓ ${u("s"+stage(st(w.id).b))}`:`<b class="bad">${u("err")}</b>`,T.ok?mini(st(w.id)):"")+`<div class="act">${btn("nx","go")}</div>`;
+ if(k=="quiz")return card(w,0,tag)+`<p class="msg">${u("gs")}</p><div class="st">${T.o.map(i=>`<button data-g="${i}">${tr(by[i])}</button>`).join("")}</div>`;
+ if(k=="fill")return`<div class="c"><p class="tag">${u("fi")}</p><p class="sn">${A(T.q.t.map((t,n)=>T.q.ids[n]==T.i?"<u>\u2003\u2003\u2003</u>":t).join(" "))}</p><h2>${tr(T.q)}</h2></div><div class="g op4">${T.o.map(i=>`<button data-g="${i}">${A(i==T.i?T.q.t[T.q.ids.indexOf(i)]:form(i))}</button>`).join("")}</div>`;
+ if(k=="sen")return`<div class="c"><p class="tag">${u("se")}</p><h2>${tr(T.q)}</h2><p class="sn" aria-live="polite">${A(T.s.map(i=>T.o[i]).join(" ")||"…")}</p></div><div class="lt">${T.o.map((c,i)=>`<button data-c="${i}" ${T.s.includes(i)?"disabled":""}>${A(c)}</button>`).join("")}</div><div class="act">${btn("cl","",u("cl")+" ⌫")}</div>`;
+ return`<div class="c"><p class="tag">${u("bl")}</p><h2>${tr(w)}</h2><p class="a wd" aria-live="polite">${T.s.map(i=>T.o[i]).join("")||"…"}</p></div><div class="lt">${T.o.map((c,i)=>`<button data-c="${i}" ${T.s.includes(i)?"disabled":""}>${A(c)}</button>`).join("")}</div><div class="act">${btn("cl","",u("cl")+" ⌫")}</div>`}
+const info=(w,W)=>{const s=st(w.id);return`<div class="c sm" aria-live="polite"><p class="tag">${dry(s)?u("wl"):u("s"+stage(s.b))}</p>${ar(w)}${s.b?full(w)+(s.d>Date.now()?`<small>${u("nx2")} ${new Date(s.d).toLocaleDateString(["ru","uz-Latn","kk"][S.l],{day:"numeric",month:"long"})}</small>`:""):`<small>${eta(w,W)?u("e1").replace("{n}",S.n).replace("{d}",fmt(eta(w,W))):u("e0")}</small>${eta(w,W)?`<small>${u("e2")}</small>`:""}`}<ol class="wy">${U.way[S.l].map((t,i)=>`<li class="${i<s.b?"d":i==s.b?"n":""}">${i<s.b?"✓ ":""}${t}</li>`).join("")}</ol>${s.b?wipe("rw"):""}</div>`};
+const BIG={1:[[0,-140]],2:[[-78,-190],[78,-190]],3:[[-100,-150],[0,-262],[100,-150]],4:[[-108,-128],[-72,-240],[72,-240],[108,-128]],5:[[-112,-112],[-96,-205],[0,-284],[96,-205],[112,-112]]};
+const P={
+ home(){const d=due().length,f=fresh().length,h=hard().length;
+  return`<p class="mut">${u("gr")} <b>${WORDS.filter(w=>grown(w.id)).length}</b> / ${WORDS.length}</p><div class="ch">${unk().length?btn("ck"):""}${btn("li","","ϟ "+u("li"))}${btn("ph","",`${u("ph")} ${SENT.filter(ready).length} / ${SENT.length}`)}${h?btn("hd","",u("hd")+" "+h):""}</div>
+  <div>${garden()}${ROWS.map(row).join("")}</div>
+  <div class="pc" role="group" aria-label="${u("pc")}"><span>${u("pc")}</span>${[5,10,15].map(i=>`<button data-n="${i}" aria-pressed="${S.n==i}">${i}</button>`).join("")}</div>${unk().length<WORDS.length?wipe("rs"):""}
+  <div class="wt">${!d&&!f&&WORDS.some(w=>!st(w.id).b)?`<p class="mut">${u("pc2").replace("{n}",S.n)}</p>`:""}<button class="go" data-a="wt" ${d+f?"":"disabled"}>${d+f?u("wt"):u("wd")}<small>${d+f?[d&&u("wl")+" "+d,f&&u("nb")+" "+f].filter(Boolean).join(" · "):u("wn")}</small></button>${!f&&WORDS.some(w=>!st(w.id).b)?btn("ws","tx",u("ex")+" · "+u("nb")+" "+Math.min(S.n,WORDS.filter(w=>!st(w.id).b).length)):""}</div>`},
+ tree(){const W=trees(F),B=BIG[W.length],r=ROOTS[F],n=due(W).length+fresh(W).length,one=W.length==1;
+  return`${r?`<p class="rt">${A(r[0])}<br><small>${r[S.l+1]}</small></p>`:""}<div class="tr"><svg viewBox="-170 -326 340 336" style="z-index:0" aria-hidden="true"><ellipse cx="0" cy="0" rx="168" ry="24" fill="url(#pool)"/><path d="M-150 8Q0 -18 150 8Q0 16 -150 8Z" fill="#2f7350"/>${ln(Array.from({length:44},(_,i)=>`M${i*6.4-138} ${f1(6-11*(1-((i-21.5)/22)**2)+i%3*3)}l${i%2?2:-2} -8`).join(""),"#6fb069",1.3)}${one?`<g transform="scale(2.6)">${sprout(0,4)}</g>`:wood(B,W,Object.keys(ROOTS).indexOf(F),1.75)}</svg>
+  ${W.map((w,i)=>{const s=st(w.id);return`<button data-i="${w.id}" class="s${stage(s.b)} ${dry(s)?"dry":""}" aria-pressed="${T.i==w.id}" style="left:${170+B[i][0]}px;top:${326+B[i][1]}px">${ar(w)}${s.b?`<small>${sh(w).length<16?sh(w):""}</small>`:"<small>?</small>"}</button>`}).join("")}</div>
+  ${T.i?info(by[T.i],W):""}${n?btn("wf","go",u("wtr")):""}${W.filter(w=>!st(w.id).b).length>fresh(W).length?btn("wx","tx",u("ex")+" · "+(W.filter(w=>!st(w.id).b).length-fresh(W).length)):""}${!one&&W.some(w=>st(w.id).b)?wipe("rd"):""}`},
+ ph(){if(Q.length)return quest();const o=SENT.filter(ready);return`<p class="mut">${u("pho")} <b>${o.length}</b> / ${SENT.length}. ${o.length<SENT.length?u("phn"):""}</p>${o.map(s=>`<div class="sr">${SA(s)}<small>${tr(s)}</small></div>`).join("")}${o.length?`<div class="wt">${btn("pg","go")}</div>`:""}`},
+ br(){const p=BR.find(p=>p[0]==F);return`<div class="e"><svg viewBox="20 18 140 66" width="280" aria-hidden="true">${link(90,34,50,28,p)}</svg><h2>${open(p)?u("bo"):u("bc")}</h2>${p.map(i=>{const s=st(i);return`<div class="r">${mini(s)}<span>${s.b?tr(by[i]):"?"}<br><small>${u("s"+stage(s.b))}</small></span>${ar(by[i])}</div>`}).join("")}${btn("home","",u("hm"))}</div>`},
+ wt(){if(Q.length)return quest();const up=WORDS.filter(w=>stage(st(w.id).b)>was[w.id]);grew=new Set(up.map(w=>w.id));
+  return`<div class="e"><h2>${u("dn")}</h2>${up.map(w=>`<div class="r">${mini(st(w.id))}<span>${tr(w)}<br><small>${u("s"+stage(st(w.id).b))}</small></span>${ar(w)}</div>`).join("")}${btn("home","go",u("hm"))}</div>`},
+ ck(){if(!Q.length)return`<div class="e"><h2>${u("cd")}</h2>${btn("home","go",u("hm"))}</div>`;
+  return card(by[Q[0].i],T.open,`${done+1} / ${done+Q.length}`)+`<div class="act">${T.open?(T.said?btn("ac","no"):"")+btn("cx","go",u("nx")):btn("cn","",u("n"))+btn("cy","go",u("y"))}</div>`},
+ li(){const b=S.r.l?`${u("rec")} ${S.r.l}`:"";if(!L||L.f)return`<div class="e">${L?`<p class="big">${L.n}</p><p>${L.nr?u("nr"):b}</p><p>${u("bs")} ${S.r.s||0}</p>`:`<h2>${u("lis")}</h2><p>${b}</p>`}${btn("lg","go",L?u("mr"):u("st"))}${L?btn("home","",u("hm")):""}</div>`;
+  return`<div class="li"><span>${u("rg")} <b>${L.n}</b></span><span id="tm"></span><span>${u("sr")} <b>${L.s}</b></span></div><div class="c sw">${ar(by[L.i])}</div><p class="msg bad" role="status">${L.bad?`${ar(by[L.bad])} — ${tr(by[L.bad])}`:""}</p><div class="act">${L.o.map((i,n)=>`<button class="an" data-h="${n}">${n?"":"← "}${tr(by[i])}${n?" →":""}</button>`).join("")}</div>`},
+ hd(){const h=hard();return h.length?h.map(w=>`<div class="r">${mini(st(w.id))}<span>${tr(w)}</span>${ar(w)}</div>`).join("")+btn("hw","go"):`<p class="e">${u("hde")}</p>`}};
+function draw(){document.documentElement.lang=LN[S.l];const ss=V=="wt"||V=="ck"||V=="ph"&&Q.length;
+ $.innerHTML=`<header><div class="w"><nav>${V=="home"?`<a class="b" href="./" style="color:inherit;text-decoration:none">${["← К урокам","← Darslarga","← Сабақтарға"][S.l]}</a>`:btn("home","",u("bk"))}<div class="lang">${["Рус","O‘zb","Қаз"].map((t,i)=>`<button data-l="${i}" aria-pressed="${S.l==i}">${t}</button>`).join("")}</div></nav>${V=="home"?`<h1>${u("t")}</h1>`:V=="tree"?"":`<h2>${u(V)}</h2>`}${ss?`<div class="bar"><i style="width:${100*done/(done+Q.length||1)}%"></i></div>`:""}</div></header><main><div class="w">${P[V]()}</div></main>`;tick()}
+function tick(){if(V!="li"||!L||L.f)return;const n=Date.now(),e=document.getElementById("tm");
+ if(n>=L.e){L.f=1;L.nr=L.n>(S.r.l||0);if(L.nr)S.r.l=L.n;S.r.s=Math.max(S.r.s||0,L.m);put();draw()}else if(e)e.textContent=Math.ceil((L.e-n)/1000)}
+setInterval(tick,200);
+$.onclick=e=>{const b=e.target.closest("button");if(!b)return;const{a,w,l,n,c,h,t,i,g,b:br}=b.dataset;
+ if(a)act[a]();else if(w)tap(w);else if(c){T.s.push(+c);if(T.k=="sen"){if(T.s.length==T.q.t.length)answer(T.i,T.s.map(i=>T.o[i]).join(" ")==T.q.t.join(" "))}else if(T.s.length==T.o.length)answer(T.i,T.s.map(i=>T.o[i]).join("")==by[T.i].ar);draw()}else if(h)hit(+h);else if(g){answer(T.i,+g==T.i);draw()}
+ else if(t){F=ROOTS[t]?t:+t;T={i:ROOTS[t]?0:F};go("tree")}else if(i){T.i=+i;T.c=0;draw()}else if(br){F=+br;go("br")}else if(n){S.n=+n;put();draw()}else if(l){S.l=+l;put();draw()}
+ const f=$$(w?`[data-w="${w}"]`:l?`[data-l="${l}"]`:n?`[data-n="${n}"]`:h?`[data-h="${h}"]`:i?`[data-i="${i}"]`:"main .go");f&&f.focus({preventScroll:true})};
+let X=null; // смахивание в «Молнии»
+$.onpointerdown=e=>{const c=e.target.closest(".sw");if(c){X={c,x:e.clientX};c.setPointerCapture(e.pointerId)}};
+$.onpointermove=e=>{if(X){const d=e.clientX-X.x;X.c.style.transform=`translateX(${d}px) rotate(${d/25}deg)`}};
+$.onpointerup=$.onpointercancel=e=>{if(!X)return;const d=e.clientX-X.x,c=X.c;X=null;c.style.transform="";if(e.type=="pointerup"&&Math.abs(d)>50)hit(d>0?1:0)};
+draw();
+// Самопроверка: открыть файл с #test и смотреть консоль
+if(location.hash=="#test"){const n=Date.now(),C=(c,m)=>console[c?"log":"error"](c?"ok":"ОШИБКА",m),base=c=>c[0],same=(c,r)=>c==r||"أؤئء".includes(c)&&"أؤئء".includes(r)||r=="و"&&"وايى".includes(c);
+ C(WORDS.every((w,i)=>w.id==i+1&&w.ru&&w.uz&&w.kk&&w.src),"id и поля");C(LN.every(l=>new Set(WORDS.map(w=>w[l])).size==WORDS.length),"переводы не повторяются");
+ C(WORDS.every(w=>letters(w.ar).join("")==w.ar&&letters(w.pl||"ا").join("")==(w.pl||"ا")),"слова делятся на буквы без потерь");
+ const bad=WORDS.filter(w=>{const r=w.r?ROOTS[w.r][0].split(" "):[...w.i].map(i=>base(letters(w.ar)[i]));return[[w.ar,w.i],[w.pl,w.j]].some(([s,i])=>s&&(i.length!=3||[...i].some((x,n)=>!same(base(letters(s)[x]||" "),r[n]))))});C(!bad.length,"разметка букв корня "+bad.map(w=>w.id));
+ const bare=s=>s.replace(/\p{M}/gu,"").replace(/[ةت]$/,""),sb=SENT.filter(s=>s.t.length!=s.ids.length||!s.ru||!s.uz||!s.kk||s.ids.some((i,n)=>i&&!bare(s.t[n]).includes(bare(by[i].ar))));C(!sb.length,"предложения из слов словаря "+sb.map(s=>s.ru));C(WORDS.every(w=>SENT.some(s=>s.ids.includes(w.id))),"у каждого слова есть предложение");
+ let s=rate({b:1,d:0,h:0},0,n),d=[];C(s.b==1&&s.d==n&&s.h==1,"ошибка возвращает сегодня");for(let i=0;i<6;i++){s=rate({...s,d:0},1,n);d.push(Math.round((s.d-day(0,n))/864e5)+"s"+stage(s.b))}C(d.join()=="1s2,3s3,7s3,16s3,16s4,16s4","путь листа: 1, 3, 7, 16 дней, потом золотой");
+ C(rate({b:4,d:n+1e6,h:2},1,n).b==4,"полив раньше срока не растит")}
+</script></body></html>
