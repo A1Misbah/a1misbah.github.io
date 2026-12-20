@@ -40,91 +40,72 @@ main{flex:1;display:flex;flex-direction:column}main>.w{flex:1;display:flex;flex-
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lawn" x2="0" y2="1"><stop offset="0" stop-color="#0d3129"/><stop offset=".3" stop-color="#19503e"/><stop offset=".75" stop-color="#2f7350"/><stop offset="1" stop-color="#4b8d58"/></linearGradient><linearGradient id="wat" x2="0" y2="1"><stop offset="0" stop-color="#3c929c"/><stop offset="1" stop-color="#a9e0de"/></linearGradient><radialGradient id="shd"><stop offset="0" stop-color="#03140f" stop-opacity=".75"/><stop offset=".6" stop-color="#03140f" stop-opacity=".35"/><stop offset="1" stop-color="#03140f" stop-opacity="0"/></radialGradient><radialGradient id="pool"><stop offset="0" stop-color="#cfe08e" stop-opacity=".42"/><stop offset=".55" stop-color="#9cc877" stop-opacity=".16"/><stop offset="1" stop-color="#9cc877" stop-opacity="0"/></radialGradient><linearGradient id="vig"><stop offset="0" stop-color="#04170f" stop-opacity=".55"/><stop offset=".22" stop-color="#04170f" stop-opacity="0"/><stop offset=".78" stop-color="#04170f" stop-opacity="0"/><stop offset="1" stop-color="#04170f" stop-opacity=".55"/></linearGradient><linearGradient id="m1" x2="0" y2="1"><stop offset="0" stop-color="#5f8f8b"/><stop offset="1" stop-color="#c9b48c"/></linearGradient><linearGradient id="m2" x2="0" y2="1"><stop offset="0" stop-color="#3d7370"/><stop offset="1" stop-color="#8fa588"/></linearGradient><linearGradient id="m3" x2="0" y2="1"><stop offset="0" stop-color="#23554c"/><stop offset="1" stop-color="#4d8069"/></linearGradient><linearGradient id="pth" x2="0" y2="1"><stop offset="0" stop-color="#7d7158"/><stop offset="1" stop-color="#c5b08a"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#ffdf9c" stop-opacity=".55"/><stop offset="1" stop-color="#ffdf9c" stop-opacity="0"/></radialGradient><linearGradient id="sky" x2="0" y2="1"><stop offset="0" stop-color="#1d4a4a" stop-opacity="0"/><stop offset=".45" stop-color="#2f6664" stop-opacity=".9"/><stop offset=".78" stop-color="#a39a7c"/><stop offset="1" stop-color="#e9c48c"/></linearGradient></defs></svg><div id="app"></div>
 <script>
 // Корни: [буквы, смысл рус, узб, каз]. Общий смысл корня сформулирован для сада, в словаре его нет.
-const ROOTS={ktb:["ك ت ب","писать","yozish","жазу"],drs:["د ر س","учёба","o‘qish","оқу"],alm:["ع ل م","знание","bilim","білім"],fth:["ف ت ح","открывать","ochish","ашу"],dxl:["د خ ل","входить","kirish","кіру"],xrj:["خ ر ج","выходить","chiqish","шығу"],sdq:["ص د ق","правдивость","rostgo‘ylik","шыншылдық"],kdb:["ك ذ ب","ложь","yolg‘on","өтірік"],sal:["س أ ل","спрашивать","so‘rash","сұрау"],jwb:["ج و ب","отвечать","javob berish","жауап беру"]};
+const ROOTS={ktb:["ك ت ب","писать","yozish","жазу"],drs:["د ر س","учёба","o‘qish","оқу"],alm:["ع ل م","знание","bilim","білім"],fth:["ف ت ح","открывать","ochish","ашу"],sal:["س أ ل","спрашивать","so‘rash","сұрау"],jwb:["ج و ب","отвечать","javob berish","жауап беру"]};
 // Слова из словаря владельца: [id, корень, слово, номера букв корня (с нуля, размечено вручную), мн., номера во мн., рус, узб, каз, стр/№]
 // Узбекский и казахский носитель не проверял. id не менять: по ним хранится прогресс.
 const WORDS=[
 [1,"ktb","كَتَبَ","012","","","написал","yozdi","жазды","7/12"],
 [2,"ktb","كِتَاب","013","كُتُب","012","книга","kitob","кітап","2/48"],
-[3,"ktb","مَكْتَب","123","مَكَاتِب","134","рабочий стол","yozuv stoli","жазу үстелі","34/31"],
-[4,"ktb","مَكْتَبَة","123","مَكْتَبَات","123","библиотека","kutubxona","кітапхана","52/36"],
 [5,"drs","دَرَسَ","012","","","учился","o‘qidi (ta’lim oldi)","оқыды (білім алды)","7/6"],
 [6,"drs","دَرْس","012","دُرُوس","013","урок","dars","сабақ","2/45"],
 [7,"drs","مَدْرَسَة","123","مَدَارِس","134","школа","maktab","мектеп","12/17"],
-[8,"drs","تَدْرِيس","124","","","преподавание","dars berish","сабақ беру","64/35"],
 [9,"alm","عَلِمَ","012","","","узнал, знал","bildi","білді","7/33"],
-[10,"alm","عِلْم","012","عُلُوم","013","наука","fan, ilm","ғылым","21/9"],
-[11,"alm","عَالِم","023","عُلَمَاء","012","учёный","olim","ғалым","21/10"],
-[12,"alm","تَعَلَّمَ","123","","","выучил, изучил","o‘rgandi","үйренді","7/7"],
 [13,"alm","مُعَلِّم","123","مُعَلِّمُون","123","учитель","o‘qituvchi","мұғалім","2/42"],
 [14,"fth","فَتَحَ","012","","","открыл","ochdi","ашты","37/3"],
-[15,"fth","مَفْتُوح","124","","","открытый","ochiq","ашық","6/32"],
 [16,"fth","مِفْتَاح","124","مَفَاتِيح","135","ключ","kalit","кілт","19/5"],
-[17,"dxl","دَخَلَ","012","","","вошёл","kirdi","кірді","48/25"],
-[18,"dxl","دُخُول","013","","","въезд, вступление","kirish","кіріс","21/70"],
-[19,"dxl","أَدْخَلَ","123","","","ввёл","kiritdi","кіргізді","48/26"],
-[20,"dxl","دَاخِلَ","023","","","внутри","ichida","ішінде","69/18"],
-[21,"xrj","خَرَجَ","012","","","вышел","chiqdi","шықты","49/58"],
-[22,"xrj","خُرُوج","013","","","выход, выезд","chiqish","шығыс","48/27"],
-[23,"xrj","أَخْرَجَ","123","","","вынул, вынес","chiqardi","шығарды","50/64"],
-[24,"xrj","خَارِجَ","023","","","снаружи","tashqarida","сыртында","69/17"],
-[25,"sdq","صِدْق","012","","","правда","rostlik","шындық","54/27"],
-[26,"sdq","صَادِق","023","","","честный","rostgo‘y","адал","46/33"],
-[27,"sdq","صَدِيق","013","أَصْدِقَاء","123","друг","do‘st","дос","1/22"],
-[28,"sdq","صَدَقَة","012","صَدَقَات","012","благотворительность","sadaqa","садақа","77/22"],
-[29,"kdb","كَذَبَ","012","","","солгал","yolg‘on gapirdi","өтірік айтты","54/29"],
-[30,"kdb","كَذِب","012","","","ложь","yolg‘on","өтірік","54/28"],
-[31,"kdb","كَاذِب","023","كَاذِبُونَ","023","лжец","yolg‘onchi","өтірікші","19/3"],
+[17,"","دَخَلَ","012","","","вошёл","kirdi","кірді","48/25"],
+[21,"","خَرَجَ","012","","","вышел","chiqdi","шықты","49/58"],
+[27,"","صَدِيق","013","أَصْدِقَاء","123","друг","do‘st","дос","1/22"],
 [32,"sal","سَأَلَ","012","","","спросил","so‘radi","сұрады","9/8"],
 [33,"sal","سُؤَال","013","أَسْئِلَة","123","вопрос","savol","сұрақ","9/7"],
-[34,"sal","مَسْؤُولِيَّة","124","مَسْؤُولِيَّات","124","ответственность","mas’uliyat","жауапкершілік","55/59"],
 [35,"jwb","جَوَاب","013","أَجْوِبَة","123","ответ","javob","жауап","9/10"],
 [36,"jwb","أَجَابَ","123","","","ответил","javob berdi","жауап берді","9/11"],
 [37,"","كَبِير","013","كِبَار","013","большой","katta","үлкен","15/31"],
-[38,"","صَغِير","013","صِغَار","013","маленький","kichik","кішкентай","15/34"],
 [39,"","جَدِيد","013","جُدُد","012","новый","yangi","жаңа","15/56"],
-[40,"","قَدِيم","013","قُدَمَاء","012","старый (о вещи)","eski","ескі","15/57"],
-[41,"","سَهْل","012","","","лёгкий, простой","oson","оңай","15/46"],
-[42,"","صَعْب","012","","","сложный","qiyin","қиын","15/47"],
-[43,"","قَوِيّ","012","","","сильный","kuchli","күшті","69/23"],
-[44,"","ضَعِيف","013","","","слабый","kuchsiz","әлсіз","69/22"]
+[45,"","بَيْت","012","بُيُوت","013","дом","uy","үй","3/23"],
+[46,"","ذَهَبَ","012","","","пошёл","bordi","барды","7/1"],
+[47,"","جَاءَ","012","","","пришёл","keldi","келді","7/2"],
+[48,"","بَاب","012","أَبْوَاب","124","дверь","eshik","есік","34/36"],
+[49,"","طَالِب","023","طُلَّاب","013","студент","talaba","студент","2/44"],
+[50,"","مَسْجِد","123","مَسَاجِد","134","мечеть","masjid","мешіт","владелец"],
+[51,"","جَلَسَ","012","","","сел, сидел","o‘tirdi","отырды","7/5"],
+[52,"","مَدِينَة","013","مُدُن","012","город","shahar","қала","12/11"],
+[53,"","قَرَأَ","012","","","прочитал","o‘qidi (kitobni)","оқыды (кітапты)","7/13"],
+[54,"","فَهِمَ","012","","","понял","tushundi","түсінді","8/58"],
+[55,"","أَكَلَ","012","","","поел","yedi","жеді","7/34"],
+[56,"","شَرِبَ","012","","","выпил, попил","ichdi","ішті","8/37"],
+[38,"","صَغِير","013","صِغَار","013","маленький","kichik","кішкентай","15/34"],
+[40,"","قَدِيم","013","قُدَمَاء","012","старый (о вещи)","eski","ескі","15/57"]
 ].map(([id,r,ar,i,pl,j,ru,uz,kk,src])=>({id,r,ar,i,pl,j,ru,uz,kk,src}));
-const BR=[[17,21],[25,30],[33,35],[37,38],[39,40],[41,42],[43,44]]; // мостики: пары антонимов
+const BR=[[33,35],[46,47],[37,38],[39,40]]; // мостики: пары по смыслу
 // Предложения: [текст, id слова на каждом месте (0 — предлог), рус, узб, каз]. Составлены для сада из слов выше, в словаре их нет; владелец ещё не проверял
 const SENT=[
 ["كَتَبَ المُعَلِّمُ الدَّرْسَ",[1,13,6],"Учитель написал урок.","O‘qituvchi darsni yozdi.","Мұғалім сабақты жазды."],
-["الكِتَابُ جَدِيدٌ",[2,39],"Книга новая.","Kitob yangi.","Кітап жаңа."],
-["المَكْتَبُ كَبِيرٌ",[3,37],"Рабочий стол большой.","Yozuv stoli katta.","Жазу үстелі үлкен."],
-["المَكْتَبَةُ مَفْتُوحَةٌ",[4,15],"Библиотека открыта.","Kutubxona ochiq.","Кітапхана ашық."],
-["دَرَسَ الصَّدِيقُ فِي المَدْرَسَةِ",[5,27,0,7],"Друг учился в школе.","Do‘st maktabda o‘qidi.","Дос мектепте оқыды."],
-["الدَّرْسُ سَهْلٌ",[6,41],"Урок лёгкий.","Dars oson.","Сабақ оңай."],
-["التَّدْرِيسُ مَسْؤُولِيَّةٌ كَبِيرَةٌ",[8,34,37],"Преподавание — большая ответственность.","Dars berish — katta mas’uliyat.","Сабақ беру — үлкен жауапкершілік."],
-["عَلِمَ المُعَلِّمُ الجَوَابَ",[9,13,35],"Учитель узнал ответ.","O‘qituvchi javobni bildi.","Мұғалім жауапты білді."],
-["تَعَلَّمَ الصَّدِيقُ عِلْمًا جَدِيدًا",[12,27,10,39],"Друг изучил новую науку.","Do‘st yangi ilmni o‘rgandi.","Дос жаңа ғылымды үйренді."],
-["سَأَلَ العَالِمُ سُؤَالًا صَعْبًا",[32,11,33,42],"Учёный задал сложный вопрос.","Olim qiyin savol so‘radi.","Ғалым қиын сұрақ сұрады."],
-["فَتَحَ المُعَلِّمُ المَكْتَبَةَ بِالمِفْتَاحِ",[14,13,4,16],"Учитель открыл библиотеку ключом.","O‘qituvchi kutubxonani kalit bilan ochdi.","Мұғалім кітапхананы кілтпен ашты."],
-["دَخَلَ العَالِمُ المَكْتَبَةَ",[17,11,4],"Учёный вошёл в библиотеку.","Olim kutubxonaga kirdi.","Ғалым кітапханаға кірді."],
-["الدُّخُولُ سَهْلٌ وَالخُرُوجُ صَعْبٌ",[18,41,22,42],"Въезд лёгкий, а выезд сложный.","Kirish oson, chiqish esa qiyin.","Кіру оңай, ал шығу қиын."],
-["أَدْخَلَ العَالِمُ صَدِيقَهُ إِلَى المَكْتَبَةِ",[19,11,27,0,4],"Учёный ввёл своего друга в библиотеку.","Olim do‘stini kutubxonaga kiritdi.","Ғалым досын кітапханаға кіргізді."],
-["الكِتَابُ دَاخِلَ المَكْتَبِ",[2,20,3],"Книга внутри рабочего стола.","Kitob yozuv stolining ichida.","Кітап жазу үстелінің ішінде."],
-["خَرَجَ الصَّدِيقُ مِنَ المَدْرَسَةِ",[21,27,0,7],"Друг вышел из школы.","Do‘st maktabdan chiqdi.","Дос мектептен шықты."],
-["أَخْرَجَ المُعَلِّمُ الكِتَابَ مِنَ المَكْتَبِ",[23,13,2,0,3],"Учитель вынул книгу из рабочего стола.","O‘qituvchi kitobni yozuv stolidan chiqardi.","Мұғалім кітапты жазу үстелінен шығарды."],
-["المَكْتَبَةُ خَارِجَ المَدْرَسَةِ",[4,24,7],"Библиотека снаружи школы.","Kutubxona maktab tashqarisida.","Кітапхана мектептің сыртында."],
-["الصِّدْقُ قَوِيٌّ وَالكَذِبُ ضَعِيفٌ",[25,43,30,44],"Правда сильна, а ложь слаба.","Rostlik kuchli, yolg‘on esa kuchsiz.","Шындық күшті, ал өтірік әлсіз."],
-["المُعَلِّمُ صَادِقٌ",[13,26],"Учитель честный.","O‘qituvchi rostgo‘y.","Мұғалім адал."],
-["الصَّدَقَةُ سَهْلَةٌ",[28,41],"Благотворительность — дело лёгкое.","Sadaqa berish oson.","Садақа беру оңай."],
-["كَذَبَ الكَاذِبُ",[29,31],"Лжец солгал.","Yolg‘onchi yolg‘on gapirdi.","Өтірікші өтірік айтты."],
-["السُّؤَالُ صَعْبٌ وَالجَوَابُ سَهْلٌ",[33,42,35,41],"Вопрос сложный, а ответ лёгкий.","Savol qiyin, javob esa oson.","Сұрақ қиын, ал жауап оңай."],
-["أَجَابَ الصَّدِيقُ عَنِ السُّؤَالِ",[36,27,0,33],"Друг ответил на вопрос.","Do‘st savolga javob berdi.","Дос сұраққа жауап берді."],
+["دَرَسَ المُعَلِّمُ فِي المَدْرَسَةِ",[5,13,0,7],"Учитель учился в школе.","O‘qituvchi maktabda o‘qidi.","Мұғалім мектепте оқыды."],
+["ذَهَبَ المُعَلِّمُ إِلَى البَيْتِ",[46,13,0,45],"Учитель пошёл домой.","O‘qituvchi uyga bordi.","Мұғалім үйге барды."],
+["جَاءَ المُعَلِّمُ إِلَى المَدْرَسَةِ",[47,13,0,7],"Учитель пришёл в школу.","O‘qituvchi maktabga keldi.","Мұғалім мектепке келді."],
+["خَرَجَ المُعَلِّمُ مِنَ البَيْتِ",[21,13,0,45],"Учитель вышел из дома.","O‘qituvchi uydan chiqdi.","Мұғалім үйден шықты."],
+["الكِتَابُ فِي البَيْتِ",[2,0,45],"Книга дома.","Kitob uyda.","Кітап үйде."],
+["فَتَحَ الصَّدِيقُ البَابَ بِالمِفْتَاحِ",[14,27,48,16],"Друг открыл дверь ключом.","Do‘st eshikni kalit bilan ochdi.","Дос есікті кілтпен ашты."],
+["سَأَلَ الطَّالِبُ المُعَلِّمَ",[32,49,13],"Студент спросил учителя.","Talaba o‘qituvchidan so‘radi.","Студент мұғалімнен сұрады."],
+["عَلِمَ الطَّالِبُ الدَّرْسَ",[9,49,6],"Студент знал урок.","Talaba darsni bildi.","Студент сабақты білді."],
+["دَخَلَ الطَّالِبُ المَسْجِدَ",[17,49,50],"Студент вошёл в мечеть.","Talaba masjidga kirdi.","Студент мешітке кірді."],
+["جَلَسَ الصَّدِيقُ فِي المَسْجِدِ",[51,27,0,50],"Друг сидел в мечети.","Do‘st masjidda o‘tirdi.","Дос мешітте отырды."],
+["أَجَابَ الطَّالِبُ عَنِ السُّؤَالِ",[36,49,0,33],"Студент ответил на вопрос.","Talaba savolga javob berdi.","Студент сұраққа жауап берді."],
+["فَهِمَ الطَّالِبُ الجَوَابَ",[54,49,35],"Студент понял ответ.","Talaba javobni tushundi.","Студент жауапты түсінді."],
+["قَرَأَ الصَّدِيقُ الكِتَابَ الجَدِيدَ",[53,27,2,39],"Друг прочитал новую книгу.","Do‘st yangi kitobni o‘qidi.","Дос жаңа кітапты оқыды."],
+["المَدِينَةُ كَبِيرَةٌ",[52,37],"Город большой.","Shahar katta.","Қала үлкен."],
+["أَكَلَ الطَّالِبُ فِي البَيْتِ",[55,49,0,45],"Студент поел дома.","Talaba uyda ovqat yedi.","Студент үйде тамақ жеді."],
+["شَرِبَ الصَّدِيقُ فِي المَدْرَسَةِ",[56,27,0,7],"Друг попил в школе.","Do‘st maktabda suv ichdi.","Дос мектепте су ішті."],
 ["المِفْتَاحُ صَغِيرٌ",[16,38],"Ключ маленький.","Kalit kichik.","Кілт кішкентай."],
 ["الكِتَابُ قَدِيمٌ",[2,40],"Книга старая.","Kitob eski.","Кітап ескі."]
 ].map(([ar,ids,ru,uz,kk])=>({t:ar.split(" "),ids,ru,uz,kk}));
-const ROWS=[[37,38,39,40],[41,42,43,44]];
+const ROWS=[[46,47,45,21],[49,27,48],[17,51,50,52],[53,54,55,56],[37,38,39,40]];
 // Подписи: [рус, узб, каз]
 const U={ph:["Предложения","Gaplar","Сөйлемдер"],pho:["Открыто предложений:","Ochilgan gaplar:","Ашылған сөйлемдер:"],phn:["Предложение открывается, когда ты начал учить все его слова.","Gap uning hamma so‘zlarini o‘rganishni boshlaganingizda ochiladi.","Сөйлем оның барлық сөзін үйрене бастағанда ашылады."],pg:["Тренировать","Mashq qilish","Жаттығу"],
 fi:["Какое слово пропущено?","Qaysi so‘z tushib qolgan?","Қай сөз түсіп қалған?"],se:["Собери предложение","Gapni tuzing","Сөйлемді құра"],
 way:[["новое","значение","пара","по буквам","во фразе","предложение"],["yangi","ma’no","juft","harflab","iborada","gap"],["жаңа","мағына","жұп","әріптеп","тіркесте","сөйлем"]],
-rw:["Учить слово заново","So‘zni qaytadan o‘rganish","Сөзді қайтадан үйрену"],rd:["Сбросить это дерево","Bu daraxtni boshidan boshlash","Бұл ағашты басынан бастау"],sure:["Прогресс сотрётся. Нажми ещё раз","Natija o‘chadi. Yana bir marta bosing","Нәтиже өшеді. Тағы бір рет бас"],
+ls:["после урока {n}","{n}-darsdan keyin","{n}-сабақтан кейін"],rw:["Учить слово заново","So‘zni qaytadan o‘rganish","Сөзді қайтадан үйрену"],rd:["Сбросить это дерево","Bu daraxtni boshidan boshlash","Бұл ағашты басынан бастау"],sure:["Прогресс сотрётся. Нажми ещё раз","Natija o‘chadi. Yana bir marta bosing","Нәтиже өшеді. Тағы бір рет бас"],
 t:["Сад слов","So‘zlar bog‘i","Сөздер бағы"],gr:["Выросло листьев:","O‘sgan barglar:","Өскен жапырақ:"],
 wt:["Полить сад","Bog‘ni sug‘orish","Бақты суару"],wtr:["Полить дерево","Daraxtni sug‘orish","Ағашты суару"],wl:["пора полить","sug‘orish kerak","суару керек"],nb:["новых почек","yangi kurtak","жаңа бүршік"],wd:["На сегодня сад полит","Bugun bog‘ sug‘orildi","Бүгін бақ суарылды"],wn:["Возвращайся завтра","Ertaga qayting","Ертең қайта кел"],
 ck:["Отметить знакомые слова","Bilganlarimni belgilash","Білетін сөздерді белгілеу"],li:["Молния","Chaqmoq","Найзағай"],hd:["Трудные","Qiyinlari","Қиындары"],pc:["Новых почек в день","Kuniga yangi kurtak","Күніне жаңа бүршік"],
@@ -144,12 +125,18 @@ br:["Противоположность","Zidlik","Қарама-қарсылық
 dn:["Сад полит","Bog‘ sug‘orildi","Бақ суарылды"],cd:["Проверено","Tekshirildi","Тексерілді"],pl:["мн.","ko‘plik","көпше"],hm:["В сад","Bog‘ga","Баққа"],rs:["Сбросить весь сад","Butun bog‘ni boshidan boshlash","Бүкіл бақты басынан бастау"]};
 // внутри приложения (iframe) состояние и язык берём у родителя; слова открываются вместе с уроками
 const PP=(()=>{try{return parent!==window&&parent.NAHV||null}catch{return null}})();
-// shortcut: раскладка слов по урокам угадана (владелец не подтверждал); поправить можно только здесь
-const LES={ktb:1,drs:1,alm:1,fth:1,dxl:2,xrj:2,sdq:2,kdb:2,sal:2,jwb:2};
-if(PP){const n=PP.n(),ok=new Set(WORDS.filter(w=>(LES[w.r]||1)<=n).map(w=>w.id));for(const k in ROOTS)if((LES[k]||1)>n)delete ROOTS[k];WORDS.splice(0,WORDS.length,...WORDS.filter(w=>ok.has(w.id)));BR.splice(0,BR.length,...BR.filter(p=>p.every(i=>ok.has(i))));SENT.splice(0,SENT.length,...SENT.filter(x=>x.ids.every(i=>!i||ok.has(i))))}
+// Слова по урокам, список утвердил владелец: 5 исмов и 5 фи’лей в каждом. Новый урок — новая строка здесь и GW в index.html
+const LES=[[2,6,7,13,45,1,5,46,47,21],[48,16,49,27,50,14,32,9,17,51],[33,35,52,37,39,53,54,36,55,56]];
+const AFT={38:37,40:39}; // антоним сверх десяти: появляется, когда его пара выросла до зелёного листа
+for(const w of WORDS)w.n=LES.findIndex(a=>a.includes(AFT[w.id]||w.id))+1;
+const ALLW=[...WORDS]; // закрытые деревья подписываем номером урока
+if(location.hash!="#test"){let g={};try{g=(PP?PP.get():JSON.parse(localStorage.getItem("nahv-garden-proba"))||{}).w||{}}catch{}
+ const o=PP?PP.open():LES.map((_,i)=>i+1),b=i=>g[i]?g[i].b:0,ok=new Set(WORDS.filter(w=>b(w.id)||o.includes(w.n)&&(!AFT[w.id]||b(AFT[w.id])>2)).map(w=>w.id)),cut=(a,f)=>a.splice(0,a.length,...a.filter(f));
+ cut(WORDS,w=>ok.has(w.id));cut(BR,p=>p.every(i=>ok.has(i)));cut(SENT,x=>x.ids.every(i=>!i||ok.has(i)));ROWS.forEach(r=>cut(r,i=>ok.has(i)));cut(ROWS,r=>r.length);
+ const R=Object.keys(ROOTS);for(let i=0;i<R.length;i+=2)if(!WORDS.some(w=>w.r==R[i]||w.r==R[i+1])){delete ROOTS[R[i]];delete ROOTS[R[i+1]]}}
 const KEY="nahv-garden-proba",STEP=[0,0,1,3,7,16,16]; // через сколько дней поливать на каждой ступени
 // Ступень b: 0 почка, 1 показано, 2 росток, 3–5 зелёный, 6 золотой (вспомнилось через 16 дней)
-let S={l:0,w:{},n:10,day:[0,0],r:{}};try{const v=PP?PP.get():JSON.parse(localStorage.getItem(KEY));if(v&&v.w)S={...S,...v}}catch{}if(PP)S.l=PP.lang();
+let S={l:0,w:{},n:5,day:[0,0],r:{}};try{const v=PP?PP.get():JSON.parse(localStorage.getItem(KEY));if(v&&v.w)S={...S,...v}}catch{}if(PP)S.l=PP.lang();
 const put=()=>{if(PP){const{l,...g}=S;g.t=WORDS.length;g.k=WORDS.filter(w=>grown(w.id)).length;PP.set(g)}else try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const $=document.getElementById("app"),$$=q=>$.querySelector(q),u=k=>U[k][S.l],LN=["ru","uz","kk"],tr=w=>w[LN[S.l]],sh=w=>tr(w).split(/,| \(/)[0],by=Object.fromEntries(WORDS.map(w=>[w.id,w]));
 const letters=s=>s.match(/\p{L}\p{M}*/gu),A=s=>`<span class="a" lang="ar">${s}</span>`;
@@ -164,7 +151,7 @@ function rate(s,ok,now){
 const stage=b=>b<3?b:b<6?3:4,dry=s=>s.b>1&&s.d<=Date.now(),grown=id=>st(id).b>2,opp=id=>{const p=BR.find(p=>p.includes(id));return p&&by[p[0]==id?p[1]:p[0]]},open=p=>p.every(grown);
 const miss=id=>{const s=st(id);if(s.b)set(id,{...s,h:Math.min(s.h+1,3)})};
 const taken=()=>S.day[0]==day(0,Date.now())?S.day[1]:0;
-const due=(W=WORDS)=>W.filter(w=>st(w.id).b&&st(w.id).d<=Date.now()),rr=W=>{const g=new Map;W.filter(w=>!st(w.id).b).forEach(w=>g.set(w.r||w.id,[...g.get(w.r||w.id)||[],w]));const k=[...g.values()],o=[];for(let i=0;k.some(a=>i<a.length);i++)k.forEach(a=>a[i]&&o.push(a[i]));return o},fresh=(W=WORDS,x=0)=>rr(W).slice(0,Math.max(S.n-taken(),0)+x),hard=()=>WORDS.filter(w=>st(w.id).h),unk=()=>WORDS.filter(w=>!S.w[w.id]);
+const due=(W=WORDS)=>W.filter(w=>st(w.id).b&&st(w.id).d<=Date.now()),rr=W=>{const g=new Map;W.filter(w=>!st(w.id).b).forEach(w=>g.set(w.r||w.id,[...g.get(w.r||w.id)||[],w]));const k=[...g.values()],o=[];for(let i=0;k.some(a=>i<a.length);i++)k.forEach(a=>a[i]&&o.push(a[i]));return o.sort((a,b)=>a.n-b.n)},fresh=(W=WORDS,x=0)=>rr(W).slice(0,Math.max(S.n-taken(),0)+x),hard=()=>WORDS.filter(w=>st(w.id).h),unk=()=>WORDS.filter(w=>!S.w[w.id]);
 // Через сколько дней по обычному темпу откроется слово: 0 — сегодня (в порядке сада или в своём дереве)
 const eta=(w,W)=>{const r=Math.max(S.n-taken(),0),o=rr(WORDS),c=Math.min(o.indexOf(w),rr(W).indexOf(w));return c<r?0:1+Math.floor((c-r)/S.n)};
 const fmt=d=>new Date(day(d,Date.now())).toLocaleDateString(["ru","uz-Latn","kk"][S.l],{day:"numeric",month:"long"});
@@ -197,7 +184,7 @@ const bough=([x,y],w,y0=-34,young)=>{const b=x?0:w*1.3,c1=Math.min(y*.6,y0*1.25)
  return B(1.15,young?"#4c6b35":"#5d4227")+B(.8,young?"#86a95a":"#9b7448")+ln(`M${f1(x*.6)} ${f1(y*.7)}q${s*w} ${-w*3} ${s*w*3} ${-w*4}M${f1(x*.42)} ${f1(y*.62)}q${-s*w*.4} ${-w*3} ${-s*w*2.4} ${-w*4.4}`,young?"#6f9449":"#7d5b36",w*.45)};
 const TRUNK=pa("M-25 10C-15 7 -10 2 -8.500 -9C-7 -24 -9 -38 -6 -52Q0 -60 6 -52C9 -38 6 -24 8 -9C10 2 15 6 27 9C17 11 12 9 8 7C7 11 5 12 2 8C-2 13 -6 12 -8 7C-13 11 -18 12 -25 10Z","#6f4f2e")+pa("M-19 9C-11 4 -8 0 -7 -10C-5 -25 -7 -38 -5 -51Q-2 -55 1 -53C-1 -36 1 -18 -1 0Q-3 7 -8 6Q-12 9 -19 9Z","#a67e4f")+ln("M-4 2C-5 -14 -3 -26 -4 -42M1.500 5C2 -8 1 -22 2.500 -36M5 -2C4 -12 5 -20 4.500 -30","#4a331c",.9,'opacity=".65"')+ln("M-6 -8C-4.500 -20 -5.500 -32 -4 -46","#d3ab77",1,'opacity=".7"')+pa("M2 -26q3 -4 4 1q-1 4 -4 -1","#4a331c");
 // Рост корня 0..1: сколько его слов уже выросло до зелёного листа
-const age=W=>W.reduce((s,w)=>s+Math.min(st(w.id).b,3),0)/W.length/3;
+const age=W=>W.reduce((s,w)=>s+Math.min(st(w.id).b,3),0)/(W.length||1)/3;
 const shade=(x,y,a,b)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="url(#shd)"/>`;
 // Росток из земли: ни одно слово корня ещё не открыто
 const SEED=shade(0,7,34,9)+pa("M-19 8Q-12 -1 0 -1T19 8Q0 13 -19 8Z","#4b3524")+pa("M-14 6Q-8 0 1 0Q-4 4 -14 6Z","#6d5138")+ln("M0 1C2 -6 -1 -12 0 -19","#86b865",3.2)+pa("M0 -18C-5 -29 -15 -29 -19 -25C-16 -17 -8 -14 0 -18Z","#7fbf6b")+pa("M0 -18C4 -31 14 -33 19 -29C17 -20 9 -14 0 -18Z","#a5d98a")+ln("M-2 -19Q-9 -23 -15 -24M2 -19Q9 -24 15 -27","#4f8a48",.9);
@@ -299,14 +286,14 @@ function garden(){const R=Object.keys(ROOTS),N=R.length/2,TOP=212,K=.82,WL=66,P=
   else s+=`<rect y="${y+WL+20}" width="360" height="${H-y-WL-19}" fill="#2f6f4d"/><rect y="${y+WL+20}" width="360" height="${H-y-WL-19}" fill="url(#vig)"/>`+wall(y+WL,q)+ref("frg",y+WL-2,i);
   s+=tufts(i,y)+shade(146,y+30,16,4)+shade(214,y+30,16,4);
   P(i).forEach((k,j)=>{const X=tx(j);s+=plant(trees(k),X,y,K,2*i+j)+`<rect x="${X-50}" y="${y+15}" width="100" height="47" rx="9" fill="#0d2e25" opacity=".9"/><rect x="${X-47}" y="${y+18}" width="94" height="41" rx="7" fill="none" stroke="#debd92" stroke-opacity=".45"/>`;
-   b+=`<button data-t="${k}" style="left:${(X-62)/3.6}%;width:${124/3.6}%;top:${(i?Y(i-1)+WL:y-196)/H*100}%;height:${(y+62-(i?Y(i-1)+WL:y-196))/H*100}%">${A(`<b>${ROOTS[k][0]}</b>`)}<small>${ROOTS[k][S.l+1]}</small></button>`});
+   const z=trees(k).length?0:ALLW.find(w=>w.r==k).n;b+=`<button ${z?"disabled":`data-t="${k}"`} style="${z?"opacity:.8;":""}left:${(X-62)/3.6}%;width:${124/3.6}%;top:${(i?Y(i-1)+WL:y-196)/H*100}%;height:${(y+62-(i?Y(i-1)+WL:y-196))/H*100}%">${A(`<b>${ROOTS[k][0]}</b>`)}<small>${z?u("ls").replace("{n}",z):ROOTS[k][S.l+1]}</small></button>`});
   if(p)s+=link(180,y-40,86,34,p),b+=`<button class="br" data-b="${p[0]}" aria-label="${u("br")}" style="left:${152/3.6}%;width:${56/3.6}%;top:${(y-28)/H*100}%;height:${40/H*100}%"></button>`}
  // вход: арка с розами и два фонаря над началом дороги
  s+=`<g transform="translate(180 ${TOP-4}) scale(1.15)">${DECO[5](0,0,q)}</g><g transform="translate(120 ${TOP-4}) scale(.6)">${DECO[6](0,0,q)}</g><g transform="translate(240 ${TOP-4}) scale(.6)">${DECO[6](0,0,q)}</g>`;
  return`<div class="rw"><svg viewBox="0 0 360 ${H}" aria-hidden="true">${s}</svg>${b}</div>`}
 // Одиночные слова: каменная грядка
 function row(R,m){const n=R.length,H=160,X=R.map((_,i)=>360*(i+.5)/n),T=R.map(trees),q=rnd(m*31+3),bs=[],t0=R.some(k=>st(k).b)?-28:18;
- for(let i=0;i<n;i+=2){const p=BR.find(p=>T[i].some(w=>p.includes(w.id))&&T[i+1].some(w=>p.includes(w.id)));if(p)bs.push([(X[i]+X[i+1])/2,p])}
+ for(let i=0;i+1<n;i++){const p=BR.find(p=>T[i].some(w=>p.includes(w.id))&&T[i+1].some(w=>p.includes(w.id)));if(p)bs.push([(X[i]+X[i+1])/2,p])}
  let c="",e="";for(let x=10;x<346;){const w=Math.min(16+q()*16,350-x);c+=`<rect x="${f1(x)}" y="92" width="${f1(w-1.5)}" height="11" rx="3.500" fill="${ST[q()*3|0]}"/>`;x+=w}for(let i=0;i<40;i++)e+=dab(20+q()*320,74+q()*14,q()*3,4);
  return`<div class="rw"><svg viewBox="0 ${t0} 360 ${H-t0}" aria-hidden="true"><rect y="-29" width="360" height="${H+30}" fill="#2f6f4d"/><use href="#turf" transform="${m?`translate(360 -22) scale(-1 .68)`:`translate(0 -22) scale(1 .68)`}"/><ellipse cx="180" cy="60" rx="190" ry="52" fill="url(#pool)"/><rect y="-29" width="360" height="${H+30}" fill="url(#vig)"/>${pa("M18 66H342L352 96H8Z","#4b3524")+pa("M18 66H342L344 72H16Z","#2d1f14")+pa(e,"#6d5138")+c}<rect x="4" y="107" width="352" height="51" rx="14" fill="#0b2a21" opacity=".72"/>${bs.map(([x,p])=>link(x,60,40,15,p)).join("")}${T.map((W,i)=>plant(W,X[i],80,1)).join("")}</svg>
  ${R.map((k,i)=>`<button data-t="${k}" style="left:${100*i/n}%;width:${100/n}%">${ar(by[k])}<small>${st(k).b?sh(by[k]):"?"}</small></button>`).join("")}
@@ -371,7 +358,7 @@ const P={
  home(){const d=due().length,f=fresh().length,h=hard().length;
   return`<p class="mut">${u("gr")} <b>${WORDS.filter(w=>grown(w.id)).length}</b> / ${WORDS.length}</p><div class="ch">${unk().length?btn("ck"):""}${btn("li","","ϟ "+u("li"))}${btn("ph","",`${u("ph")} ${SENT.filter(ready).length} / ${SENT.length}`)}${h?btn("hd","",u("hd")+" "+h):""}</div>
   <div>${garden()}${ROWS.map(row).join("")}</div>
-  <div class="pc" role="group" aria-label="${u("pc")}"><span>${u("pc")}</span>${[5,10,15].map(i=>`<button data-n="${i}" aria-pressed="${S.n==i}">${i}</button>`).join("")}</div>${unk().length<WORDS.length?wipe("rs"):""}
+  <div class="pc" role="group" aria-label="${u("pc")}"><span>${u("pc")}</span>${[3,5,10].map(i=>`<button data-n="${i}" aria-pressed="${S.n==i}">${i}</button>`).join("")}</div>${unk().length<WORDS.length?wipe("rs"):""}
   <div class="wt">${!d&&!f&&WORDS.some(w=>!st(w.id).b)?`<p class="mut">${u("pc2").replace("{n}",S.n)}</p>`:""}<button class="go" data-a="wt" ${d+f?"":"disabled"}>${d+f?u("wt"):u("wd")}<small>${d+f?[d&&u("wl")+" "+d,f&&u("nb")+" "+f].filter(Boolean).join(" · "):u("wn")}</small></button>${!f&&WORDS.some(w=>!st(w.id).b)?btn("ws","tx",u("ex")+" · "+u("nb")+" "+Math.min(S.n,WORDS.filter(w=>!st(w.id).b).length)):""}</div>`},
  tree(){const W=trees(F),B=BIG[W.length],r=ROOTS[F],n=due(W).length+fresh(W).length,one=W.length==1;
   return`${r?`<p class="rt">${A(r[0])}<br><small>${r[S.l+1]}</small></p>`:""}<div class="tr"><svg viewBox="-170 -326 340 336" style="z-index:0" aria-hidden="true"><ellipse cx="0" cy="0" rx="168" ry="24" fill="url(#pool)"/><path d="M-150 8Q0 -18 150 8Q0 16 -150 8Z" fill="#2f7350"/>${ln(Array.from({length:44},(_,i)=>`M${i*6.4-138} ${f1(6-11*(1-((i-21.5)/22)**2)+i%3*3)}l${i%2?2:-2} -8`).join(""),"#6fb069",1.3)}${one?`<g transform="scale(2.6)">${sprout(0,4)}</g>`:wood(B,W,Object.keys(ROOTS).indexOf(F),1.75)}</svg>
@@ -401,8 +388,8 @@ $.onpointermove=e=>{if(X){const d=e.clientX-X.x;X.c.style.transform=`translateX(
 $.onpointerup=$.onpointercancel=e=>{if(!X)return;const d=e.clientX-X.x,c=X.c;X=null;c.style.transform="";if(e.type=="pointerup"&&Math.abs(d)>50)hit(d>0?1:0)};
 draw();
 // Самопроверка: открыть файл с #test и смотреть консоль
-if(location.hash=="#test"){const n=Date.now(),C=(c,m)=>console[c?"log":"error"](c?"ok":"ОШИБКА",m),base=c=>c[0],same=(c,r)=>c==r||"أؤئء".includes(c)&&"أؤئء".includes(r)||r=="و"&&"وايى".includes(c);
- C(WORDS.every((w,i)=>w.id==i+1&&w.ru&&w.uz&&w.kk&&w.src),"id и поля");C(LN.every(l=>new Set(WORDS.map(w=>w[l])).size==WORDS.length),"переводы не повторяются");
+if(location.hash=="#test"){const n=Date.now(),C=(c,m)=>console[c?"log":"error"](c?"ok":"ОШИБКА",m),base=c=>c[0],same=(c,r)=>c==r||"أؤئء".includes(c)&&"أؤئء".includes(r)||"وايى".includes(r)&&"وايى".includes(c);
+ C(new Set(WORDS.map(w=>w.id)).size==WORDS.length&&WORDS.every(w=>w.n&&w.ru&&w.uz&&w.kk&&w.src),"id и поля");C(LN.every(l=>new Set(WORDS.map(w=>w[l])).size==WORDS.length),"переводы не повторяются");
  C(WORDS.every(w=>letters(w.ar).join("")==w.ar&&letters(w.pl||"ا").join("")==(w.pl||"ا")),"слова делятся на буквы без потерь");
  const bad=WORDS.filter(w=>{const r=w.r?ROOTS[w.r][0].split(" "):[...w.i].map(i=>base(letters(w.ar)[i]));return[[w.ar,w.i],[w.pl,w.j]].some(([s,i])=>s&&(i.length!=3||[...i].some((x,n)=>!same(base(letters(s)[x]||" "),r[n]))))});C(!bad.length,"разметка букв корня "+bad.map(w=>w.id));
  const bare=s=>s.replace(/\p{M}/gu,"").replace(/[ةت]$/,""),sb=SENT.filter(s=>s.t.length!=s.ids.length||!s.ru||!s.uz||!s.kk||s.ids.some((i,n)=>i&&!bare(s.t[n]).includes(bare(by[i].ar))));C(!sb.length,"предложения из слов словаря "+sb.map(s=>s.ru));C(WORDS.every(w=>SENT.some(s=>s.ids.includes(w.id))),"у каждого слова есть предложение");
