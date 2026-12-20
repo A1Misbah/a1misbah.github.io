@@ -142,10 +142,15 @@ lis:["60 секунд: выбери перевод, смахни влево ил
 hde:["Здесь соберутся листья, которые чаще вянут","Ko‘proq so‘ladigan barglar shu yerda yig‘iladi","Жиі солатын жапырақтар осында жиналады"],hw:["Полить трудные","Qiyinlarini sug‘orish","Қиындарын суару"],
 br:["Противоположность","Zidlik","Қарама-қарсылық"],bo:["Огоньки горят: эти слова противоположны","Chiroqlar yonadi: bu so‘zlar zid ma’noli","Шамдар жанды: бұл сөздер қарама-қарсы"],bc:["Откроется, когда оба листа станут зелёными","Ikkala barg yashil bo‘lganda ochiladi","Екі жапырақ жасыл болғанда ашылады"],op:["Противоположное","Ziddi","Қарама-қарсысы"],
 dn:["Сад полит","Bog‘ sug‘orildi","Бақ суарылды"],cd:["Проверено","Tekshirildi","Тексерілді"],pl:["мн.","ko‘plik","көпше"],hm:["В сад","Bog‘ga","Баққа"],rs:["Сбросить весь сад","Butun bog‘ni boshidan boshlash","Бүкіл бақты басынан бастау"]};
+// внутри приложения (iframe) состояние и язык берём у родителя; слова открываются вместе с уроками
+const PP=(()=>{try{return parent!==window&&parent.NAHV||null}catch{return null}})();
+// shortcut: раскладка слов по урокам угадана (владелец не подтверждал); поправить можно только здесь
+const LES={ktb:1,drs:1,alm:1,fth:1,dxl:2,xrj:2,sdq:2,kdb:2,sal:2,jwb:2};
+if(PP){const n=PP.n(),ok=new Set(WORDS.filter(w=>(LES[w.r]||1)<=n).map(w=>w.id));for(const k in ROOTS)if((LES[k]||1)>n)delete ROOTS[k];WORDS.splice(0,WORDS.length,...WORDS.filter(w=>ok.has(w.id)));BR.splice(0,BR.length,...BR.filter(p=>p.every(i=>ok.has(i))));SENT.splice(0,SENT.length,...SENT.filter(x=>x.ids.every(i=>!i||ok.has(i))))}
 const KEY="nahv-garden-proba",STEP=[0,0,1,3,7,16,16]; // через сколько дней поливать на каждой ступени
 // Ступень b: 0 почка, 1 показано, 2 росток, 3–5 зелёный, 6 золотой (вспомнилось через 16 дней)
-let S={l:0,w:{},n:10,day:[0,0],r:{}};try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.w)S={...S,...v}}catch{}
-const put=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+let S={l:0,w:{},n:10,day:[0,0],r:{}};try{const v=PP?PP.get():JSON.parse(localStorage.getItem(KEY));if(v&&v.w)S={...S,...v}}catch{}if(PP)S.l=PP.lang();
+const put=()=>{if(PP){const{l,...g}=S;g.t=WORDS.length;g.k=WORDS.filter(w=>grown(w.id)).length;PP.set(g)}else try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const $=document.getElementById("app"),$$=q=>$.querySelector(q),u=k=>U[k][S.l],LN=["ru","uz","kk"],tr=w=>w[LN[S.l]],sh=w=>tr(w).split(/,| \(/)[0],by=Object.fromEntries(WORDS.map(w=>[w.id,w]));
 const letters=s=>s.match(/\p{L}\p{M}*/gu),A=s=>`<span class="a" lang="ar">${s}</span>`;
 const gild=(s,i)=>A(letters(s).map((c,n)=>i.includes(n)?`<b>${c}</b>`:c).join("").replaceAll("</b><b>","")),ar=w=>gild(w.ar,w.i);
@@ -382,7 +387,7 @@ const P={
   return`<div class="li"><span>${u("rg")} <b>${L.n}</b></span><span id="tm"></span><span>${u("sr")} <b>${L.s}</b></span></div><div class="c sw">${ar(by[L.i])}</div><p class="msg bad" role="status">${L.bad?`${ar(by[L.bad])} — ${tr(by[L.bad])}`:""}</p><div class="act">${L.o.map((i,n)=>`<button class="an" data-h="${n}">${n?"":"← "}${tr(by[i])}${n?" →":""}</button>`).join("")}</div>`},
  hd(){const h=hard();return h.length?h.map(w=>`<div class="r">${mini(st(w.id))}<span>${tr(w)}</span>${ar(w)}</div>`).join("")+btn("hw","go"):`<p class="e">${u("hde")}</p>`}};
 function draw(){document.documentElement.lang=LN[S.l];const ss=V=="wt"||V=="ck"||V=="ph"&&Q.length;
- $.innerHTML=`<header><div class="w"><nav>${V=="home"?`<a class="b" href="./" style="color:inherit;text-decoration:none">${["← К урокам","← Darslarga","← Сабақтарға"][S.l]}</a>`:btn("home","",u("bk"))}<div class="lang">${["Рус","O‘zb","Қаз"].map((t,i)=>`<button data-l="${i}" aria-pressed="${S.l==i}">${t}</button>`).join("")}</div></nav>${V=="home"?`<h1>${u("t")}</h1>`:V=="tree"?"":`<h2>${u(V)}</h2>`}${ss?`<div class="bar"><i style="width:${100*done/(done+Q.length||1)}%"></i></div>`:""}</div></header><main><div class="w">${P[V]()}</div></main>`;tick()}
+ $.innerHTML=`${PP&&V=="home"?"":`<header><div class="w"><nav>${V=="home"?`<a class="b" href="./" style="color:inherit;text-decoration:none">${["← К урокам","← Darslarga","← Сабақтарға"][S.l]}</a>`:btn("home","",u("bk"))}${PP?"":`<div class="lang">${["Рус","O‘zb","Қаз"].map((t,i)=>`<button data-l="${i}" aria-pressed="${S.l==i}">${t}</button>`).join("")}</div>`}</nav>${V=="home"?`<h1>${u("t")}</h1>`:V=="tree"?"":`<h2>${u(V)}</h2>`}${ss?`<div class="bar"><i style="width:${100*done/(done+Q.length||1)}%"></i></div>`:""}</div></header>`}<main><div class="w">${P[V]()}</div></main>`;tick()}
 function tick(){if(V!="li"||!L||L.f)return;const n=Date.now(),e=document.getElementById("tm");
  if(n>=L.e){L.f=1;L.nr=L.n>(S.r.l||0);if(L.nr)S.r.l=L.n;S.r.s=Math.max(S.r.s||0,L.m);put();draw()}else if(e)e.textContent=Math.ceil((L.e-n)/1000)}
 setInterval(tick,200);
