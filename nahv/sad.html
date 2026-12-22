@@ -26,7 +26,7 @@ main{flex:1;display:flex;flex-direction:column}main>.w{flex:1;display:flex;flex-
 .rt{text-align:center}.rt .a{font-size:38px;line-height:1.3;color:var(--gold);letter-spacing:.12em}
 .c{flex:1;min-height:260px;display:grid;align-content:center;justify-items:center;gap:6px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px;animation:in .25s}.c.sm{flex:none;min-height:0}
 .c>.a{font-size:clamp(54px,17vw,78px);line-height:1.5}.c.sm>.a{font-size:44px}.c h2{font-size:26px}.pl{font-size:27px;color:var(--mut)}.tag{font-size:15px;color:var(--sand);min-height:22px;margin-bottom:10px}.tag .a{font-size:24px;line-height:1.2;color:var(--gold)}.gl{width:74px;height:74px;overflow:visible}
-.op{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);width:min(100%,280px);color:var(--mut);font-size:16px}.op .a{font-size:28px;color:var(--ink)}
+.vw{font-size:24px;color:var(--gold);margin:-6px 0 4px}.op{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);width:min(100%,280px);color:var(--mut);font-size:16px}.op .a{font-size:28px;color:var(--ink)}
 .act{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px}.st{display:grid;gap:8px}
 .g{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1;grid-auto-rows:minmax(84px,1fr)}.g button{display:grid;place-content:center;justify-items:center;padding:4px 8px;font-size:15px}.g .a{font-size:32px;line-height:1.5}
 .g [aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold)}.g .x{border-color:var(--bad);box-shadow:inset 0 0 0 2px var(--bad)}.g .y:disabled{opacity:.6;background:#1f6e50;border-color:#6fc49b}
@@ -341,7 +341,9 @@ const act={home,wt(){water(WORDS)},wf(){water(trees(F))},wx(){water(trees(F),0,9
 // Сброс вторым нажатием: системное окно confirm во встроенных просмотрах не открывается
 const sure=(k,f)=>{if(T.c==k){T.c=0;f()}else{T.c=k;draw()}},wipe=k=>btn(k,T.c==k?"no":"tx rs",u(T.c==k?"sure":k));
 const btn=(k,c="",l=u(k))=>`<button class="${c}" data-a="${k}">${l}</button>`,root=w=>{const r=ROOTS[w.r];return r?`${u("rt")} ${A(r[0])}${LN.some((l,i)=>w[l].startsWith(r[i+1]))?"":" — "+r[S.l+1]}`:""}; // смысл корня не показываем, если он сам и есть ответ
-const full=w=>{const o=opp(w.id);return`<h2>${tr(w)}</h2>${w.pl?`<p class="pl"><small>${u("pl")}</small> ${gild(w.pl,w.j)}</p>`:""}${o?`<p class="op">${u("op")}<br>${ar(o)}${st(o.id).b?" — "+tr(o):""}</p>`:""}`};
+const full=w=>{const o=opp(w.id);return`${vw(w)}<h2>${tr(w)}</h2>${w.pl?`<p class="pl"><small>${u("pl")}</small> ${gild(w.pl,w.j)}</p>`:""}${o?`<p class="op">${u("op")}<br>${ar(o)}${st(o.id).b?" — "+tr(o):""}</p>`:""}`};
+// гласная мудари’ в середине, как в словаре Баранова: 0 а, 1 и, 2 у; أَجَابَ — другая порода, у неё не пишут
+const VW={1:2,5:2,9:0,14:0,17:2,21:2,32:0,46:0,47:1,51:1,53:0,54:0,55:2,56:0},vw=w=>w.id in VW?`<p class="vw">(${["аиу","aiu","аиұ"][S.l][VW[w.id]]})</p>`:"";
 const card=(w,show,tag="",top="")=>`<div class="c" aria-live="polite">${top}<p class="tag">${tag}</p>${ar(w)}${show?full(w):""}</div>`;
 function quest(){const k=T.k,w=by[T.i],tag=w?root(w):"";
  if(k=="new")return card(w,1,tag||u("nwt"))+`<div class="act">${btn("ok","go",u("nx"))}</div>`;
