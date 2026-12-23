@@ -608,7 +608,7 @@ function vSettings(){
     <div class="small muted" style="margin-top:3px" id="cloudnote">${esc(cloudText())}</div>
     ${CUID?'<div class="small muted" style="margin-top:6px">Открой этот же сайт на другом телефоне под своим аккаунтом Claude, и прогресс будет там же.</div>':''}</div>`);
   if(hasAPI()){
-    const a=add(`<div class="card tap"><b>${W?esc(W.n):'Вход по имени и коду'}</b>
+    const a=add(`<div class="card tap"><b>${W?esc(plainName(W.n)):'Вход по имени и коду'}</b>
       <div class="small muted" style="margin-top:3px">${W?'Прогресс сохраняется в общей базе':'Запасной вход, если аккаунта Claude нет'}</div></div>`);
     a.onclick=()=>go('me');
   }
@@ -898,6 +898,9 @@ function vProgressAr(){
    Работает, только если в config.js задан адрес API. Пусто — всё как раньше,
    прогресс живёт в браузере. */
 const WKEY='hadith_trainer_who';
+const NSUF=(typeof NS==='string'&&NS)?' '+NS:'';        // приставка к имени в общей базе
+const fullName=n=>n+NSUF;
+const plainName=n=>NSUF&&n.endsWith(NSUF)?n.slice(0,-NSUF.length):n;
 const hasAPI=()=>typeof API==='string'&&API.length>0;
 let W=null, syncMsg='', syncTimer=null, syncBusy=false;
 try{ if(hasAPI()) W=JSON.parse(localStorage.getItem(WKEY)||'null'); }catch(e){}
@@ -929,7 +932,7 @@ async function sendState(){
   if(route.name==='me') render();
 }
 const ERRU={
-  name:'Впиши имя буквами.', pin:'Код — от 4 до 8 цифр.',
+  name:'Впиши имя буквами.', pin:'Код — четыре цифры.',
   none:'Такого имени нет. Если ты здесь впервые, поставь отметку.',
   taken:'Это имя занято. Сними отметку «впервые» или допиши фамилию.',
   wrong:'Код не подходит.', wait:'Много неверных попыток. Подожди 15 минут.',
@@ -941,7 +944,7 @@ function vMe(){
   add(`<h1>Вход</h1>`);
   if(!hasAPI()){ add(`<div class="card small">Общая база не подключена. Прогресс хранится в этом браузере.</div>`); return; }
   if(W){
-    add(`<div class="card"><b>${esc(W.n)}</b>
+    add(`<div class="card"><b>${esc(plainName(W.n))}</b>
       <div class="small muted" id="syncnote" style="margin-top:4px">${esc(syncMsg||'Прогресс сохраняется.')}</div></div>`);
     add(`<div class="card small">С этим именем и кодом прогресс откроется на любом телефоне. Код запомни, он нужен для входа с другого устройства.</div>`);
     const out=el(`<button class="btn wide sm">Выйти</button>`);
@@ -959,7 +962,7 @@ function vMe(){
   add(`<div class="card small">С именем и кодом прогресс откроется на любом телефоне, и учитель видит результаты.</div>`);
   const f=add(`<form class="card" style="display:grid;gap:12px">
     <label class="small">Имя и фамилия<input class="num" name="n" style="width:100%" autocomplete="name" maxlength="40" required></label>
-    <label class="small">Код, 4–8 цифр<input class="num" name="p" style="width:100%" inputmode="numeric" maxlength="8" required></label>
+    <label class="small">Код из четырёх цифр<input class="num" name="p" style="width:100%" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required></label>
     <label class="small" style="display:flex;align-items:center;gap:9px"><input type="checkbox" name="w" style="width:20px;height:20px">Я здесь впервые</label>
     <div class="small" style="color:var(--bad);min-height:1.3em" id="merr"></div>
     <button class="btn primary wide sm">Войти</button></form>`);
@@ -967,7 +970,7 @@ function vMe(){
     e.preventDefault();
     const b=f.querySelector('button'); b.disabled=true;
     const d=new FormData(f);
-    const r=await callApi({a:'in',n:String(d.get('n')).trim(),p:String(d.get('p')).trim(),new:!!d.get('w'),s:S});
+    const r=await callApi({a:'in',n:fullName(String(d.get('n')).trim()),p:String(d.get('p')).trim(),new:!!d.get('w'),s:S});
     if(r.e){ b.disabled=false; document.getElementById('merr').textContent=ERRU[r.e]||ERRU.net; return; }
     setWho({n:r.n,t:r.t}); adoptState(r.s); syncMsg='Прогресс сохранён.'; go('home');
   };
@@ -1005,7 +1008,7 @@ function vTeacher(){
     const wr=Object.keys(srs).filter(k=>k[0]==='w').length;
     const aw=Object.keys(srs).filter(k=>k.slice(0,2)==='aw').length;
     const at=Object.keys(srs).filter(k=>k.slice(0,2)==='at').length;
-    add(`<div class="card"><b>${esc(r.n)}</b>
+    add(`<div class="card"><b>${esc(plainName(r.n))}</b>
       <div class="small muted" style="margin-top:3px">Занималась: ${new Date(r.t).toLocaleString('ru',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</div>
       <div class="small" style="margin-top:8px">Хадисов выучено: <b>${hd}</b> из ${HADITHS.length}</div>
       <div class="small">Слов из шарха начато: <b>${wr}</b></div>
