@@ -883,16 +883,6 @@ function vProgressAr(){
     n.onclick=()=>go('letter',l); box.appendChild(n); });
 }
 
-/* ===== Старт ===== */
-(function init(){
-  document.documentElement.style.setProperty('--sprite','url('+SPRITE+')');
-  const h=location.hash.slice(1);
-  if(TOP.includes(h)) route.name=h;
-  // сброс серии, если пропущено больше суток
-  const t=today();
-  if(S.lastDay && t-S.lastDay>DAY) S.streak=0;
-  render();
-})();
 
 /* ===== Общая база: вход по имени и коду, кабинет учителя =====
    Работает, только если в config.js задан адрес API. Пусто — всё как раньше,
@@ -1178,3 +1168,14 @@ function cloudAdopt(s){
 })();
 addEventListener('online',()=>{ if(cloudRef())cloudSave(); });
 document.addEventListener('visibilitychange',()=>{ if(document.hidden&&cloudRef())cloudSave(); });
+
+/* ===== Старт ===== */
+(function init(){
+  document.documentElement.style.setProperty('--sprite','url('+SPRITE+')');
+  const h=location.hash.slice(1);
+  if(TOP.includes(h)) route.name=h;
+  // сброс серии, если пропущено больше суток
+  const t=today();
+  if(S.lastDay && t-S.lastDay>DAY) S.streak=0;
+  render();
+})();
