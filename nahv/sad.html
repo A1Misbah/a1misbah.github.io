@@ -26,6 +26,7 @@ main{flex:1;display:flex;flex-direction:column}main>.w{flex:1;display:flex;flex-
 .rt{text-align:center}.rt .a{font-size:38px;line-height:1.3;color:var(--gold);letter-spacing:.12em}
 .c{flex:1;min-height:260px;display:grid;align-content:center;justify-items:center;gap:6px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px;animation:in .25s}.c.sm{flex:none;min-height:0}
 .c>.a{font-size:clamp(54px,17vw,78px);line-height:1.5}.c.sm>.a{font-size:44px}.c h2{font-size:26px}.pl{font-size:27px;color:var(--mut)}.tag{font-size:15px;color:var(--sand);min-height:22px;margin-bottom:10px}.tag .a{font-size:24px;line-height:1.2;color:var(--gold)}.gl{width:74px;height:74px;overflow:visible}
+.ns{width:100%;border:1px solid var(--gold);border-radius:18px;padding:16px;margin:6px 0 14px;text-align:center}.ns summary{min-height:44px;line-height:44px;cursor:pointer;color:var(--gold)}
 .vw{font-size:24px;color:var(--gold);margin:-6px 0 4px}.op{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);width:min(100%,280px);color:var(--mut);font-size:16px}.op .a{font-size:28px;color:var(--ink)}
 .act{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px}.st{display:grid;gap:8px}
 .g{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1;grid-auto-rows:minmax(84px,1fr)}.g button{display:grid;place-content:center;justify-items:center;padding:4px 8px;font-size:15px}.g .a{font-size:32px;line-height:1.5}
@@ -140,7 +141,7 @@ pr:["Найди пару","Juftini top","Жұбын тап"],bl:["Собери �
 lis:["60 секунд: выбери перевод, смахни влево или вправо","60 soniya: tarjimani tanlang, chapga yoki o‘ngga suring","60 секунд: аударманы таңда, солға не оңға сырғыт"],st:["Старт","Boshlash","Бастау"],sr:["Серия","Ketma-ket","Қатарынан"],rg:["Верно","To‘g‘ri","Дұрыс"],bs:["Лучшая серия:","Eng uzun seriya:","Ең ұзақ қатар:"],rec:["Рекорд:","Rekord:","Рекорд:"],nr:["Новый рекорд!","Yangi rekord!","Жаңа рекорд!"],mr:["Ещё раз","Yana","Тағы"],
 hde:["Здесь соберутся листья, которые чаще вянут","Ko‘proq so‘ladigan barglar shu yerda yig‘iladi","Жиі солатын жапырақтар осында жиналады"],hw:["Полить трудные","Qiyinlarini sug‘orish","Қиындарын суару"],
 br:["Противоположность","Zidlik","Қарама-қарсылық"],bo:["Огоньки горят: эти слова противоположны","Chiroqlar yonadi: bu so‘zlar zid ma’noli","Шамдар жанды: бұл сөздер қарама-қарсы"],bc:["Откроется, когда оба листа станут зелёными","Ikkala barg yashil bo‘lganda ochiladi","Екі жапырақ жасыл болғанда ашылады"],op:["Противоположное","Ziddi","Қарама-қарсысы"],
-dn:["Сад полит","Bog‘ sug‘orildi","Бақ суарылды"],cd:["Проверено","Tekshirildi","Тексерілді"],pl:["мн.","ko‘plik","көпше"],hm:["В сад","Bog‘ga","Баққа"],rs:["Сбросить весь сад","Butun bog‘ni boshidan boshlash","Бүкіл бақты басынан бастау"]};
+nse:["Теперь ты это прочитаешь","Endi buni o‘qiy olasiz","Енді мұны оқи аласың"],shw:["Перевод","Tarjima","Аударма"],dn:["Сад полит","Bog‘ sug‘orildi","Бақ суарылды"],cd:["Проверено","Tekshirildi","Тексерілді"],pl:["мн.","ko‘plik","көпше"],hm:["В сад","Bog‘ga","Баққа"],rs:["Сбросить весь сад","Butun bog‘ni boshidan boshlash","Бүкіл бақты басынан бастау"]};
 // внутри приложения (iframe) состояние и язык берём у родителя; слова открываются вместе с уроками
 const PP=(()=>{try{return parent!==window&&parent.NAHV||null}catch{return null}})();
 // Слова по урокам, список утвердил владелец: 5 исмов и 5 фи’лей в каждом. Новый урок — новая строка здесь и GW в index.html
@@ -318,7 +319,7 @@ function row(R,m){const n=R.length,H=160,X=R.map((_,i)=>360*(i+.5)/n),T=R.map(tr
  ${bs.map(([x,p])=>`<button class="br" data-b="${p[0]}" aria-label="${u("br")}" style="left:${(x-28)/3.6}%;width:${56/3.6}%;bottom:${5600/(H-t0)}%"></button>`).join("")}</div>`}
 const mini=s=>`<svg class="gl" viewBox="-30 -38 60 60" aria-hidden="true"><path d="M0 0V20" stroke="${WOOD}" stroke-width="4" stroke-linecap="round"/>${leaf(s,1)}</svg>`;
 
-let V="home",Q=[],T={},G=null,L=null,F=null,done=0,was={};
+let V="home",Q=[],T={},G=null,L=null,F=null,done=0,was={},had=new Set;
 const go=v=>{V=v;draw();scrollTo(0,0)};
 const home=()=>{T={};go("home");grew=new Set;shown=new Set(BR.filter(open).map(p=>p[0]))};
 const task=b=>b<1?"new":b<2?"quiz":b<3?"pair":b<4?"build":b<5?"fill":"sen"; // задание растёт вместе с листом
@@ -338,7 +339,7 @@ function water(W,force,x){const D=mix(force?W.filter(w=>st(w.id).b):due(W)),p=D.
  for(const w of D)if(!p.includes(w.id))Q.push(job(w));
  // Новые слова: сначала показать всё дерево, потом вопросы по нему
  const N=fresh(W,x);for(let i=0;i<N.length;i+=5){const g=N.slice(i,i+5);Q.push(...g.map(w=>({k:"new",i:w.id})),...mix(g).map(w=>({k:"quiz",i:w.id})))}
- was=Object.fromEntries(WORDS.map(w=>[w.id,stage(st(w.id).b)]));done=0;V="wt";ask()}
+ had=new Set(SENT.filter(ready));was=Object.fromEntries(WORDS.map(w=>[w.id,stage(st(w.id).b)]));done=0;V="wt";ask()}
 const next=()=>{Q.shift();done++;ask()};
 function answer(i,ok){T.ok=ok;if(!i)return;set(i,rate(st(i),ok,Date.now()));if(!ok)Q.push({k:"quiz",i})}
 function tap(k){G.x=[];const n=k=>+k.slice(1);
@@ -388,8 +389,8 @@ const P={
   ${T.i?info(by[T.i],W):""}${n?btn("wf","go",u("wtr")):""}${W.filter(w=>!st(w.id).b).length>fresh(W).length?btn("wx","tx",u("ex")+" · "+(W.filter(w=>!st(w.id).b).length-fresh(W).length)):""}${!one&&W.some(w=>st(w.id).b)?wipe("rd"):""}`},
  ph(){if(Q.length)return quest();const o=SENT.filter(ready);return`<p class="mut">${u("pho")} <b>${o.length}</b> / ${SENT.length}. ${o.length<SENT.length?u("phn"):""}</p>${o.map(s=>`<div class="sr">${SA(s)}<small>${tr(s)}</small></div>`).join("")}${o.length?`<div class="wt">${btn("pg","go")}</div>`:""}`},
  br(){const p=BR.find(p=>p[0]==F);return`<div class="e"><svg viewBox="20 18 140 66" width="280" aria-hidden="true">${link(90,34,50,28,p)}</svg><h2>${open(p)?u("bo"):u("bc")}</h2>${p.map(i=>{const s=st(i);return`<div class="r">${mini(s)}<span>${s.b?tr(by[i]):"?"}<br><small>${u("s"+stage(s.b))}</small></span>${ar(by[i])}</div>`}).join("")}${btn("home","",u("hm"))}</div>`},
- wt(){if(Q.length)return quest();const up=WORDS.filter(w=>stage(st(w.id).b)>was[w.id]);grew=new Set(up.map(w=>w.id));
-  return`<div class="e"><h2>${u("dn")}</h2>${up.map(w=>`<div class="r">${mini(st(w.id))}<span>${tr(w)}<br><small>${u("s"+stage(st(w.id).b))}</small></span>${ar(w)}</div>`).join("")}${btn("home","go",u("hm"))}</div>`},
+ wt(){if(Q.length)return quest();const up=WORDS.filter(w=>stage(st(w.id).b)>was[w.id]);grew=new Set(up.map(w=>w.id));const ns=SENT.find(s=>ready(s)&&!had.has(s));
+  return`<div class="e"><h2>${u("dn")}</h2>${ns?`<div class="ns"><p>${u("nse")}</p><p class="sn">${SA(ns)}</p><details><summary>${u("shw")}</summary>${tr(ns)}</details></div>`:""}${up.map(w=>`<div class="r">${mini(st(w.id))}<span>${tr(w)}<br><small>${u("s"+stage(st(w.id).b))}</small></span>${ar(w)}</div>`).join("")}${btn("home","go",u("hm"))}</div>`},
  ck(){if(!Q.length)return`<div class="e"><h2>${u("cd")}</h2>${btn("home","go",u("hm"))}</div>`;
   return card(by[Q[0].i],T.open,`${done+1} / ${done+Q.length}`)+`<div class="act">${T.open?(T.said?btn("ac","no"):"")+btn("cx","go",u("nx")):btn("cn","",u("n"))+btn("cy","go",u("y"))}</div>`},
  li(){const b=S.r.l?`${u("rec")} ${S.r.l}`:"";if(!L||L.f)return`<div class="e">${L?`<p class="big">${L.n}</p><p>${L.nr?u("nr"):b}</p><p>${u("bs")} ${S.r.s||0}</p>`:`<h2>${u("lis")}</h2><p>${b}</p>`}${btn("lg","go",L?u("mr"):u("st"))}${L?btn("home","",u("hm")):""}</div>`;
