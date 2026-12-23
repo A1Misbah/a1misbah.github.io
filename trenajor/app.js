@@ -57,14 +57,15 @@ function dueWords(){ return unlockedWords().filter(o=>{const it=S.srs[o.id]; ret
 function newWords(){ return unlockedWords().filter(o=>!S.srs[o.id]); }
 
 /* ===== Арабский раздел: очереди ===== */
-const AR_LETTERS=(()=>{const o=[];AR_WORDS.forEach(w=>{if(!o.includes(w.l))o.push(w.l)});return o})();
+const AR_PICS=AR_WORDS.filter(w=>w.i!=null);
+const AR_LETTERS=(()=>{const o=[];AR_PICS.forEach(w=>{if(!o.includes(w.l))o.push(w.l)});return o})();
 function awid(w){return 'aw'+w.i}
-function arSeen(){ return AR_WORDS.filter(w=>S.srs[awid(w)]); }
-function arDue(){ return AR_WORDS.filter(w=>{const it=S.srs[awid(w)]; return it&&it.due<=today();}); }
-function arNew(){ return AR_WORDS.filter(w=>!S.srs[awid(w)]); }
-function arKnown(){ return AR_WORDS.filter(w=>(S.srs[awid(w)]?.lvl||0)>=3); }
+function arSeen(){ return AR_PICS.filter(w=>S.srs[awid(w)]); }
+function arDue(){ return AR_PICS.filter(w=>{const it=S.srs[awid(w)]; return it&&it.due<=today();}); }
+function arNew(){ return AR_PICS.filter(w=>!S.srs[awid(w)]); }
+function arKnown(){ return AR_PICS.filter(w=>(S.srs[awid(w)]?.lvl||0)>=3); }
 /* режим «слово и перевод»: та же база слов, свой прогресс */
-function atid(w){return 'at'+w.i}
+function atid(w){return 'at'+w.t}
 function trSeen(){ return AR_WORDS.filter(w=>S.srs[atid(w)]); }
 function trDue(){ return AR_WORDS.filter(w=>{const it=S.srs[atid(w)]; return it&&it.due<=today();}); }
 function trNew(){ return AR_WORDS.filter(w=>!S.srs[atid(w)]); }
@@ -74,7 +75,7 @@ function trQueue(){
   return d.length + Math.min(trNew().length, Math.max(0,q-d.length));
 }
 function arLetterStat(l){
-  const ws=AR_WORDS.filter(w=>w.l===l);
+  const ws=AR_PICS.filter(w=>w.l===l);
   return {all:ws.length, seen:ws.filter(w=>S.srs[awid(w)]).length, known:ws.filter(w=>(S.srs[awid(w)]?.lvl||0)>=3).length, words:ws};
 }
 function arQueue(){
@@ -142,7 +143,7 @@ function render(){
   f(); paintTabs();
 }
 function picStyle(i){ const c=i%SPRITE_COLS, r=(i/SPRITE_COLS)|0;
-  return `background-position:${c/(SPRITE_COLS-1)*100}% ${r/11*100}%`; }
+  return `background-position:${c/(SPRITE_COLS-1)*100}% ${r/(SPRITE_ROWS-1)*100}%`; }
 function el(html){ const d=document.createElement('div'); d.innerHTML=html.trim(); return d.firstElementChild; }
 function add(html){ const n=el(html); V.appendChild(n); return n; }
 
@@ -663,7 +664,7 @@ function vSettings(){
   add(`<h3>Про тренажёр</h3>`);
   add(`<div class="card small muted"><p style="margin-top:0">Раздел «Хадисы»: тексты, таблицы «شرح الكلمات», «المعنى الإجمالي» и «فوائد الحديث» из учебника
     «مقرر الحديث الشريف — الأذكار والآداب», المستوى الأول.</p>
-    <p style="margin-bottom:0">Раздел «Арабский»: ${AR_WORDS.length} слов и все картинки со страниц учебника
+    <p style="margin-bottom:0">Раздел «Арабский»: ${AR_WORDS.length} слов со страниц учебника, у ${AR_PICS.length} из них картинка из книги
     «اللغة العربية للناطقين بغيرها — كتاب الدروس (١)». Русские переводы добавлены для понимания.</p></div>`);
 }
 
@@ -701,7 +702,7 @@ function vHomeAr(){
     <div style="flex:1"><b>Буква <bdi class="ar-sm" style="display:inline-block;font-size:1.25rem">${esc(cur)}</bdi></b><div class="small muted">${st.seen} из ${st.all} слов начато</div></div>
     <span class="badge grey">открыть</span></div></div>`);
   cc.onclick=()=>go('letter',cur);
-  add(`<div class="grid2"><div class="stat"><b>${k.length}/${AR_WORDS.length}</b><span>узнаёт по картинке</span></div>
+  add(`<div class="grid2"><div class="stat"><b>${k.length}/${AR_PICS.length}</b><span>узнаёт по картинке</span></div>
     <div class="stat"><b>${trKnown().length}/${AR_WORDS.length}</b><span>знает перевод</span></div></div>`);
 }
 
@@ -741,7 +742,7 @@ function vLetter(){
 function vArWords(){
   add(`<h1>Слова по картинкам</h1>`);
   const k=arKnown(), q=arQueue();
-  add(`<p class="lead">${AR_WORDS.length} слов из учебника, у каждого картинка со страницы книги. Усвоено ${k.length}.</p>`);
+  add(`<p class="lead">${AR_PICS.length} слов с картинками со страниц учебника. Усвоено ${k.length}.</p>`);
   if(q>0){ const b=add(`<button class="btn primary wide">Тренировать ${q} ${plural(q,'слово','слова','слов')}</button>`); b.onclick=()=>startAr(q); }
   const seen=arSeen();
   if(seen.length){ const b2=add(`<button class="btn ghost wide" style="margin-top:9px">Все начатые вперемешку (${seen.length})</button>`);
@@ -791,8 +792,8 @@ function vArQuiz(){
   }
   const w=session.queue[session.i], it=item(awid(w));
   const t=ARTYPES[((it.seen||0)+session.i)%ARTYPES.length];
-  const same=AR_WORDS.filter(x=>x.l===w.l&&x.i!==w.i);
-  const others=[...shuffle(same),...shuffle(AR_WORDS.filter(x=>x.l!==w.l&&x.i!==w.i))].slice(0,3);
+  const same=AR_PICS.filter(x=>x.l===w.l&&x.i!==w.i);
+  const others=[...shuffle(same),...shuffle(AR_PICS.filter(x=>x.l!==w.l&&x.i!==w.i))].slice(0,3);
 
   const b=add(`<button class="back">← Выйти</button>`); b.onclick=()=>go('arwords');
   add(`<div class="q-top"><span class="q-kind">${t.kind}</span>
@@ -1172,6 +1173,7 @@ document.addEventListener('visibilitychange',()=>{ if(document.hidden&&cloudRef(
 /* ===== Старт ===== */
 (function init(){
   document.documentElement.style.setProperty('--sprite','url('+SPRITE+')');
+  document.documentElement.style.setProperty('--sprite-size',(SPRITE_COLS*100)+'% '+(SPRITE_ROWS*100)+'%');
   const h=location.hash.slice(1);
   if(TOP.includes(h)) route.name=h;
   // сброс серии, если пропущено больше суток
