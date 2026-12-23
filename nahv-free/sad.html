@@ -341,8 +341,8 @@ function water(W,force,x){const D=mix(force?W.filter(w=>st(w.id).b):due(W)),p=D.
  const N=fresh(W,x);for(let i=0;i<N.length;i+=5){const g=N.slice(i,i+5);Q.push(...g.map(w=>({k:"new",i:w.id})),...mix(g).map(w=>({k:"quiz",i:w.id})))}
  had=new Set(SENT.filter(ready));was=Object.fromEntries(WORDS.map(w=>[w.id,stage(st(w.id).b)]));done=0;V="wt";ask()}
 const next=()=>{Q.shift();done++;ask()};
-// верный ответ: через полсекунды сам нажимается «Дальше»
-const auto=()=>{const t=T;setTimeout(()=>{if(T==t&&!(PP&&PP.slow())){const b=$$('[data-a="nx"]');b&&b.click()}},500)};
+// верный ответ: в быстром режиме через секунду сам нажимается «Дальше»
+const auto=()=>{const t=T;setTimeout(()=>{if(T==t&&!(PP&&PP.slow())){const b=$$('[data-a="nx"]');b&&b.click()}},1000)};
 function answer(i,ok){T.ok=ok;if(ok&&T.k!="pair")auto();if(!i)return;set(i,rate(st(i),ok,Date.now()));if(!ok)Q.push({k:"quiz",i})}
 function tap(k){G.x=[];const n=k=>+k.slice(1);
  if(!G.s||G.s[0]==k[0]&&G.s!=k)G.s=k;else if(G.s==k)G.s=0;
@@ -399,7 +399,7 @@ const P={
   return`<div class="li"><span>${u("rg")} <b>${L.n}</b></span><span id="tm"></span><span>${u("sr")} <b>${L.s}</b></span></div><div class="c sw">${ar(by[L.i])}</div><p class="msg bad" role="status">${L.bad?`${ar(by[L.bad])} — ${tr(by[L.bad])}`:""}</p><div class="act">${L.o.map((i,n)=>`<button class="an" data-h="${n}">${n?"":"← "}${tr(by[i])}${n?" →":""}</button>`).join("")}</div>`},
  hd(){const h=hard();return h.length?h.map(w=>`<div class="r">${mini(st(w.id))}<span>${tr(w)}</span>${ar(w)}</div>`).join("")+btn("hw","go"):`<p class="e">${u("hde")}</p>`}};
 function draw(){document.documentElement.lang=LN[S.l];const ss=V=="wt"||V=="ck"||V=="ph"&&Q.length;
- $.innerHTML=`${PP&&V=="home"?"":`<header><div class="w"><nav>${V=="home"?`<a class="b" href="./" style="color:inherit;text-decoration:none">${["← К урокам","← Darslarga","← Сабақтарға","← To lessons"][S.l]}</a>`:btn("home","",u("bk"))}${PP?"":`<div class="lang">${["Рус","O‘zb","Қаз","Eng"].map((t,i)=>`<button data-l="${i}" aria-pressed="${S.l==i}">${t}</button>`).join("")}</div>`}</nav>${V=="home"?`<h1>${u("t")}</h1>`:V=="tree"?"":`<h2>${u(V)}</h2>`}${ss?`<div class="bar"><i style="width:${100*done/(done+Q.length||1)}%"></i></div>`:""}</div></header>`}<main><div class="w">${P[V]()}</div></main>`;tick()}
+ $.innerHTML=`${PP&&V=="home"?"":`<header><div class="w"><nav>${V=="home"?`<a class="b" href="./" style="color:inherit;text-decoration:none">${["← К урокам","← Darslarga","← Сабақтарға","← To lessons"][S.l]}</a>`:btn("home","",u("bk"))}${PP?"":`<div class="lang">${["Рус","O‘zb","Қаз","Eng"].map((t,i)=>i>1&&S.l!=i?"":`<button data-l="${i}" aria-pressed="${S.l==i}">${t}</button>`).join("")}</div>`}</nav>${V=="home"?`<h1>${u("t")}</h1>`:V=="tree"?"":`<h2>${u(V)}</h2>`}${ss?`<div class="bar"><i style="width:${100*done/(done+Q.length||1)}%"></i></div>`:""}</div></header>`}<main><div class="w">${P[V]()}</div></main>`;tick()}
 function tick(){if(V!="li"||!L||L.f)return;const n=Date.now(),e=document.getElementById("tm");
  if(n>=L.e){L.f=1;S.r.q.unshift(L.i);L.nr=L.n>(S.r.l||0);if(L.nr)S.r.l=L.n;S.r.s=Math.max(S.r.s||0,L.m);put();draw()}else if(e)e.textContent=Math.ceil((L.e-n)/1000)}
 setInterval(tick,200);
