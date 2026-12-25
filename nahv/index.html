@@ -19,7 +19,7 @@ button.go,a.go{--g:light-dark(#0c2e25,#d9b36c);background:var(--g);color:light-d
 .a{font-family:Amiri,"Geeza Pro","Traditional Arabic",serif;font-weight:400;direction:rtl;unicode-bidi:isolate;line-height:1.7}.a b{color:var(--acc);font-weight:inherit}.top .a b{color:var(--gold)}
 .top{background:linear-gradient(160deg,#11392e,#0a261e 70%);color:#fff;padding:18px 0 52px}.top p{color:#ffffffc9;font-size:18px}
 nav{display:flex;align-items:center;gap:8px;margin-bottom:44px;min-height:46px}nav .lang{margin-left:auto}nav a.b{border-color:#ffffff30;min-height:44px;padding:8px 14px;font-size:15px}
-.lang{display:flex;gap:2px;flex:none}.lang button{border:0;border-bottom:2px solid transparent;border-radius:0;min-height:44px;padding:8px 10px;font-size:15px;color:#ffffffa8}.lang [aria-pressed=true]{color:#fff;border-color:var(--gold)}
+html:lang(uz-Cyrl) .tt button{flex:auto;font-size:13px;padding:0 3px}.lang{display:flex;gap:2px;flex:none}.lang button{border:0;border-bottom:2px solid transparent;border-radius:0;min-height:44px;padding:8px 10px;font-size:15px;color:#ffffffa8}.lang [aria-pressed=true]{color:#fff;border-color:var(--gold)}
 .front{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}.front .a{font-size:clamp(84px,14vw,168px);line-height:1.5;color:var(--gold);padding-left:10px}
 .words{margin-top:30px;display:flex;direction:rtl;gap:clamp(2px,2.4vw,30px);justify-content:center}
 .words button{flex-direction:column;gap:2px;border:0;border-bottom:1px solid transparent;border-radius:0;padding:0 clamp(5px,1.6vw,18px) 12px;font-size:15px;color:#ffffffa8}
@@ -112,7 +112,7 @@ button.sr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:ce
 .sent.lg{gap:4px 14px}.sent.lg .a{font-size:26px;line-height:1.5}.sent.lg small{font-size:13px}.sw:has(>button>.a){direction:rtl}.sw:has(>button>.a) button{direction:ltr}
 </style></head><body><div id="app"></div><div id="tabs" role="navigation" hidden></div><dialog id="dlg"></dialog>
 <script>const LESSONS=[]</script>
-<script>if("serviceWorker"in navigator&&isSecureContext)navigator.serviceWorker.register("sw.js").catch(()=>{})</script><script src="config.js"></script><script src="kk.js"></script><script src="en.js"></script><script src="words.js"></script>
+<script>if("serviceWorker"in navigator&&isSecureContext)navigator.serviceWorker.register("sw.js").catch(()=>{})</script><script src="config.js"></script><script src="kk.js"></script><script src="en.js"></script><script src="words.js"></script><script src="uz.js"></script>
 <script src="lessons/1.js"></script><script src="lessons/1-audio.js"></script>
 <script>{
 const K=[["‎اسم‎","‎اسم‎"],["‎فعل‎","‎فعل‎"],["‎حرف‎","‎حرف‎"]];
@@ -134,7 +134,7 @@ const KEY="nahv-1";let S={l:0,ok:{}};try{const v=JSON.parse(localStorage.getItem
 if(S.t){S.ts[1]=S.t;delete S.t}if(S.best!=null){S.b[1]=S.best;delete S.best}
 // из кабинета открыли карточку: GO — что открыть, GB — прогресс до просмотра. Ответы учителя при просмотре не сохраняются
 let GO="",GB="",GY=null;
-const put=()=>{try{localStorage.setItem(KEY,JSON.stringify(GB?{...JSON.parse(GB),l:S.l,k:S.k}:S))}catch{}},save=()=>{if(GB)return;S.u=Date.now();if(L&&view.startsWith("test")&&S.ts[L.id])S.ts[L.id].s=S.u;put();push()},
+const put=()=>{try{localStorage.setItem(KEY,JSON.stringify(GB?{...JSON.parse(GB),l:S.l,k:S.k,c:S.c}:S))}catch{}},save=()=>{if(GB)return;S.u=Date.now();if(L&&view.startsWith("test")&&S.ts[L.id])S.ts[L.id].s=S.u;put();push()},
  // отметка «сложно»; S.ft — когда её меняли, чтобы сервер верно сложил два телефона
  flip=id=>{S.fl[id]?delete S.fl[id]:S.fl[id]=1;(S.ft??={})[id]=Date.now();save()};
 // приложение открыто ещё и во вкладке: берём её прогресс, чтобы не записать поверх старый
@@ -164,7 +164,7 @@ let ML=[],MT=null,MI={},MN="";const MD={};
 const mgot=a=>{const c=JSON.stringify(a)!=JSON.stringify(ML);ML=a;if(c)setTimeout(()=>{if(W&&!GB&&!cur&&!L&&(!view||view=="me")&&!dlg.open&&!$("input:focus,textarea:focus"))draw()})};
 const mtx=x=>`<p class="ml">${mix(esc(x))}</p>`,mcard=()=>{const m=W&&ML.find(m=>m.t>(S.ms||0));return m?`<div class="nt"><strong>${u("mlh")}</strong>${mtx(m.x)}<div class="act"><button class="go" data-ms="${m.t}">${u("gt1")}</button></div></div>`:""};
 const who=w=>{if(!w)ML=[];W=w;try{w||localStorage.removeItem("nahv-lessons");w?localStorage.setItem(WK,JSON.stringify(w)):localStorage.removeItem(WK)}catch{}};
-const adopt=s=>{const l=S.l,k=S.k;S=s;S.l=l;S.k=k;fill();put()};
+const adopt=s=>{const l=S.l,k=S.k,c=S.c;S=s;S.l=l;S.k=k;S.c=c;fill();put()};
 const push=()=>{if(!W)return;clearTimeout(tm);tm=setTimeout(send,1500)};
 const note=k=>{sy=k;const e=$("#sy");if(e)e.textContent=u(k)};
 // одна отправка за раз; если за это время что-то изменилось, отправляем ещё раз
@@ -308,7 +308,9 @@ const ring=(n,txt="",c="")=>`<svg viewBox="-6 -6 242 242" class="${c}" aria-hidd
 const RAYS=`<b class="ray"></b>${Array.from({length:24},(_,i)=>`<i style="--a:${i*15}deg;--r:${110+i*37%70}px;--t:${(1.1+i*7%12/10).toFixed(1)}s"></i>`).join("")}`,shine=s=>`<div class="lamp win" role="img" aria-label="${s}">${RAYS}${ring(8,s)}</div>`;
 // сверху только русский и узбекский; казахский и английский включают в свёрнутых «Настройках» внизу главной и #me (xl) или ссылкой …/#kk, …/#en, включённый виден и сверху
 const xl=()=>`<details class="xs"><summary>${u("set")}</summary><div class="xl">${["Қазақша","English"].map((x,i)=>`<button data-l="${i+2}" lang="${["kk","en"][i]}" aria-pressed="${lg()==i+2}">${x}</button>`).join("")}</div></details>`;
-const lg=()=>S.k?S.k+1:S.l,lang=()=>`<div class="lang">${["Рус","O‘zb","Қаз","Eng"].map((x,i)=>i>1&&lg()!=i?"":`<button data-l="${i}" aria-pressed="${lg()==i}" aria-label="${["Русский","O‘zbekcha","Қазақша","English"][i]}">${x}</button>`).join("")}</div>`;
+// S.c=1 — узбекский кириллицей: S.l остаётся 1, S.k — 0, буквы меняет uz.js прямо на экране; lb() — какая кнопка языка нажата
+const lg=()=>S.k?S.k+1:S.l,lb=()=>S.c?4:lg(),lang=()=>`<div class="lang">${[0,1,4,2,3].map(i=>(i==2||i==3)&&lb()!=i?"":`<button data-l="${i}" aria-pressed="${lb()==i}" aria-label="${["Русский","O‘zbekcha","Қазақша","English","Ўзбекча"][i]}">${["Рус","O‘zb","Қаз","Eng","Ўзб"][i]}</button>`).join("")}</div>`;
+if(typeof cyrOn!="undefined")cyrOn(()=>S.c,()=>[...W?[W.n,W.n.split(" ")[0]]:[],...(TL||[]).map(r=>r.n)]);
 const top=(h,sub,body="",pre="")=>`<header class="top"><div class="w"><nav>${GB?`<button data-bk>← ${u("gbk")}</button>`:""}${view=="exam"?(XR||X||{}).test?`<button data-bk>← ${u("gbk")}</button>`:X&&!X.q?`<a class="b" href="#all">${u("ms")}</a>`:"":!GB&&(L||view)?`<a class="b" href="#all">${u("ms")}</a>`:API&&!GB?`<a class="b" href="#me">${W?esc(W.n.split(" ")[0]):u("me")}</a>`:""}${!GB&&L&&(cur||view)?`<a class="b" href="#l${L.id}">${num(L)}</a>`:""}${lang()}</nav>${xnew()}${xnote()}${pre}<h1>${mix(String(h))}</h1><p>${sub}</p>${body}</div></header>`;
 let cur,chk=false,my=0,L,view="",sel=0,run,hid=new Set;
 const opts=q=>Array.isArray(q[3])?q[3].map((o,i)=>[o[S.l]??o[0],i==0]):K.map((k,i)=>[k[S.l],i==q[3]]);
@@ -446,7 +448,7 @@ function trows(){const q=TV.q.trim().toLowerCase(),a=TL.filter(r=>r.n.toLowerCas
 const praise=r=>{const s=r.s,ok=s.ok||{},op=s.eo||s.r||{},ids=t=>t.q.map((_,i)=>t.id+"q"+i),al=t=>ids(t).every(i=>ok[i]),la=t=>Math.max(...ids(t).map(i=>ok[i])),nm=t=>t.n[S.l].replace(/[*\u200d]/g,""),er=t=>ids(t).filter(i=>(s.e||{})[i]).length,D=T.filter(al).sort((a,b)=>la(b)-la(a)),f=D.find(t=>er(t)&&!ids(t).some(i=>op[i])),t=f||D[0],nx=T.find(t=>!al(t)),n=cnt(r);
  return t?u(f?"prf":"prt").replace("{t}",nm(t)).replace("{n}",er(t))+(nx?" "+u("prn").replace("{t}",nm(nx)):""):n?u("prc").replace("{n}",n):""};
 // письмо: в поле сразу лежит похвала по фактам, если её ещё не отправляли
-const mform=r=>{const a=(MT||[]).filter(m=>m.n.toLowerCase()==r.n.toLowerCase()).reverse(),p=praise(r),x=MD[r.n]??(a.some(m=>m.x==p)?"":p),it=m=>`<div class="it"><small>${when(m.t)} · ${u(m.t<=num0(r.s.ms)?"mly":"mln")}</small>${mtx(m.x)}<button data-md="${esc(m.id)}">${u("mld")}</button></div>`;
+const mform=r=>{const a=(MT||[]).filter(m=>m.n.toLowerCase()==r.n.toLowerCase()).reverse(),p=(t=>S.c&&typeof CYR!="undefined"?CYR(t):t)(praise(r)),x=MD[r.n]??(a.some(m=>m.x==p)?"":p),it=m=>`<div class="it"><small>${when(m.t)} · ${u(m.t<=num0(r.s.ms)?"mly":"mln")}</small>${mtx(m.x)}<button data-md="${esc(m.id)}">${u("mld")}</button></div>`;
  return`<h3>${u("mlt")}</h3><textarea id="pt" rows="4" maxlength="1000" aria-label="${u("mlt")}">${esc(x)}</textarea><small>${u("mli")}</small><div class="act">${MT?`<button id="ps" class="go">${u("qb")}</button>`:""}<button id="pcp">${u("cpy")}</button></div><p id="pe" style="margin-top:10px" aria-live="polite">${MN==r.n?u("mlo"):""}</p>${a.slice(0,2).map(it).join("")}${a.length>2?`<details class="ss" data-k="s:ml"><summary><span>${u("show")}</span><small>${a.length}</small></summary><div>${a.slice(2).map(it).join("")}</div></details>`:""}`};
 function student(r){const ok=r.s.ok||{},n=cnt(r),bad=unfix(r),fl=Object.keys(r.s.fl||{}).filter(Q),hist=Object.entries(r.s.e||{}).sort((a,b)=>b[1]-a[1]);
  const li=a=>a.map(id=>`<div class="li"><span>${lq(id)}</span>${goto(id)}</div>`).join(""),det=(k,s,h)=>`<details class="ss" data-k="s:${k}"><summary>${s}</summary><div>${h}</div></details>`,some=(t,a,k)=>a.length?`<h3>${t}: ${a.length}</h3>${li(a.slice(0,5))}${a.length>5?det(k,`<span>${u("show")}</span>`,li(a.slice(5))):""}`:"",ln=(a,b)=>`<div class="ln"><span>${a}</span><small>${b}</small></div>`;
@@ -503,7 +505,7 @@ function drill(){app.innerHTML=DR?top(DR.n[S.l],u(run.rc?"zrs":learnt(DR)?"zk":"
 const GN=()=>u("sd");
 // GS — ступени слов до полива: сад меняет S.g на месте, сравнить иначе не с чем
 let GS={};const snap=()=>Object.fromEntries(Object.entries(S.g&&S.g.w||{}).map(([i,x])=>[i,x.b]));
-window.NAHV={slow:()=>!S.qk,get:()=>S.g||{},set:g=>{S.g=g;const n=snap();tick(Object.keys(n).filter(i=>GS[i]&&n[i]>GS[i]).length);GS=n;save()},lang:lg,open:()=>LESSONS.filter((l,i)=>!i||passed(l)).map(l=>l.id)};
+window.NAHV={slow:()=>!S.qk,get:()=>S.g||{},cyr:()=>S.c,set:g=>{S.g=g;const n=snap();tick(Object.keys(n).filter(i=>GS[i]&&n[i]>GS[i]).length);GS=n;save()},lang:lg,open:()=>LESSONS.filter((l,i)=>!i||passed(l)).map(l=>l.id)};
 // слова урока 1 открыты сразу, остальных — когда отвечены все вопросы урока; GW — для скольких уроков слова есть в sad.html (LES)
 const LW=[[2,6,7,13,45,1,5,46,47,21],[48,16,49,27,50,14,32,9,17,51],[33,35,52,37,39,53,54,36,55,56],[57,58,62,63,4,59,60,61,64,29],[65,66,67,68,69,70,71,72,73,74]]; // слова уроков, как LES в sad.html
 const wn=l=>{const w=S.g&&S.g.w||{},a=LW[l.id-1]||[],b=i=>w[i]?w[i].b:0;return{n:a.length,a:a.filter(i=>b(i)>2).length,m:a.filter(i=>b(i)>0&&b(i)<3).length}}; // выучено = зелёный лист, растёт = почка/росток
@@ -545,9 +547,9 @@ const VIEWS={hard:hardq,warm:warm5,d3:today,d10:today,exam,train,drill,flags,wor
 const IC={all:"M4 5h7v14H4zM13 5h7v14h-7z",review:"M5 12a7 7 0 1 0 2-5M7 3v4h4",drill:"M7 4h10v16l-5-4-5 4z",garden:"M4 6h16M4 12h16M4 18h10"};
 const tabs=()=>{const t=document.getElementById("tabs"),task=cur||DR||view=="p"||view=="exam"||view.startsWith("test")||(view=="review"||view=="warm"||view=="hard"||isD())&&run.list[run.i];document.body.className=task?"task":view=="teacher"?"tch":"";t.hidden=!!task||view=="teacher"||!!API&&!W;
  const n=rvn();t.innerHTML=[["all","tl"],["review","rv"],["drill","zt"],["garden","sd"]].map(([h,k])=>`<a href="#${h}" ${h==(view||"all")?'aria-current="page"':""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[h]}"/></svg>${u(k)}${h=="review"&&n?`<i>${n}</i>`:""}</a>`).join("")};
-const draw=()=>{kz();tabs();document.documentElement.lang=["ru","uz","kk","en"][lg()];cur?topic():view.startsWith("test")?test():view=="p"?pars():VIEWS[view]?VIEWS[view]():L?home():menu()};
+const draw=()=>{kz();tabs();document.documentElement.lang=["ru","uz","kk","en","uz-Cyrl"][lb()];cur?topic():view.startsWith("test")?test():view=="p"?pars():VIEWS[view]?VIEWS[view]():L?home():menu()};
 const warm=()=>{const m=cur&&typeof MORE!="undefined"&&MORE[cur.id],s=m&&(m.u||AUDIO_URL);if(!s)return;const x=API&&W&&s.match(/^audio\/urok(\d+)\.m4a$/);if(x&&+x[1]>1)rec(x[1]);else fetch(s).catch(()=>{})}; // карточка открылась — запись качается сразу
-const route=()=>{const h=location.hash.slice(1);if(h=="kk"||h=="en"){S.l=1;S.k=h=="en"?2:1;put();return location.replace("#all")}const v=h=="teacher-s"?"teacher":h;if(GB){const s=GB;GB="";adopt(JSON.parse(s))}const go=GO;GO="";if(v!="exam"){if(X&&X.test){X=XO;XO=null}XR=null}if(API&&!W&&!go&&v!="me"&&v!="teacher"&&!(v=="exam"&&X&&X.test)){location.hash="me";return}if(!go&&xlock()){XR=null;if(!["me","teacher","exam"].includes(v)){location.hash="exam";return}}if(go)GB=JSON.stringify(S);if(h=="teacher-s"&&!TO)return location.replace("#teacher");if(!cur&&!view&&!L)my=scrollY;chk=/^(q-|\d+z$)/.test(h);cur=T.find(t=>t.id==h.replace(/^q-/,""));DR=DS.find(z=>"z-"+z.id==h);const pr=h=="pr"&&one(psd(),day())[0];if(h=="pr"&&!pr)return location.replace("#review");const m=(pr?"p-"+parseInt(pr):h).match(/^(l|test-|p-)(\d+)$/);L=cur?cur.L:m&&LESSONS.find(l=>l.id==m[2]);view=DR?"drill":VIEWS[v]&&(API||v!="me"&&v!="teacher")?v:L&&m&&m[1]=="test-"?"test":L&&L.p&&m&&m[1]=="p-"?"p":"";if(view=="d10")TD=1;else if(view!="garden")TD=0;sel=0;hid.clear();if(cur)start(cur);else if(view=="p")pstart(pr?[+pr.split("p")[1]]:undefined);else if(view=="hard"){run={list:shuf(ALL.filter(x=>S.fl[x.id])),i:0,pick:null};ord()}else if(view=="review"||view=="warm"||isD()){const o=olds(day()),l=isD()?dlist(view=="d3"?5:10):view=="warm"?shuf(ALL.filter(x=>S.ok[x.id]&&!S.r[x.id])).slice(0,5):shuf(due());run={list:l,i:0,pick:null,old:new Set(view=="warm"?[]:o.map(x=>x.id))};ord()}else if(DR&&zdue(DR)){zstart(0);run.rc=1}else run={pick:null};if(go&&cur){run.list=[Q(go)];ord()}else if(go){const p=go.split(/[pw]/);pstart([+p[1]]);run.w=+p[2]}draw();warm();if(view=="teacher"&&!TL&&tkey())load(tkey());scrollTo(0,view=="teacher"&&GY!=null?GY:h=="teacher"?TY:cur||view||L?0:my);if(view=="teacher")GY=null;if(h=="teacher")TY=0;if(view=="flags"||view=="p")loadQ()};
+const route=()=>{const h=location.hash.slice(1);if(h=="kk"||h=="en"){S.l=1;S.c=0;S.k=h=="en"?2:1;put();return location.replace("#all")}const v=h=="teacher-s"?"teacher":h;if(GB){const s=GB;GB="";adopt(JSON.parse(s))}const go=GO;GO="";if(v!="exam"){if(X&&X.test){X=XO;XO=null}XR=null}if(API&&!W&&!go&&v!="me"&&v!="teacher"&&!(v=="exam"&&X&&X.test)){location.hash="me";return}if(!go&&xlock()){XR=null;if(!["me","teacher","exam"].includes(v)){location.hash="exam";return}}if(go)GB=JSON.stringify(S);if(h=="teacher-s"&&!TO)return location.replace("#teacher");if(!cur&&!view&&!L)my=scrollY;chk=/^(q-|\d+z$)/.test(h);cur=T.find(t=>t.id==h.replace(/^q-/,""));DR=DS.find(z=>"z-"+z.id==h);const pr=h=="pr"&&one(psd(),day())[0];if(h=="pr"&&!pr)return location.replace("#review");const m=(pr?"p-"+parseInt(pr):h).match(/^(l|test-|p-)(\d+)$/);L=cur?cur.L:m&&LESSONS.find(l=>l.id==m[2]);view=DR?"drill":VIEWS[v]&&(API||v!="me"&&v!="teacher")?v:L&&m&&m[1]=="test-"?"test":L&&L.p&&m&&m[1]=="p-"?"p":"";if(view=="d10")TD=1;else if(view!="garden")TD=0;sel=0;hid.clear();if(cur)start(cur);else if(view=="p")pstart(pr?[+pr.split("p")[1]]:undefined);else if(view=="hard"){run={list:shuf(ALL.filter(x=>S.fl[x.id])),i:0,pick:null};ord()}else if(view=="review"||view=="warm"||isD()){const o=olds(day()),l=isD()?dlist(view=="d3"?5:10):view=="warm"?shuf(ALL.filter(x=>S.ok[x.id]&&!S.r[x.id])).slice(0,5):shuf(due());run={list:l,i:0,pick:null,old:new Set(view=="warm"?[]:o.map(x=>x.id))};ord()}else if(DR&&zdue(DR)){zstart(0);run.rc=1}else run={pick:null};if(go&&cur){run.list=[Q(go)];ord()}else if(go){const p=go.split(/[pw]/);pstart([+p[1]]);run.w=+p[2]}draw();warm();if(view=="teacher"&&!TL&&tkey())load(tkey());scrollTo(0,view=="teacher"&&GY!=null?GY:h=="teacher"?TY:cur||view||L?0:my);if(view=="teacher")GY=null;if(h=="teacher")TY=0;if(view=="flags"||view=="p")loadQ()};
 const refocus=s=>{const e=$(s);e&&e.focus({preventScroll:true})};
 app.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
  if(d.w)open(d.w);
@@ -562,7 +564,7 @@ app.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)
  else if(b.id=="mu"){S.mu=S.mu?0:1;save();b.textContent=u(S.mu?"sdf":"sdo")}
  else if(b.id=="pcp"){const x=$("#pt");try{await navigator.clipboard.writeText(x.value);b.textContent=u("cpd")}catch{x.select()}}
  else if(b.id=="pa"){pstart(run.bad.length?[...run.bad]:undefined);pars();refocus("[data-p]")}
- else if(b.id=="lo"){clearTimeout(tm);b.disabled=true;call({a:"save",n:W.n,t:W.t,s:S}).then(r=>{if(r.e&&r.e!="out"){b.disabled=false;const q=$(".er");if(q)q.textContent=u("ol");return}who(null);sy="";S={l:S.l,k:S.k,ok:{}};fill();put();draw()})}
+ else if(b.id=="lo"){clearTimeout(tm);b.disabled=true;call({a:"save",n:W.n,t:W.t,s:S}).then(r=>{if(r.e&&r.e!="out"){b.disabled=false;const q=$(".er");if(q)q.textContent=u("ol");return}who(null);sy="";S={l:S.l,k:S.k,c:S.c,ok:{}};fill();put();draw()})}
  else if(d.st!=null){TY=scrollY;TO=d.st;OP.forEach(k=>k.startsWith("s:")&&OP.delete(k));location.hash="teacher-s"}
  else if(d.go){app.querySelectorAll("details[data-k]").forEach(x=>x.open?OP.add(x.dataset.k):OP.delete(x.dataset.k));GY=scrollY;GO=d.go;location.hash=at(GO)}
  else if("bk"in d)history.back();
@@ -584,7 +586,7 @@ app.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)
  else if(b.id=="zha"){hid.size?hid.clear():DR.i.forEach((_,i)=>hid.add("z"+i));$("#zb").innerHTML=zbody();refocus("#zha")}
  else if(b.id=="zgo"){zstart(run.ser||0);if(run.ser>2)run.ser=0;drill();$("#zb").scrollIntoView();refocus("[data-z]")}
  else if(b.id=="zrd"){run={pick:null};hid.clear();drill();$("#zb").scrollIntoView();refocus("#zgo")}
- else if(d.l){S.k=d.l>1?d.l-1:0;S.l=S.k?1:+d.l;put();draw();refocus(`[data-l="${d.l}"]`)}
+ else if(d.l){S.c=d.l==4?1:0;S.k=!S.c&&d.l>1?d.l-1:0;S.l=S.k||S.c?1:+d.l;put();draw();refocus(`[data-l="${d.l}"]`)}
  else if(d.h){sel=+d.h;home();refocus(`[data-h="${sel}"]`)}
  else if(d.s){sel=+d.s;topic();refocus(`[data-s="${sel}"]`)}
  else if(d.g){hid.has(d.g)?hid.delete(d.g):hid.add(d.g);$("#gr").innerHTML=grid();refocus(`[data-g="${d.g}"]`)}
@@ -612,7 +614,7 @@ app.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)
  else if(b.id=="tn"){const t=S.ts[L.id];t.a.push(run.pick);run.pick=null;if(t.a.length==t.q.length){view="test!";const n=t.q.filter(([id],i)=>opts(Q(id).q)[t.a[i]][1]).length;if(S.b[L.id]==null)S.b0[L.id]=n;S.b[L.id]=Math.max(S.b[L.id]??0,n);t.q.forEach(([id],i)=>{if(!opts(Q(id).q)[t.a[i]][1]){miss(id);err(id)}else{tick(1,S.eo[id]?1:0);if(S.ok[id]){hit(id);S.ok[id]=day()}fix(id)}});scrollTo(0,0)}save();test();refocus("[data-o],#tg")}
  else if(b.id=="nx"){run.i++;run.pick=null;ord();draw();scrollTo(0,0);refocus("#qz button,#qz a")}
  else if(b.id=="again"){start(cur);draw();refocus("#qz button")}
- else if(b.id=="rs"){if(b.dataset.c){S={l:S.l,k:S.k,ok:{},ms:S.ms,z:Date.now()};fill();save();menu()}else{b.dataset.c=1;b.textContent=u("sure")}}});
+ else if(b.id=="rs"){if(b.dataset.c){S={l:S.l,k:S.k,c:S.c,ok:{},ms:S.ms,z:Date.now()};fill();save();menu()}else{b.dataset.c=1;b.textContent=u("sure")}}});
 addEventListener("hashchange",()=>{AU&&AU.pause();route()});
 // самопроверка данных
 for(const {id,q} of ALL)console.assert(Q(id).q==q&&q.length==6&&(Array.isArray(q[3])?q[3].length>1:K[q[3]]),"bad question",id,q);
