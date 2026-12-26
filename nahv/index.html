@@ -605,7 +605,9 @@ function prac(){if(!pon())return location.replace("#all");const m=PM&&PM!="rd"&&
 const pinit=()=>{const m=pmode(PM),s=PV.s[PM];return s&&m.v&&s.v===m.v?s:m.init()};
 const pact=x=>{const m=pmode(PM),i=x.indexOf(":"),a=i<0?x:x.slice(0,i);PB=0;PS=m.act(PS,a,i<0?"":x.slice(i+1))||PS;if(PS.fin){PV.d[PM]=1;delete PV.s[PM]}else if(m.v)PV.s[PM]=Object.assign(PS,{v:m.v});psave();draw();
  if(PB)yay($(".pz .o .y,.pz .pw.d,.pz .stp .ok,.pz .pf.g,.pz .win")||app,PB>1||MIL(++SK));const f=[...app.querySelectorAll(".pz .pf,.pz .pf~.act")].pop();if(f)f.scrollIntoView({block:"nearest"});else if(/^(next|ni|nx|again)$/.test(a))scrollTo(0,0);
- refocus(a=="i"?".pz [aria-pressed=true]":".pz .pf~.act .go,.pz .o button:not(:disabled),.pz .pc button,.pz .snt button:not(:disabled),.pz .go")};
+ refocus(a=="i"?".pz [aria-pressed=true]":".pz .pf~.act .go,.pz .o button:not(:disabled),.pz .pc button,.pz .snt button:not(:disabled),.pz .go");
+ // после верного ответа сам идёт дальше; после ошибки — по кнопке
+ const n=PB&&app.querySelector(".pz [data-a=next],.pz [data-a=nx]");if(n)setTimeout(()=>n.isConnected&&n.click(),1600)};
 addEventListener("resize",()=>{if(view=="prac"&&PS)pmode(PM)?.after?.(PS)});document.fonts?.ready.then(()=>{if(view=="prac"&&PS)pmode(PM)?.after?.(PS)});
 // загадка: сервер отдаёт сегодняшнюю без ответа и прошлую с ответом; старый сервер — ничего
 async function loadR(){if(!pon()||!API)return;const w=W,r=await call({a:"riddle",n:w.n,t:w.t});if(W!=w)return;if(r.e=="out"){who(null);return draw()}if(!r.rd&&r.e!="locked")return;const v=pv(),was=JSON.stringify([v.rd,v.rt]);v.rd=r.rd||null;v.rt=day();const k=v.rd?[v.rd.c,v.rd.p].filter(Boolean).map(z=>z.id):[];for(const i in v.ra)if(!k.includes(i))delete v.ra[i];psave();if(was!=JSON.stringify([v.rd,v.rt])&&(view=="prac"&&(!PM||PM=="rd")||!cur&&!view&&!L))draw()}
