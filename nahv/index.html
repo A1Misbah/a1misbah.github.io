@@ -36,8 +36,8 @@ html:lang(uz-Cyrl) .tt button{flex:auto;font-size:13px;padding:0 3px}.lang{displ
 .r{display:grid;grid-template-columns:minmax(0,1fr) minmax(112px,40%);gap:10px 24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-bottom:12px;box-shadow:0 8px 22px -18px #0006}.r p{margin:0}.r small{display:block;margin-top:4px}.r>.a{font-size:clamp(32px,5.4vw,46px);line-height:1.6;text-align:center;border-left:1px solid var(--line);padding-left:20px}
 .sec{padding-block:52px}.sandb{color-scheme:dark;background:#0c2e25;color:var(--ink)}
 .ask{font:400 23px/1.3 var(--se);margin:24px 0 10px}.sy.sy{font-size:28px;margin:22px 0 16px}.qa{font-size:54px;text-align:center;margin:0 0 14px}
-.o{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin-top:16px}.o button{background:var(--card);min-height:60px}.o button:disabled{cursor:default}.o .a{font-size:29px;line-height:1.5}
-.o .y{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}.o .n{border-color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}.o .y::after{content:"✓";color:var(--ok)}.o .n::after{content:"✕";color:var(--bad)}.o [aria-pressed=true]{background:var(--gold);color:#241a0e;border-color:var(--gold)}.o [aria-pressed=true] .a b{color:inherit}
+.o{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin-top:16px}.o button{display:block;background:var(--card);min-height:60px}.o button:disabled{cursor:default}.o .a{font-size:29px;line-height:1.5}
+.o .y{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}.o .n{border-color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}.o .y::after{content:"✓";color:var(--ok);margin-left:8px}.o .n::after{content:"✕";color:var(--bad);margin-left:8px}.o [aria-pressed=true]{background:var(--gold);color:#241a0e;border-color:var(--gold)}.o [aria-pressed=true] .a b{color:inherit}
 .fb{min-height:7.5em;padding-top:18px}.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.act .f{margin-left:auto}.f[aria-pressed=true]{color:var(--acc);border-color:var(--acc)}.f[aria-pressed=true] path{fill:currentColor}
 .t{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}.t h3{margin:0;font:400 19px var(--se)}.t button{justify-content:space-between;background:var(--card);flex-wrap:wrap;padding:8px 18px;min-height:68px;border-radius:12px}.t .a{font-size:34px;line-height:1.5}.hid>*{visibility:hidden}
 .it{border-bottom:1px solid var(--line);padding:24px 0}.it:first-of-type{padding-top:0}.it .qa{text-align:start;font-size:38px;margin:0}.it .ask{margin:2px 0 4px;font-size:20px}
@@ -267,7 +267,7 @@ const ya=s=>s.replace(/(?<![а-яёәіңғүұқөһ])я(?= в начале| и
 const nn=s=>{for(const[r,a]of[["(?:женск[а-я]+ нун[а-я]*|(?:ayollar|muannaslik) nuni[a-z]*|әйелдер нун[а-яәіңғүұқөһ]*|women[’']s nun)","نُونُ النِّسْوَةِ"],["(?:нун[а-я]* усиления|ta[’‘']kid nuni[a-z]*|(?:тәкид|күшейту) нун[а-яәіңғүұқөһ]*|nun of emphasis)","نُونُ التَّوْكِيدِ"]])s=s.replace(new RegExp("(?<![а-яёәіңғүұқөһa-z‘’])"+r+"(</button>)?(, "+a+")?","gi"),(m,b="",d,i,all)=>{const w=m.replace(/<.*|, .*/,""),t=w[0].toLowerCase()+w.slice(1);const n=all.slice(i+m.length);return"\u200e"+a.replace(" ","\u00a0")+"\u200e"+b+(d||/^ \(/.test(n)||/^\.?$/.test(n)&&!i?" — "+t:" ("+t+")")});return s},
  cl=s=>s.replace(/^([؀-ۿ\u200e ]+): (?=[a-zа-яёәіңғүұқөһ]|\u200eنُونُ)/,"$1 — ");
 // подпись только из арабских слов: вопросительный знак арабский и стоит после слова, слева
-const qm=s=>/[a-zа-яёәіңғүұқөһ]/i.test(s)?s:s.replace(/([؀-ۿ])\u200e?\?/g,"$1؟").replace(/([؀-ۿ])\u200e?: \u200e?(?=[؀-ۿ])/g,"$1:\u00a0");
+const qm=s=>(s=s.replace(/([؀-ۿ])\u200e?\?/g,"$1؟"),/[a-zа-яёәіңғүұқөһ]/i.test(s))?s:s.replace(/([؀-ۿ])\u200e?: \u200e?(?=[؀-ۿ])/g,"$1:\u00a0");
 const mix=s=>qm(cl(join(term(sm(nn(ya(s))))))).replace(/[؀-ۿـ]+(?:(?:[ ،\u00a0]+|:\u00a0)[؀-ۿ]+)*/g,m=>A(m)).replace(/«\u200e?(?:<button[^>]*>(?:[^<]|<span[^>]*>[^<]*<\/span>)*<\/button>|<span class="a[^>]*>[^< ]*<\/span>)\u200e?»?[,.:]?/g,'<span class="nb">$&</span>');
 const key=s=>s.replace(/\*\*/g,"");
 // платные уроки (2+) приходят с сервера по коду и лежат в телефоне
@@ -304,10 +304,10 @@ const GT=(n,g)=>g.map(s=>s.map(str=>{const[k,ar,ru,uz,a,b,on,tr,rt,st]=str.split
   return[ar,2,[],...[0,1].map(i=>ex.map(e=>P(e)[i]+".").join(" ")),[ru,uz],...W]}
  if(k=="s"){const m=["Даёт смысл ‎مصدر‎ (инфинитива)|‎مصدر‎ (infinitiv) ma’nosini beradi","Усиленное отрицание будущего|Kelasi zamonning kuchli inkori","Причина: чтобы|Sabab: uchun","«Тогда», в ответ|«Unda», javobda"],i=["أَنْ","لَنْ","كَيْ","إِذَنْ"].indexOf(ar);
   q(1,"Почему это ‎حرف‎?|Nega bu ‎حرف‎?",["Без другого слова непонятен, признаков нет|Boshqa so‘zsiz tushunarsiz, belgilari yo‘q","Он указывает на время|U zamonni bildiradi","На нём может быть танвин|Unda tanvin bo‘lishi mumkin"]);
-  q(6,"Какой это ‎حرف‎?|Bu qaysi ‎حرف‎?",["‎حرف‎ насба|Nasb ‎حرف‎-i","‎حرف الجرّ‎|‎حرف الجرّ‎","Частица будущего времени|Kelasi zamon zarrachasi"]);
+  q(6,"Какой это ‎حرف‎?|Bu qaysi ‎حرف‎?",["‎حَرْف النَّصْب‎ — частица насба|‎حَرْف النَّصْب‎ — nasb harfi","‎حرف الجرّ‎|‎حرف الجرّ‎","Частица будущего времени|Kelasi zamon zarrachasi"]);
   q(6,"Что он делает с мудари’?|U muzori’ga nima qiladi?",["Ставит ‎نَصْب‎ (насб)|‎نَصْب‎ (nasb) qiladi","Ставит касру|Kasra beradi","Ничего не меняет|Hech narsani o‘zgartirmaydi"]);
   q(6,"Какой смысл у "+ar+"?|"+ar+" qanday ma’noda?",one(i,m));
-  ex.push("‎حرف‎ насба|Nasb ‎حرف‎-i",m[i]);
+  ex.push("‎حَرْف النَّصْب‎ — частица насба|‎حَرْف النَّصْب‎ — nasb harfi",m[i]);
   return[ar,2,[],...[0,1].map(i=>ex.map(e=>P(e)[i]+".").join(" ")),[ru,uz],...W]}
  const R=GR[rt],bare=ar.replace(/\*/g,""),v="mda".indexOf(k),F=v==2?GA:GP,own=F[b],wl=v==2?b==1||b==4?4:3:b<4?2:b==4||b==6?3:4;
  q(3,"Какой это вид глагола?|Bu ‎فعل‎-ning qaysi turi?",one(v,GV));
@@ -326,7 +326,7 @@ const GT=(n,g)=>g.map(s=>s.map(str=>{const[k,ar,ru,uz,a,b,on,tr,rt,st]=str.split
  q(5,"Какой мудари’ от этого корня?|Bu o‘zakdan muzori’ qaysi?",[R[2],...HK.filter(x=>x!=R[2])].map(x=>R[1].slice(0,-3)+x+R[1].slice(-2)));
  if(R[2]=="َ"){const h=R[3]||"ب";q(5,"Почему в мудари’ в середине фатха?|Nega muzori’ning o‘rtasida fatha?",one(R[3]?0:1,[h+" — горловая буква|"+"{b} — bo‘g‘iz harfi".replace("{b}",h),"Форма فَعِلَ даёт фатху|فَعِلَ shakli fatha beradi","Это женский род|Bu muannas"]))}
  if(n>5&&v==1&&!on&&st){const s=st=="n",z=s?(a?3:2):(a?1:0),sg=["Дамма|Damma","Нун остался|Nun qolgan","Фатха|Fatha","Удаление нуна|Nunning tushishi"],nm=["‎رَفْع‎ (раф’)|‎رَفْع‎ (raf’)","‎نَصْب‎ (насб)|‎نَصْب‎ (nasb)","‎جَزْم‎ (джазм)|‎جَزْم‎ (jazm)"];
-  q(6,"В каком положении этот мудари’?|Bu muzori’ qaysi holatda?",one(s?1:0,nm));q(6,"Какой здесь признак положения?|Bu yerda holat belgisi qaysi?",one(z,sg));ex.push(nm[s?1:0],sg[z])}
+  q(6,"Какой падеж у этого мудари’?|Bu muzori’ qaysi kelishikda?",one(s?1:0,nm));q(6,"Какой из них признак падежа?|Qaysi biri kelishik belgisi?",one(z,sg));ex.push(nm[s?1:0],sg[z])}
  ex.push(GV[v],a?a+" — "+own.replace("|","|"+a+" — "):own);if(n>3)ex.push(!on?"Му’раб: конец меняется|Mu’rab: oxiri o‘zgaradi":n<5?"‎مبني‎|‎مبني‎":P(GON[on]).map((x,i)=>i?x+" ‎مبني‎":"‎مبني‎ "+x.toLowerCase()).join("|"));
  return[ar,1,[],...[0,1].map(i=>ex.map(e=>P(e)[i]+".").join(" ")),[ru,uz],...W]}));
 for(const l of LESSONS)if(l.g)l.p=GT(l.id,l.g);
