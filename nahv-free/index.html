@@ -69,7 +69,13 @@ details{border-bottom:1px solid var(--line)}summary{display:grid;grid-template-c
 p:empty{display:none}.top .cr{font-size:15px;margin-bottom:6px;color:var(--gold)}
 .seg{display:flex;max-width:420px;margin:18px 0 22px;border:1px solid #ffffff30;border-radius:10px;padding:3px}.seg a{flex:1;display:grid;place-items:center;min-height:44px;border-radius:7px;font-size:16px;font-weight:600;color:#ffffffc9}.seg [aria-current]{background:var(--gold);color:#241a0e}
 .top .key{border-left:3px solid var(--gold);padding-left:14px;color:#fff}
-.mp{font:inherit;font-size:14px;border:1px solid currentColor;border-radius:999px;padding:3px 12px;background:none;color:inherit;cursor:pointer;margin-left:6px}.mp.on{opacity:.55}.hr{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-top:16px}.hr .f{margin-left:auto;flex:none}.hr:has(.ht[open]){flex-wrap:wrap}.ht[open]{flex:1 0 100%}.ht{border:0;flex:1;font-size:16px}.ht summary,.more summary,.rp summary{display:flex;font-weight:600;padding:12px 0}.ht summary{color:var(--gd)}.ht summary::before{content:"?";flex:none;display:grid;place-items:center;width:24px;height:24px;border:1px solid;border-radius:50%;font-size:14px;margin-right:10px}.ht summary{align-items:center;gap:0}.ht p{margin:0 0 6px}
+.mp{font:inherit;font-size:14px;border:1px solid currentColor;border-radius:999px;padding:3px 12px;background:none;color:inherit;cursor:pointer;margin-left:6px}.mp.on{background:var(--gold);border-color:var(--gold);color:#241a0e}
+#pl{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px #0003;padding:8px 14px 10px}#pl[hidden]{display:none}#pl.low{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+#pl .ln,#pl .bt{display:flex;align-items:center;max-width:520px;margin:0 auto}#pl .ln{gap:10px;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}#pl .bt{justify-content:space-between;margin-top:2px}
+#pl input{flex:1;min-width:0;width:auto;height:32px;min-height:0;margin:0;padding:0;border:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer;touch-action:none}
+#pl input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--gd) var(--p,0%),var(--line) var(--p,0%))}#pl input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border-radius:50%;background:var(--gd)}
+#pl input::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}#pl input::-moz-range-progress{height:6px;border-radius:3px;background:var(--gd)}#pl input::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:var(--gd)}
+#pl button{font:inherit;font-weight:600;font-size:15px;min-width:52px;height:48px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer}#pl button.pp{width:56px;height:56px;border-radius:50%;background:var(--gold);color:#241a0e;font-size:20px}.hr{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-top:16px}.hr .f{margin-left:auto;flex:none}.hr:has(.ht[open]){flex-wrap:wrap}.ht[open]{flex:1 0 100%}.ht{border:0;flex:1;font-size:16px}.ht summary,.more summary,.rp summary{display:flex;font-weight:600;padding:12px 0}.ht summary{color:var(--gd)}.ht summary::before{content:"?";flex:none;display:grid;place-items:center;width:24px;height:24px;border:1px solid;border-radius:50%;font-size:14px;margin-right:10px}.ht summary{align-items:center;gap:0}.ht p{margin:0 0 6px}
 .how{margin:0 0 24px;padding-left:24px;color:var(--mut)}#tabs{display:none}
 #tabs:not([hidden]){display:flex;position:fixed;inset:auto 0 0;z-index:5;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}#tabs a{flex:1;position:relative;display:grid;justify-items:center;align-content:center;gap:2px;min-height:60px;font-size:13px;font-weight:600;color:var(--mut)}#tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}#tabs [aria-current]{color:var(--gd)}#tabs [aria-current] svg{fill:color-mix(in srgb,currentColor,transparent 75%)}#tabs i{position:absolute;top:5px;left:calc(50% + 8px);min-width:20px;padding:0 5px;border-radius:10px;background:var(--bad);color:var(--bg);font:700 12px/20px system-ui,sans-serif;text-align:center}
 #tabs{justify-content:center}#tabs a{max-width:240px}#app>main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
@@ -409,16 +415,43 @@ let AU=null;
 // записи уроков 2+ отдаёт сервер по доступу; в памяти только до закрытия страницы
 const RC={},rec=id=>RC[id]||(RC[id]=(async()=>{const g=i=>call({a:"audio",n:W.n,t:W.t,id,i},12e4),f=await g(0);if(f.e)return f;const ps=[f,...await Promise.all(Array.from({length:f.k-1},(_,i)=>g(i+1)))],bad=ps.find(p=>p.e);return bad||{u:URL.createObjectURL(new Blob(ps.map(p=>Uint8Array.from(atob(p.b),c=>c.charCodeAt(0))),{type:"audio/mp4"}))}})().then(r=>{if(r.e)delete RC[id];return r}));
 const HUSH="data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA==";
-document.addEventListener("click",async e=>{let b=e.target.closest(".mp");if(!b)return;e.preventDefault();const src=b.dataset.src,m=API&&W&&src.match(/^audio\/urok(\d+)\.m4a$/),id=m&&+m[1]>1&&m[1];AU&&AU.pause();document.querySelectorAll(".mp.on").forEach(x=>x.classList.remove("on"));b.classList.add("on");
- if(AU&&AU.L&&AU.u==src){AU.L=b;return} // ещё грузится: сыграет последнюю нажатую тему
- if(!AU||AU.u!=src){const a=AU=new Audio(id?HUSH:src);a.u=src;
+document.addEventListener("click",async e=>{let b=e.target.closest(".mp");if(!b)return;e.preventDefault();const src=b.dataset.src,k=src+"|"+b.dataset.from;
+ if(AU&&AU.k==k&&!AU.L){AU.paused?plGo():AU.pause();return} // та же тема: пауза и продолжение с того же места
+ const m=API&&W&&src.match(/^audio\/urok(\d+)\.m4a$/),id=m&&+m[1]>1&&m[1];AU&&AU.pause();plOff();b.classList.add("on");
+ if(AU&&AU.L&&AU.u==src){AU.L=b;AU.k=k;return} // ещё грузится: сыграет последнюю нажатую тему
+ if(!AU||AU.u!=src){const a=AU=new Audio(id?HUSH:src);a.u=src;a.k=k;
   if(id){a.L=b;a.play().catch(()=>{}); // телефон разрешает звук только сразу по нажатию, поэтому включаем тишину, пока грузится запись
    const was="▶ "+(S.k==3?"கேள்":S.k==2?"listen":S.k?"тыңдау":S.l?"tinglash":"слушать");b.textContent=u("rl");const r=await rec(id);b.textContent=was;b=a.L;a.L=null;
    if(AU!=a)return;if(r.e=="out"){AU=null;who(null);return draw()}
    if(r.e&&r.e!="bad"){AU=null;b.classList.remove("on");b.textContent=r.e=="locked"?u("rx"):ERR.net[S.l];return}
    if(!b.isConnected){AU=null;return}
    a.src=r.u||src}} // bad — сервер ещё старый, запись пока на сайте
- const to=+b.dataset.to;AU.currentTime=+b.dataset.from;AU.play().catch(()=>b.classList.remove("on"));AU.ontimeupdate=()=>{if(to&&AU.currentTime>=to)AU.pause()}});
+ AU.k=b.dataset.src+"|"+b.dataset.from;AU.from=+b.dataset.from;AU.to=+b.dataset.to;AU.currentTime=AU.from;plOpen()});
+// плеер: полоса внизу — пауза, ползунок по отрывку темы, ±10 секунд, скорость
+let PL=null,SPD=1;
+const mmss=t=>(t=Math.max(0,Math.floor(t||0)),Math.floor(t/60)+":"+String(t%60).padStart(2,"0"));
+const plEnd=()=>AU.to||AU.duration||AU.from;
+const plSeek=t=>{AU.currentTime=Math.min(Math.max(t,AU.from),Math.max(AU.from,plEnd()-.3));plShow()};
+const plGo=()=>{if(AU.ended||AU.currentTime>=plEnd()-.2)AU.currentTime=AU.from;AU.playbackRate=SPD;AU.play().catch(()=>plShow())};
+function plOff(){document.querySelectorAll(".mp.on").forEach(x=>{x.classList.remove("on");x.textContent=x.textContent.replace("❚❚","▶")});if(PL){PL.hidden=true;document.body.style.paddingBottom=""}}
+function plShow(){if(!PL||PL.hidden||!AU||!AU.k)return;const on=!AU.paused,len=plEnd()-AU.from,t=Math.min(Math.max(AU.currentTime-AU.from,0),len),r=PL.querySelector("input"),p=PL.querySelector(".pp");
+ r.max=len||1;if(!r.drag)r.value=t;r.style.setProperty("--p",(len?r.value/len*100:0)+"%");PL.querySelector(".t0").textContent=mmss(r.drag?r.value:t);PL.querySelector(".t1").textContent=mmss(len);
+ p.textContent=on?"❚❚":"▶";p.setAttribute("aria-label",S.l?(on?"Pauza":"Tinglash"):(on?"Пауза":"Слушать"));
+ document.querySelectorAll(".mp").forEach(x=>{const me=x.dataset.src+"|"+x.dataset.from==AU.k;x.classList.toggle("on",me);const c=me&&on?"❚❚":"▶";if(!x.textContent.startsWith(c))x.textContent=x.textContent.replace(/^(▶|❚❚)/,c)})}
+function plPlace(){if(!PL||PL.hidden)return;let h=0;document.querySelectorAll("#tabs:not([hidden]),.dock").forEach(x=>{if(getComputedStyle(x).position=="fixed")h=Math.max(h,x.offsetHeight)});PL.style.bottom=h+"px";PL.classList.toggle("low",!h);document.body.style.paddingBottom=PL.offsetHeight+"px"}
+function plMake(){PL=document.createElement("div");PL.id="pl";PL.innerHTML=`<div class="ln"><span class="t0"></span><input type="range" min="0" step="1" value="0"><span class="t1"></span></div><div class="bt"><button class="sp">1×</button><button class="bk">−10</button><button class="pp"></button><button class="fw">+10</button><button class="x">✕</button></div>`;document.body.append(PL);
+ const q=c=>PL.querySelector(c),r=q("input");
+ q(".pp").onclick=()=>AU.paused?plGo():AU.pause();q(".bk").onclick=()=>plSeek(AU.currentTime-10);q(".fw").onclick=()=>plSeek(AU.currentTime+10);
+ q(".sp").onclick=()=>{const v=[1,1.25,1.5,.75];SPD=v[(v.indexOf(SPD)+1)%v.length];AU.playbackRate=SPD;q(".sp").textContent=SPD+"×"};
+ q(".x").onclick=()=>{AU.pause();plOff()};
+ r.oninput=()=>{r.drag=true;plShow()};r.onchange=()=>{r.drag=false;plSeek(AU.from+ +r.value)};
+ new MutationObserver(plPlace).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:["hidden"]});addEventListener("resize",plPlace)}
+function plOpen(){PL||plMake();PL.hidden=false;const a=AU;
+ PL.querySelector("input").drag=false;
+ [["input",S.l?"Yozuvdagi joy":"Место в записи"],[".sp",S.l?"Tezlik":"Скорость"],[".bk",S.l?"10 soniya orqaga":"Назад на 10 секунд"],[".fw",S.l?"10 soniya oldinga":"Вперёд на 10 секунд"],[".x",S.l?"Yopish":"Закрыть"]].forEach(([c,v])=>PL.querySelector(c).setAttribute("aria-label",v));
+ a.ontimeupdate=()=>{if(a!=AU)return;if(a.to&&a.currentTime>=a.to&&!a.paused)a.pause();plShow()};a.onplay=a.onpause=a.onloadedmetadata=()=>a==AU&&plShow();
+ plGo();plShow();plPlace();
+ const ms=navigator.mediaSession;if(ms)for(const[n,f]of[["play",plGo],["pause",()=>AU.pause()],["seekbackward",()=>plSeek(AU.currentTime-10)],["seekforward",()=>plSeek(AU.currentTime+10)]])try{ms.setActionHandler(n,f)}catch{}}
 const more=t=>{const m=typeof MORE!="undefined"&&MORE[t.id];if(!m)return"";return`<details class="more"><summary>${S.k==3?"மேலும்":S.k==2?"More":S.k?"Толығырақ":S.l?"Batafsil":"Подробнее"}</summary><p><small>${S.k==3?"பதிவு":S.k==2?"Recording":S.k?"Жазба":S.l?"Yozuv":"Запись урока"}: ${m.f}–${m.to}${m.u||AUDIO_URL?` <button class="mp" data-src="${m.u||AUDIO_URL}" data-from="${sc(m.f)}" data-to="${m.to?sc(m.to):""}">▶ ${S.k==3?"கேள்":S.k==2?"listen":S.k?"тыңдау":S.l?"tinglash":"слушать"}</button>`:""}</small></p>${m.p.map(x=>`<p><small>${x[0]}</small> ${mix(esc(x[S.l?2:1]))}</p>`).join("")}</details>`};
 function topic(){const t=cur;if(chk&&run.won&&!run.list[run.i])return won(run.won);if(t.zk)return app.innerHTML=top(u("zkr"),u("zkrs"))+`<main class="sandb"><div class="w n sec" id="qz">${quiz()}</div></main>`;const s=t.s[sel],on=c=>c==chk?'aria-current="page"':"";
  app.innerHTML=top(t.n[S.l],"",`<div class="seg"><a href="#${t.id}" ${on(false)}>${u("rule")}</a><a href="#q-${t.id}" ${on(true)}>${u("chk")} ${got(t)}/${t.q.length}</a></div>${chk?"":`<p class="key">${tx(t.l[S.l])}</p><div class="big">${A(vc(t,s[0]))}</div><p class="say" aria-live="polite">${tx(s[3][S.l])}</p><div class="sw">${t.s.map((x,i)=>`<button data-s="${i}" aria-pressed="${i==sel}">${mix(x[1+S.l])}</button>`).join("")}</div>`}`,`<p class="cr">${num(L)} · ${u("tm")} ${L.topics.indexOf(t)+1} ${u("of")} ${L.topics.length}</p>`)+
@@ -701,7 +734,7 @@ app.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)
  else if(b.id=="nx"){run.i++;run.pick=null;ord();draw();scrollTo(0,0);refocus("#qz button,#qz a")}
  else if(b.id=="again"){start(cur);draw();refocus("#qz button")}
  else if(b.id=="rs"){if(b.dataset.c){S={l:S.l,k:S.k,c:S.c,ok:{},ms:S.ms,z:Date.now(),...S.g&&S.g.r&&S.g.r.h?{g:{w:{},r:{h:S.g.r.h}}}:{}};fill();save();if(W){PV={d:{},s:{},ra:pv().ra,rd:PV.rd,rt:PV.rt,n:W.n};PMS={};psave()}menu()}else{b.dataset.c=1;b.textContent=u("sure")}}});
-addEventListener("hashchange",()=>{AU&&AU.pause();route()});
+addEventListener("hashchange",()=>{AU&&AU.pause();plOff();route()});
 // самопроверка данных
 for(const {id,q} of ALL)console.assert(Q(id).q==q&&q.length==6&&(Array.isArray(q[3])?q[3].length>1:K[q[3]]),"bad question",id,q);
 for(const l of LESSONS)for(const s of l.p||[])for(const w of s)console.assert(w.length>5&&w.slice(6).every(q=>q[2].length>1)&&K[w[1]]&&w[2].every(i=>w[1]<2&&i>>2==w[1]),"bad parse",w);
