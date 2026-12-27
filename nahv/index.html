@@ -551,7 +551,7 @@ function drill(){app.innerHTML=DR?top(DR.n[S.l],u(run.rc?"zrs":learnt(DR)?"zk":"
 const GN=()=>u("sd");
 // GS — ступени слов до полива: сад меняет S.g на месте, сравнить иначе не с чем
 let GS={};const snap=()=>Object.fromEntries(Object.entries(S.g&&S.g.w||{}).map(([i,x])=>[i,x.b]));
-window.NAHV={slow:()=>!S.qk,get:()=>S.g||{},cyr:()=>S.c,set:g=>{S.g=g;const n=snap();tick(Object.keys(n).filter(i=>GS[i]&&n[i]>GS[i]).length);GS=n;save()},lang:lg,open:()=>LESSONS.filter((l,i)=>!i||passed(l)).map(l=>l.id)};
+window.NAHV={top:()=>API&&W&&!GB?({p,m,h})=>call({a:"top",n:W.n,t:W.t,r:{p,m,h}}):0,slow:()=>!S.qk,get:()=>S.g||{},cyr:()=>S.c,set:g=>{S.g=g;const n=snap();tick(Object.keys(n).filter(i=>GS[i]&&n[i]>GS[i]).length);GS=n;save()},lang:lg,open:()=>LESSONS.filter((l,i)=>!i||passed(l)).map(l=>l.id)};
 // слова урока 1 открыты сразу, остальных — когда отвечены все вопросы урока; GW — для скольких уроков слова есть в sad.html (LES)
 const LW=[[2,6,7,13,45,1,5,46,47,21],[48,16,49,27,50,14,32,9,17,51],[33,35,52,37,39,53,54,36,55,56],[57,58,62,63,4,59,60,61,64,29],[65,66,67,68,69,70,71,72,73,74],[75,76,77,78,79,80,81,82,83,84]]; // слова уроков, как LES в sad.html
 const gk=g=>g.w?[...LW.flat(),38,40].filter(i=>(g.w[i]||{}).b>2).length:g.k||0; // выучено слов уроков, без дополнительных
@@ -696,7 +696,7 @@ app.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)
  else if(b.id=="tn"){const t=S.ts[L.id];t.a.push(run.pick);run.pick=null;if(t.a.length==t.q.length){view="test!";const n=t.q.filter(([id],i)=>opts(Q(id).q)[t.a[i]][1]).length;if(S.b[L.id]==null)S.b0[L.id]=n;S.b[L.id]=Math.max(S.b[L.id]??0,n);t.q.forEach(([id],i)=>{if(!opts(Q(id).q)[t.a[i]][1]){miss(id);err(id)}else{tick(1,S.eo[id]?1:0);if(S.ok[id]){hit(id);S.ok[id]=day()}fix(id)}});scrollTo(0,0)}save();test();refocus("[data-o],#tg")}
  else if(b.id=="nx"){run.i++;run.pick=null;ord();draw();scrollTo(0,0);refocus("#qz button,#qz a")}
  else if(b.id=="again"){start(cur);draw();refocus("#qz button")}
- else if(b.id=="rs"){if(b.dataset.c){S={l:S.l,k:S.k,c:S.c,ok:{},ms:S.ms,z:Date.now()};fill();save();if(W){PV={d:{},s:{},ra:pv().ra,rd:PV.rd,rt:PV.rt,n:W.n};PMS={};psave()}menu()}else{b.dataset.c=1;b.textContent=u("sure")}}});
+ else if(b.id=="rs"){if(b.dataset.c){S={l:S.l,k:S.k,c:S.c,ok:{},ms:S.ms,z:Date.now(),...S.g&&S.g.r&&S.g.r.h?{g:{w:{},r:{h:S.g.r.h}}}:{}};fill();save();if(W){PV={d:{},s:{},ra:pv().ra,rd:PV.rd,rt:PV.rt,n:W.n};PMS={};psave()}menu()}else{b.dataset.c=1;b.textContent=u("sure")}}});
 addEventListener("hashchange",()=>{AU&&AU.pause();route()});
 // самопроверка данных
 for(const {id,q} of ALL)console.assert(Q(id).q==q&&q.length==6&&(Array.isArray(q[3])?q[3].length>1:K[q[3]]),"bad question",id,q);
