@@ -7,5 +7,6 @@ self.addEventListener("fetch",e=>{const q=e.request,u=new URL(q.url),font=/^font
  const put=r=>{if(r.ok||r.type=="opaque"){const x=r.clone();caches.open(C).then(c=>c.put(q,x))}return r};
  // шрифты не меняются — сначала копия
  if(font)return e.respondWith(caches.match(q).then(h=>h||fetch(q).then(put)));
- const net=fetch(q).then(put);e.waitUntil(net.catch(()=>{}));
+ // no-cache: спрашиваем у сайта, не сменился ли файл; иначе браузер до 10 минут после выкладки отдаёт старый
+ const net=fetch(q,font?{}:{cache:"no-cache"}).then(put);e.waitUntil(net.catch(()=>{}));
  e.respondWith(Promise.race([net,new Promise((_,no)=>setTimeout(no,4000))]).catch(()=>caches.match(q,{ignoreSearch:true}).then(h=>h||net)))});
