@@ -47,6 +47,7 @@ footer{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding-bloc
 @media(max-width:760px){.home2{grid-template-columns:minmax(0,1fr);padding-block:40px}.lamp svg{width:164px}.top{padding-bottom:38px}nav{margin-bottom:28px}}
 @media(max-width:480px){.row{grid-template-columns:minmax(0,1fr) 92px}.row .a{font-size:28px}.t{gap:8px}.t button{font-size:15px;padding:6px 10px}.front{grid-template-columns:minmax(0,1fr)}.front .a{order:-1;text-align:center;padding:0}.r{grid-template-columns:minmax(0,1fr);padding:16px 18px}.r>.a{order:-1;border:0;padding:0 0 8px;border-bottom:1px solid var(--line)}.t button{padding:6px 12px}.t .a{font-size:28px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.vid{margin:0 0 40px;aspect-ratio:16/9;background:#0c2e25;border:1px solid var(--line);border-radius:14px;overflow:hidden}.vid video{display:block;width:100%;height:100%}
 .wd .a{font-size:clamp(27px,4.6vw,39px)}
 a{color:var(--gd);text-decoration:none}button.tm{all:unset;cursor:pointer;color:var(--acc);font-weight:700}.top button.tm{color:var(--gold)}button.tm:hover{opacity:.75}button.tm:focus-visible{outline:2px solid var(--gd);outline-offset:2px}
 textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:3px;padding:8px 14px;width:100%;min-height:4em}
@@ -397,10 +398,15 @@ function menu(){const hi=hello(),nw=!Object.keys(S.ok).length,wm=hi.includes("#w
 const pmenu=()=>pon()?`<h3 class="lh" style="margin-top:0"><a href="#prac">${u("prac")}</a></h3><div class="tls" style="--c:${COV[4]};margin-bottom:28px">${ptiles()}</div>`:"";
 const done=l=>+passed(l); // урок на 100% (как в «Прогресс урока») уходит в конец списка
 const wcard=l=>{const k=wn(l),d=k.a>=k.n;return`<div style="margin-top:18px;display:grid;gap:8px"><p style="margin:0"><b>🌳 ${d?"✓ "+u("wzd"):u("wz").replace("{a}",k.a).replace("{n}",k.n)}</b></p>${!d&&k.m?`<small style="opacity:.7">${u("wzg").replace("{m}",k.m)}</small>`:""}<a class="b${d?"":" go"}" href="#garden">${u("gw")}</a></div>`};
-function home(){const b=of(L).length,H=L.hero;
+// видео урока перед конспектами: номер урока → файл; один и тот же элемент, чтобы перерисовка страницы не сбрасывала просмотр
+const VID={1:"../nahv/video/urok1"},VDE={};
+const vput=()=>{const p=app.querySelector(".vid"),k=VID[L.id];if(!p||!k)return;let v=VDE[L.id];if(!v){v=VDE[L.id]=document.createElement("video");v.controls=v.playsInline=true;v.preload="none";v.poster=k+".jpg";v.src=k+".mp4";v.onplay=()=>AU&&AU.pause()}
+ const on=v.on;p.append(v);if(on)v.play().catch(()=>{})};
+const vh=()=>["Видео урока","Dars videosi (rus tilida)","Сабақ видеосы (орысша)","Lesson video (in Russian)","","பாடக் காணொளி (ரஷ்ய மொழியில்)"][lg()];
+function home(){const vn=VDE[L.id];if(vn)vn.on=vn.isConnected&&!vn.paused;const b=of(L).length,H=L.hero;
  app.innerHTML=top(L.n[S.l],u("sub"),`<div class="words">${H.map((h,i)=>`<button data-h="${i}" aria-pressed="${i==sel}">${A(h[0])}${K[h[1]][S.l]}</button>`).join("")}</div><p class="say" style="margin-top:16px" aria-live="polite">${mix(H[sel][2][S.l])}</p>`)+
  `<main class="w"><div class="home2 hm"><aside class="side">${lamp(of(L),"pr")}<a class="b go" href="#test-${L.id}">${u(live()?"co":"ts")}</a>${S.b[L.id]!=null?`<small style="text-align:center">${u("best")} ${S.b[L.id]} ${u("of")} ${b}</small>`:""}</aside>
- <section><h2>${u("tp")}</h2>${L.topics.map(t=>row(t.id,t.n[S.l],got(t),t.q.length,t.k)).join("")}${L.p?row("p-"+L.id,pzl(L),clean(L),L.p.length,L.p[1].map(w=>key(w[0])).join(" ")):""}${L.id>GW?"":L==LESSONS[0]||passed(L)?wcard(L):`<p style="margin-top:18px">🌳 ${u("gl0")}</p>`}${L.zk?`<div style="margin-top:18px">${row("q-"+L.zk.id,u("zkr"),got(L.zk),L.zk.q.length,"")}</div>`:""}</section></div></main>`}
+ <section>${VID[L.id]?`<h2>${vh()}</h2><div class="vid"></div>`:""}<h2>${u("tp")}</h2>${L.topics.map(t=>row(t.id,t.n[S.l],got(t),t.q.length,t.k)).join("")}${L.p?row("p-"+L.id,pzl(L),clean(L),L.p.length,L.p[1].map(w=>key(w[0])).join(" ")):""}${L.id>GW?"":L==LESSONS[0]||passed(L)?wcard(L):`<p style="margin-top:18px">🌳 ${u("gl0")}</p>`}${L.zk?`<div style="margin-top:18px">${row("q-"+L.zk.id,u("zkr"),got(L.zk),L.zk.q.length,"")}</div>`:""}</section></div></main>`;vput()}
 const hint=h=>`<details class="ht"><summary>${u("hi")}</summary>${h}</details>`;
 // все вопросы урока отвечены верно: праздник один раз, в конце порции
 const won=l=>app.innerHTML=top(`${num(l)} ${u("lw")}`,u("lw1"),shine("100%"))+`<main class="sandb"><div class="w n sec" id="qz">${dsum()}${l.id>1&&l.id<=GW?`<p>🌳 ${u("lw2")} ${wn(l).n}</p>`:""}<div class="act dock">${l.id<=GW?`<a class="b go" href="#garden">${u("gw")}</a>`:""}<a class="b" href="#test-${l.id}">${u("ts")}</a></div></div></main>`;
