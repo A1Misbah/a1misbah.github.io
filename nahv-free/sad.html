@@ -575,15 +575,15 @@ function flash(){const a=lap(L.i),o=opp(a.id);L.i=a.id;L.o=mix([a,o&&Math.random
 // очки: +1 за верное. Одиночная ошибка баллов не снимает; вторая подряд на той же стороне и каждая следующая: −2 (L.y).
 // Кто жмёт наугад или по очереди, ошибается в половине ответов: если ошибок больше трети, результат не идёт в рекорд и рейтинг
 const pts=()=>L.n-2*L.y,fair=()=>L.x*2<=L.n;
-// после ошибки секунда паузы: горит верный ответ, нажатия не считаются
-function hit(n,b){if(!L||L.f||L.w)return;cool();const y=L.o[n]==L.i;if(y)L.k=0;else{L.k=L.k&&L.d==n?L.k+1:1;L.d=n;if(L.k>1)L.y++;L.x++;b=b||$$(`[data-h="${n}"]`);const g=$$(`[data-h="${1-n}"]`);g&&g.classList.add("yes")}if(y){L.n++;zap(++L.s);bolts(L.s);L.m=Math.max(L.m,L.s);L.bad=0}else{oops(L.s);miss(L.i);L.s=0;L.bad=L.i}if(!b)return flash();const l=L,k=b==document.activeElement;l.w=1;l.t=Date.now();b.classList.add(y?"yes":"nope");setTimeout(()=>{l.w=0;if(L!=l||V!="li"||l.f)return;flash();const f=k&&$$(`[data-h="${n}"]`);f&&f.focus({preventScroll:true})},y?180:1000)}
+// пауза после ошибки полсекунды, со второй ошибки подряд (на любой стороне) секунда: горит верный ответ, нажатия не считаются
+function hit(n,b){if(!L||L.f||L.w)return;cool();const y=L.o[n]==L.i;if(y)L.k=L.q=0;else{L.q++;L.k=L.k&&L.d==n?L.k+1:1;L.d=n;if(L.k>1)L.y++;L.x++;b=b||$$(`[data-h="${n}"]`);const g=$$(`[data-h="${1-n}"]`);g&&g.classList.add("yes")}if(y){L.n++;zap(++L.s);bolts(L.s);L.m=Math.max(L.m,L.s);L.bad=0}else{oops(L.s);miss(L.i);L.s=0;L.bad=L.i}if(!b)return flash();const l=L,k=b==document.activeElement;l.w=1;l.t=Date.now();b.classList.add(y?"yes":"nope");setTimeout(()=>{l.w=0;if(L!=l||V!="li"||l.f)return;flash();const f=k&&$$(`[data-h="${n}"]`);f&&f.focus({preventScroll:true})},y?180:l.q>1?1000:500)}
 // рейтинг: только внутри приложения под входом ученика. S.r.h = [когда меняли, 1 — имя скрыто]; скрытое имя сервер не отдаёт
 let TL=null,TK=0;const RT=()=>PP&&PP.top&&PP.top(),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 async function tops(){const f=RT(),k=++TK;if(!f)return;const r=await f(S.r);if(k!=TK)return;TL=r.top||r.e||"net";if(r.r)Object.assign(S.r,r.r);if(V=="top")draw()}
 const nm=()=>{if(!RT())return"";const h=S.r.h&&S.r.h[1]?0:1;return`<div class="nm"><small>${u("nm"+h)}</small>${btn("hn","tx",u("hn"+h))}</div>`};
 const act={home,lx(){water([by[T.i]],0,99)},la(){water(kins(F),0,99)},rx(){sure("rx",()=>{set(T.i,zero);draw()})},wf(){water(trees(F),0,99)},ws(){water(WORDS,0,S.n)},hd(){FL="hd";FN=0;FQ="";HV="home";home()},tw(){HV="home";home()},tg(){HV="gd";home()},
  go1(){const p=plan();water(p.W,0,p.x)},go2(){water(mix(picked().filter(w=>st(w.id).b)).slice(0,10),1)},ht(){HT=!HT;T={};draw()},kn(){set(T.i,{b:4,d:day(STEP[4],Date.now()),h:0});draw()},
- ck(){Q=mix(unk()).map(w=>({i:w.id}));T={};done=0;go("ck")},li(){L=null;go("li")},tp(){TL=null;go("top");tops()},hn(){S.r.h=[Date.now(),S.r.h&&S.r.h[1]?0:1];put();draw();if(V=="top")tops()},lg(){L={e:Date.now()+6e4,n:0,x:0,y:0,k:0,d:0,s:0,m:0,bad:0};zap();flash()},
+ ck(){Q=mix(unk()).map(w=>({i:w.id}));T={};done=0;go("ck")},li(){L=null;go("li")},tp(){TL=null;go("top");tops()},hn(){S.r.h=[Date.now(),S.r.h&&S.r.h[1]?0:1];put();draw();if(V=="top")tops()},lg(){L={e:Date.now()+6e4,n:0,x:0,y:0,k:0,q:0,d:0,s:0,m:0,bad:0};zap();flash()},
  nx:next,
  ok(){const i=Q[0].i;if(!by[i].x)S.day=[day(0,Date.now()),taken()+1];set(i,{...st(i),b:1,d:Date.now()});next()},
  cy(){T={open:1,said:1};set(Q[0].i,{b:4,d:day(STEP[4],Date.now()),h:0});draw()},cn(){T={open:1};set(Q[0].i,{b:0,d:0,h:0});draw()},ac(){set(Q[0].i,{b:0,d:0,h:0});act.cx()},cx(){Q.shift();done++;T={};draw()},
