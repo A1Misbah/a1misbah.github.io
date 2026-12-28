@@ -250,8 +250,9 @@ const xpane=()=>{const g=new Map;(EX||[]).forEach(x=>g.set(x.t,[...g.get(x.t)||[
 const xbank=async()=>{if(Object.keys(BK).length>1||!tkey())return;const r=await call({a:"exbank",k:tkey()});if(r.bank){bank(r.bank);if(view=="teacher")teacher()}};
 const app=document.getElementById("app"),$=s=>app.querySelector(s),u=k=>U[k][S.l];
 // после каждой перерисовки делаем термины нажимаемыми. Не в экзамене, не в проверке домашнего задания и урока, не в «наизусть» и не в загадке дня: это была бы подсказка.
+// И не на главной: там выбирают урок, по слову можно случайно открыть термин.
 // Пока на вопрос не ответили — только внутри «Подсказки»
-const tlink=()=>{if(S.k||typeof linkTerms!="function"||["teacher","me","exam","hwq"].includes(view)||view.startsWith("test")&&live()||view=="drill"&&run.st||view=="prac"&&PM=="rd")return;
+const tlink=()=>{if(S.k||typeof linkTerms!="function"||$(".front")||["teacher","me","exam","hwq"].includes(view)||view.startsWith("test")&&live()||view=="drill"&&run.st||view=="prac"&&PM=="rd")return;
  const wait=$("#qz .fb:not(.y):not(.n)");linkTerms(app,S.l,wait&&(e=>!e.closest(".ht")))};
 {const h=Object.getOwnPropertyDescriptor(Element.prototype,"innerHTML");Object.defineProperty(app,"innerHTML",{get(){return h.get.call(this)},set(v){h.set.call(this,v);tlink()}})}
 const AR=/[؀-ۿ]/,J=/[اأإآٱدذرزوؤةىء]/;
