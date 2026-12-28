@@ -105,3 +105,7 @@ canvas.pt{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cur
 @media(max-height:560px){.view{padding-top:12px;min-height:340px}.view h2{padding:0 80px}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.bl{bottom:var(--y)}}
 .cd svg.g{position:absolute;inset:12%;width:76%;height:76%}
+/* язык */
+#lang{display:none;background:#fff;border-radius:99px;padding:4px;box-shadow:0 5px 0 #0002;pointer-events:auto}.hm #lang{display:flex}.hm #home{display:none}
+#bar #lang button{width:auto;height:48px;border-radius:99px;padding:0 16px;box-shadow:none;background:none;font-size:16px}#bar #lang [aria-pressed=true]{background:var(--hot);color:#fff}
+.hm #bar{position:absolute}
