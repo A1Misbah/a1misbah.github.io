@@ -7,7 +7,7 @@ const save=()=>{try{localStorage.alifba=JSON.stringify(S)}catch{}};
 const FL=["tulip","hibiscus","sunflower","cherry-blossom","rose","blossom"];
 
 // ---------- звук ----------
-let AC,buf,cur,tok=0;const raw=fetch("voice.mp3").then(r=>r.arrayBuffer()).catch(()=>null);
+let AC,buf,cur,tok=0;const raw=fetch(VOICE_FILE).then(r=>r.arrayBuffer()).catch(()=>null);
 const wake=()=>{if(!AC){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;AC=new A();buf=raw.then(b=>b&&AC.decodeAudioData(b)).catch(()=>null)}if(AC.state!="running")AC.resume()};
 addEventListener("pointerdown",wake,true);addEventListener("keydown",wake,true);
 const hush=()=>{tok++;try{cur&&cur.stop()}catch{}cur=null};
