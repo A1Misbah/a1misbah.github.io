@@ -461,6 +461,8 @@ let HQ,hwtick;
 const hwar=s=>/^[\u0600-\u06ff* ـ]+$/.test(s),hwx=s=>hwar(s)?A(s):mix(s),hwbare=s=>s.replace(/\*\*/g,""),
  hwds=id=>DS.find(z=>z.id==id||"z-"+z.id==id),hwset=x=>DS.find(z=>"z-"+z.id==x.h&&z.i[0][1]!="1"),
  hwitem=p=>[p[0],p[0],p[1],p[2]],
+ // у форм глаголов ضرب и كتب всегда выделяем приставку и окончание, в обоих кругах одинаково
+ hwmk=(s,r)=>{const m=hwbare(s).match(/^([^ ]*?)(ض[\u064B-\u0652]*ر[\u064B-\u0652]*ب[\u064B-\u0652]*|ك[\u064B-\u0652]*ت[\u064B-\u0652]*ب[\u064B-\u0652]*)([^ ]*)$/),b=x=>x?`**${x}**`:"";return m?b(m[1])+m[2]+b(m[3]):r==2?hwbare(s):s},
  // мудари’ с чужой огласовкой на предпоследней букве
  hwvow=s=>{const w=hwbare(s),m=[...w.matchAll(/[ء-غف-ي]/g)];if(m.length<2)return[];const at=m[m.length-2].index+1,d=w.slice(at).match(/^[ً-ْ]*/)[0],v=d.match(/[َُِ]/);
   return v?[..."َُِ"].filter(c=>c!=v[0]).map(c=>w.slice(0,at)+d.replace(v[0],c)+w.slice(at+d.length)):[]},
@@ -469,8 +471,8 @@ const hwar=s=>/^[\u0600-\u06ff* ـ]+$/.test(s),hwx=s=>hwar(s)?A(s):mix(s),hwbare
   else{const z=x.q===undefined&&hwset(x),list=x.s||(x.j?x.j.flatMap(([id,ix])=>{const z=hwds(id);return z?(ix||z.i.map((_,i)=>i)).filter(i=>z.i[i]).map(i=>hwitem(z.i[i])):[]}):z&&z.i.map(hwitem));
    if(list){const all=[...list,...x.o||[]].filter((o,i,a)=>a.findIndex(p=>hwbare(p[0])==hwbare(o[0]))==i);
     if(r==2&&x.p){const have=new Set(all.map(o=>hwbare(o[0])));all.push(...shuf(x.p.flatMap(id=>hwds(id)?.i.map(p=>p[0])||[]).filter(w=>!have.has(hwbare(w))&&have.add(hwbare(w)))).slice(0,3).map(w=>[w,w]))}
-    // во втором круге без подсветки букв: она выдавала бы чужие формы
-    q=list.map((it,i)=>{const a=all.find(o=>hwbare(o[0])==hwbare(it[0])),h=r!=2||x.kh,c=["",`№ ${i+1}${h&&it[2]?": "+it[2]:""}`,h?`${i+1}-${it[3]?"raqam: "+it[3]:"belgi"}`:`№ ${i+1}`,[a,...all.filter(o=>o!=a)].map(o=>r==2?[hwbare(o[0]),hwbare(o[1])]:[o[0],o[1]]),"",""];c.done=list.slice(0,i);if(x.any)c.any=list.map(p=>hwbare(p[0]));c.t=x.sp||3;return c})}
+    // чужие формы выделены так же, поэтому по подсветке их не отличить
+    q=list.map((it,i)=>{const a=all.find(o=>hwbare(o[0])==hwbare(it[0])),h=r!=2||x.kh,c=["",`№ ${i+1}${h&&it[2]?": "+it[2]:""}`,h?`${i+1}-${it[3]?"raqam: "+it[3]:"belgi"}`:`№ ${i+1}`,[a,...all.filter(o=>o!=a)].map(o=>[hwmk(o[0],r),hwmk(o[1],r)]),"",""];c.done=list.slice(0,i).map(p=>[hwmk(p[0],r),hwmk(p[1],r),p[2],p[3]]);if(x.any)c.any=list.map(p=>hwbare(p[0]));c.t=x.sp||3;return c})}
    else if(x.q!==0){const t=T.find(t=>t.id==(x.q||x.h));q=t?t.q.filter(q=>!x.f||JSON.stringify(q).includes(x.f)).map(q=>Object.assign(q.slice(),{t:7})):[]}}
   for(const e of x.a||[]){const c=e[0]===0?[0,e[1],e[2],e[3],"",""]:T.find(t=>t.id==e[0])?.q[e[1]]?.slice();if(c){c.t=7;q.push(c)}}
   return q},
