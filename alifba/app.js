@@ -65,7 +65,7 @@ const home=()=>{document.body.classList.add("hm");const n=Math.min(Math.max(S.fl
  app.innerHTML=`<section class="scene">${scene()}<h1>${t("title")}</h1><button class="hero" aria-label="${t("letter")}, ${t("listen")}"></button><div class="garden">${Array.from({length:n},(_,k)=>`<img src="img/${FL[k%6]}.svg" alt="" style="${seat(k)}">`).join("")}</div><button class="btn play">${t("play")}</button></section>
 <section class="wall" id="w"><h2>${t("open")}</h2><div class="wins">${LETTERS.map((l,i)=>`<button class="win ${S.learned.includes(i)?"on":""}" data-go="l/${i}" style="--c:${col(i)[0]}"><span class="arch">${glyph(i)}</span>${nm(i)}${S.learned.includes(i)?`<img src="img/${FL[i%6]}.svg" alt="${t("learned")}">`:""}</button>`).join("")}</div></section>
 <section class="games" id="gs"><h2>${t("games")}</h2><div class="gl">${Object.entries(GM).map(([k,g])=>`<button class="gm" data-go="g/${k}" style="--c:${g[2]};--d:${g[3]}"><span class="pic">${g[1]?`<img src="img/${g[1]}.svg" alt="">`:glyph(3)}</span>${t(g[0])}</button>`).join("")}</div></section>
-<footer class="foot"><button id="rst">${t("rst")}</button></footer>`;
+<footer class="foot"><button id="rst">${t("rst")}</button> <a href="credits.html">${t("cred")}</a></footer>`;
  const h=$(".hero");let i=S.learned.length?S.learned.at(-1):1;const show=()=>{h.innerHTML=glyph(i);jelly(h.firstChild);h.dataset.i=i};show();
  const tm=setInterval(()=>{if(document.hidden||scrollY>innerHeight)return;i=(i+1)%N;show();const[x,y]=mid(h);for(let k=0;k<14;k++)FX.spark(x+rnd(120)-60,y+rnd(120)-60)},2600);off.push(()=>clearInterval(tm));
  h.onclick=()=>{const[x,y]=mid(h);say("L"+i);jelly(h.firstChild);FX.burst(x,y);sfx.ting()};
