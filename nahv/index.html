@@ -182,14 +182,19 @@ let RZ=null,RQ=null,RM="";const RF0=()=>({q:["",""],w:"",o:[0,1,2,3].map(()=>[""
 let ML=[],MT=null,MI={},MN="";const MD={};
 const mgot=a=>{const c=JSON.stringify(a)!=JSON.stringify(ML);ML=a;if(c)setTimeout(()=>{if(W&&!GB&&!cur&&!L&&(!view||view=="me")&&!dlg.open&&!$("input:focus,textarea:focus"))draw()})};
 const mtx=x=>`<p class="ml">${mix(esc(x))}</p>`,mcard=()=>{const m=W&&ML.find(m=>m.t>(S.ms||0));return m?`<div class="nt"><strong>${u("mlh")}</strong>${mtx(m.x)}<div class="act"><button class="go" data-ms="${m.t}">${u("gt1")}</button></div></div>`:""};
-const who=w=>{if(!w){ML=[];try{caches.delete(VC)}catch{}}W=w;try{w||(localStorage.removeItem("nahv-lessons"),localStorage.removeItem(VSK));w?localStorage.setItem(WK,JSON.stringify(w)):localStorage.removeItem(WK)}catch{}};
+// сервер разлогинил, а прогресс на телефоне остался: OWN — чей он. Вошёл другой — прогресс прежнего ждёт под его именем и уйдёт, когда тот войдёт снова
+const OWN="nahv-own",kept=n=>"nahv-1:"+n.toLowerCase(),alien=n=>{try{const o=localStorage.getItem(OWN);return o&&o!=n.toLowerCase()?o:""}catch{return""}},
+ swap=n=>{try{const o=alien(n);if(o)localStorage.setItem(kept(o),JSON.stringify(S));localStorage.removeItem(OWN)}catch{}};
+// отложенный прогресс стираем с телефона только после ответа сервера
+async function late(){const w=W;let v;try{v=JSON.parse(localStorage.getItem(kept(w.n)))}catch{}if(!v)return;const r=await call({a:"save",n:w.n,t:w.t,s:v});if(r.e||W!=w)return;try{localStorage.removeItem(kept(w.n))}catch{}S.u=Date.now();put();send()}
+const who=w=>{if(!w&&W)try{localStorage.setItem(OWN,W.n.toLowerCase())}catch{}if(!w){ML=[];try{caches.delete(VC)}catch{}}W=w;try{w||(localStorage.removeItem("nahv-lessons"),localStorage.removeItem(VSK));w?localStorage.setItem(WK,JSON.stringify(w)):localStorage.removeItem(WK)}catch{}};
 const adopt=s=>{const l=S.l,k=S.k,c=S.c;S=s;S.l=l;S.k=k;S.c=c;fill();put()};
 const push=()=>{if(!W)return;clearTimeout(tm);tm=setTimeout(send,1500)};
 const note=k=>{sy=k;const e=$("#sy");if(e)e.textContent=u(k)};
 // одна отправка за раз; если за это время что-то изменилось, отправляем ещё раз
 async function send(){if(!W||busy||GB)return;clearTimeout(tm);busy=1;const w=W,at=S.u;note("sn");const r=await call({a:"save",n:w.n,t:w.t,s:S});busy=0;if(W!=w)return;
  if(r.e=="out"){who(null);return draw()}if(r.e){note("of2");tm=setTimeout(send,30000);return}
- if(S.u!=at)return send();adopt(r.s);note("sv");qsend();xgot(r.x,r.now);if(!cur&&(!view||view=="me")&&!$("input:focus"))draw()}
+ if(S.u!=at)return send();adopt(r.s);note("sv");qsend();late();xgot(r.x,r.now);if(!cur&&(!view||view=="me")&&!$("input:focus"))draw()}
 // экзамен: X — назначенный {id, l: уроки, q: [вопрос, порядок], a: [выбор, верно] или пусто, s: начало, z: конец по часам телефона, d: есть неотправленное, e: ученик нажал «Отправить»}, XR — сданный, XB — вопросы с сервера, EX — экзамены в кабинете
 const XK="nahv-exam",EXN=30,xdur=x=>(x.m||45)*6e4,BK={};let X=null,XR=null,XB=0,XT,XS=0,EX=null,XO=null,XF=null,XFB=0; // XO — свой настоящий экзамен, пока учитель проходит пробу (X.test)
 const bank=b=>{const s=t=>{const[r,z,k,e]=t.split("|");if(k&&typeof KK!="undefined")KK[kh(z)]=k;if(e&&typeof EN!="undefined")EN[kh(z)]=e;return z==null?[r]:[r,z]};for(const l in b||{})BK[l]=b[l].map(([a,q,o,e])=>[a,...s(q),o.map(s),...s(e)])};
@@ -659,8 +664,8 @@ app.addEventListener("submit",async e=>{e.preventDefault();const f=e.target,g=f.
  if(f.classList.contains("qf")){const x=d.get("q").trim(),i=crypto.randomUUID();if(!x||!qset([...qout(),{n:W.n,c:f.dataset.c,x,i}])){g.disabled=false;return}const r=await qsend();if(r&&r.e=="out"){who(null);return draw()}const ok=!qout().some(q=>q.i==i);f.outerHTML=`<p aria-live="polite">${u(ok?"rk":"qof")}</p>`;if(ok)loadQ();return}
  if(f.id=="cd"){const r=await call({a:"redeem",n:W.n,t:W.t,c:d.get("c").trim()});g.disabled=false;if(r.until){f.innerHTML=`<p aria-live="polite">${u("og")}</p>`;syncL();return loadAcc()}if(r.e=="out"){who(null);draw();return}f.querySelector(".er").textContent=u(r.e=="code"?"bc":"net");return}
  if(f.id=="tf")return load(d.get("k").trim());
- const r=await call({a:"in",n:d.get("n"),p:d.get("p").trim(),new:!!d.get("w"),s:S});if(r.e){g.disabled=false;f.querySelector(".er").textContent=(ERR[r.e]||ERR.net)[S.l];return}
- who({n:r.n,t:r.t});adopt(r.s);sy="sv";xload();xgot(r.x,r.now);const c=(d.get("c")||"").trim();if(c){const q=await call({a:"redeem",n:W.n,t:W.t,c});CG=!!q.until;CE=q.until?"":u(q.e=="code"?"bc":"net")}location.hash="all";syncL();loadQ()});
+ const nm=d.get("n").trim().replace(/\s+/g," "),r=await call({a:"in",n:nm,p:d.get("p").trim(),new:!!d.get("w"),s:alien(nm)?{ok:{}}:S});if(r.e){g.disabled=false;f.querySelector(".er").textContent=(ERR[r.e]||ERR.net)[S.l];return}
+ swap(r.n);who({n:r.n,t:r.t});adopt(r.s);late();sy="sv";xload();xgot(r.x,r.now);const c=(d.get("c")||"").trim();if(c){const q=await call({a:"redeem",n:W.n,t:W.t,c});CG=!!q.until;CE=q.until?"":u(q.e=="code"?"bc":"net")}location.hash="all";syncL();loadQ()});
 // выученный набор проверяем снова по S.iv («z:»+id): хватает одного прохода без ошибок (run.rc), отметка «Выучено» остаётся
 // наизусть: набор из урока {id, t: тема, any: порядок любой, tx: выбирать перевод к арабскому, n, i: [[арабский, ru, uz]]}; выучено — S.ok["z:"+id], сервер складывает ok с разных телефонов
 const DS=LESSONS.flatMap(l=>(l.z||[]).map(z=>(z.L=l,z))),learnt=(z,ok=S.ok)=>!!ok["z:"+z.id];let DR;
@@ -784,7 +789,7 @@ app.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)
  else if(b.id=="mu"){S.mu=S.mu?0:1;save();b.textContent=u(S.mu?"sdf":"sdo")}
  else if(b.id=="pcp"){const x=$("#pt");try{await navigator.clipboard.writeText(x.value);b.textContent=u("cpd")}catch{x.select()}}
  else if(b.id=="pa"){pstart(run.bad.length?[...run.bad]:undefined);pars();refocus("[data-p]")}
- else if(b.id=="lo"){clearTimeout(tm);b.disabled=true;call({a:"save",n:W.n,t:W.t,s:S}).then(r=>{if(r.e&&r.e!="out"){b.disabled=false;const q=$(".er");if(q)q.textContent=u("ol");return}who(null);sy="";S={l:S.l,k:S.k,c:S.c,ok:{}};fill();put();draw()})}
+ else if(b.id=="lo"){clearTimeout(tm);b.disabled=true;call({a:"save",n:W.n,t:W.t,s:S}).then(r=>{if(r.e&&r.e!="out"){b.disabled=false;const q=$(".er");if(q)q.textContent=u("ol");return}who(null);if(r.e)return draw();try{localStorage.removeItem(OWN)}catch{}sy="";S={l:S.l,k:S.k,c:S.c,ok:{}};fill();put();draw()})}
  else if(d.st!=null){TY=scrollY;TO=d.st;OP.forEach(k=>k.startsWith("s:")&&OP.delete(k));location.hash="teacher-s"}
  else if(d.go){app.querySelectorAll("details[data-k]").forEach(x=>x.open?OP.add(x.dataset.k):OP.delete(x.dataset.k));GY=scrollY;GO=d.go;location.hash=at(GO)}
  else if("bk"in d)history.back();
