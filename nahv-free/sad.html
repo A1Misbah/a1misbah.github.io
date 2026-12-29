@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c2e25">
+<html lang="ru"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' data: blob: https://script.google.com https://script.googleusercontent.com https://fonts.googleapis.com https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c2e25">
 <title>Словарь</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Montserrat:wght@500;600&family=Prata&display=swap">
 <style>
@@ -56,7 +56,7 @@ main{flex:1;display:flex;flex-direction:column}main>.w{flex:1;display:flex;flex-
 <script src="uz.js"></script><script src="ta-sad.js"></script>
 <script>
 // Корни: [буквы, смысл рус, узб, каз, англ]. Общий смысл корня сформулирован для сада, в словаре его нет.
-const ROOTS={ktb:["ك ت ب","писать","yozish","жазу","writing"],drs:["د ر س","учёба","o‘qish","оқу","study"],alm:["ع ل م","знание","bilim","білім","knowledge"],fth:["ف ت ح","открывать","ochish","ашу","opening"],sal:["س أ ل","спрашивать","so‘rash","сұрау","asking"],jwb:["ج و ب","отвечать","javob berish","жауап беру","answering"],dxl:["د خ ل","входить","kirish","кіру","entering"],xrj:["خ ر ج","выходить","chiqish","шығу","going out"],sdq:["ص د ق","правдивость","rostgo‘ylik","шыншылдық","truthfulness"],kdb:["ك ذ ب","ложь","yolg‘on","өтірік","lying"],"kbr":["ك ب ر","большой","katta","katta","katta"],"sgr":["ص غ ر","маленький","kichik","kichik","kichik"],"jdd":["ج د د","новый","yangi","yangi","yangi"],"qdm":["ق د م","предшествовать","oldin bo‘lish","oldin bo‘lish","oldin bo‘lish"],"tlb":["ط ل ب","искать, просить","izlash, so‘rash","izlash, so‘rash","izlash, so‘rash"],"sjd":["س ج د","земной поклон","sajda","sajda","sajda"],"dhb":["ذ ه ب","идти","ketish","ketish","ketish"],"jls":["ج ل س","сидеть","o‘tirish","o‘tirish","o‘tirish"],"qra":["ق ر أ","читать","o‘qish","o‘qish","o‘qish"],"fhm":["ف ه م","понимать","tushunish","tushunish","tushunish"],"akl":["أ ك ل","есть","yeyish","yeyish","yeyish"],"crb":["ش ر ب","пить","ichish","ichish","ichish"],"wqf":["و ق ف","стоять","turish","turish","turish"],"bya":["ب ي ع","продавать","savdo","savdo","savdo"],"glq":["غ ل ق","закрывать","yopish","yopish","yopish"],"bda":["ب د أ","начинать","boshlash","boshlash","boshlash"],"nhy":["ن ه ي","запрещать, конец","taqiq, nihoya","taqiq, nihoya","taqiq, nihoya"],"byt":["ب ي ت","ночевать, дом","tunash, uy","tunash, uy","tunash, uy"],"syr":["س ي ر","двигаться","harakatlanish","harakatlanish","harakatlanish"],"slw":["ص ل و","молитва","namoz","namoz","namoz"],"drb":["ض ر ب","бить","urish","urish","urish"],"hsn":["ح س ن","хорошее","yaxshilik","yaxshilik","yaxshilik"],"mna":["م ن ع","запрещать","to‘sish","to‘sish","to‘sish"],"njh":["ن ج ح","успех","muvaffaqiyat","muvaffaqiyat","muvaffaqiyat"],"blg":["ب ل غ","достигать","yetishish","yetishish","yetishish"],"mtr":["م ط ر","дождь","yomg‘ir","yomg‘ir","yomg‘ir"],"dyn":["د ي ن","долг","qarz","qarz","qarz"],"gny":["غ ن ي","богатство","boylik","boylik","boylik"],"nzl":["ن ز ل","спускаться","tushish","tushish","tushish"],"rja":["ر ج ع","возвращаться","qaytish","qaytish","qaytish"],"slm":["س ل م","мир, покорность","tinchlik, taslimiyat","tinchlik, taslimiyat","tinchlik, taslimiyat"],"krm":["ك ر م","щедрость, почёт","saxovat, hurmat","saxovat, hurmat","saxovat, hurmat"],"lqy":["ل ق ي","встречать","uchrashish","uchrashish","uchrashish"]};
+const ROOTS={ktb:["ك ت ب","писать","yozish","жазу","writing"],drs:["د ر س","учёба","o‘qish","оқу","study"],alm:["ع ل م","знание","bilim","білім","knowledge"],fth:["ف ت ح","открывать","ochish","ашу","opening"],sal:["س أ ل","спрашивать","so‘rash","сұрау","asking"],jwb:["ج و ب","отвечать","javob berish","жауап беру","answering"],dxl:["د خ ل","входить","kirish","кіру","entering"],xrj:["خ ر ج","выходить","chiqish","шығу","going out"],sdq:["ص د ق","правдивость","rostgo‘ylik","шыншылдық","truthfulness"],kdb:["ك ذ ب","ложь","yolg‘on","өтірік","lying"],"kbr":["ك ب ر","большой","katta","katta","katta"],"sgr":["ص غ ر","маленький","kichik","kichik","kichik"],"jdd":["ج د د","новый","yangi","yangi","yangi"],"qdm":["ق د م","предшествовать","oldin bo‘lish","oldin bo‘lish","oldin bo‘lish"],"tlb":["ط ل ب","искать, просить","izlash, so‘rash","izlash, so‘rash","izlash, so‘rash"],"sjd":["س ج د","земной поклон","sajda","sajda","sajda"],"dhb":["ذ ه ب","идти","ketish","ketish","ketish"],"jls":["ج ل س","сидеть","o‘tirish","o‘tirish","o‘tirish"],"qra":["ق ر أ","читать","o‘qish","o‘qish","o‘qish"],"fhm":["ف ه م","понимать","tushunish","tushunish","tushunish"],"akl":["أ ك ل","есть","yeyish","yeyish","yeyish"],"crb":["ش ر ب","пить","ichish","ichish","ichish"],"wqf":["و ق ف","стоять","turish","turish","turish"],"bya":["ب ي ع","продавать","savdo","savdo","savdo"],"glq":["غ ل ق","закрывать","yopish","yopish","yopish"],"bda":["ب د أ","начинать","boshlash","boshlash","boshlash"],"nhy":["ن ه ي","запрещать, конец","taqiq, nihoya","taqiq, nihoya","taqiq, nihoya"],"byt":["ب ي ت","ночевать, дом","tunash, uy","tunash, uy","tunash, uy"],"syr":["س ي ر","двигаться","harakatlanish","harakatlanish","harakatlanish"],"slw":["ص ل و","молитва","namoz","namoz","namoz"],"drb":["ض ر ب","бить","urish","urish","urish"],"hsn":["ح س ن","хорошее","yaxshilik","yaxshilik","yaxshilik"],"mna":["م ن ع","запрещать","to‘sish","to‘sish","to‘sish"],"njh":["ن ج ح","успех","muvaffaqiyat","muvaffaqiyat","muvaffaqiyat"],"blg":["ب ل غ","достигать","yetishish","yetishish","yetishish"],"mtr":["م ط ر","дождь","yomg‘ir","yomg‘ir","yomg‘ir"],"dyn":["د ي ن","долг","qarz","qarz","qarz"],"gny":["غ ن ي","богатство","boylik","boylik","boylik"],"nzl":["ن ز ل","спускаться","tushish","tushish","tushish"],"rja":["ر ج ع","возвращаться","qaytish","qaytish","qaytish"],"slm":["س ل م","мир, покорность","tinchlik, taslimiyat","tinchlik, taslimiyat","tinchlik, taslimiyat"],"krm":["ك ر م","щедрость, почёт","saxovat, hurmat","saxovat, hurmat","saxovat, hurmat"],"lqy":["ل ق ي","встречать","uchrashish","uchrashish","uchrashish"],srq:["س ر ق","вор","o‘g‘ri","o‘g‘ri","o‘g‘ri"],zra:["ز ر ع","земледелие","dehqonchilik","dehqonchilik","dehqonchilik"],hsd:["ح ص د","жатва, сбор урожая","o‘rim, hosil yig‘imi","o‘rim, hosil yig‘imi","o‘rim, hosil yig‘imi"],nfq:["ن ف ق","расход, содержание","xarajat, nafaqa","xarajat, nafaqa","xarajat, nafaqa"],rmy:["ر م ي","бросание, стрельба","tashlash, otish","tashlash, otish","tashlash, otish"],bql:["ب ق ل","бакалейщик","baqqol","baqqol","baqqol"],tam:["ط ع م","еда, пища","ovqat, taom","ovqat, taom","ovqat, taom"]};
 // Слова из словаря владельца: [id, корень, слово, номера букв корня (с нуля, размечено вручную), мн., номера во мн., рус, узб, каз, англ, стр/№]
 // Узбекский и казахский носитель не проверял. id не менять: по ним хранится прогресс.
 // Родственные слова из словаря владельца: показываем на древе и в поиске, в тренировку не идут. Поля как в WORDS, без англ
@@ -268,9 +268,19 @@ const KIN=[
 [1186,"lqy","لِقَاء","013","لِقَاءَات","013","встреча","uchrashuv","",""],
 [1187,"lqy","اِلْتَقَى","134","","","встретился","uchrashdi","",""],
 [1188,"lqy","مُلْتَقًى","134","مُلْتَقَيَات","134","место встречи","uchrashuv joyi","",""],
-[1189,"lqy","أَلْقَى","123","","","бросил","tashladi","",""]
+[1189,"lqy","أَلْقَى","123","","","бросил","tashladi","",""],
+[1190,"srq","سَارِق","023","سَارِقُون","023","вор","o‘g‘ri","",""],
+[1191,"srq","مَسْرُوق","124","","","украденный","o‘g‘irlangan","",""],
+[1192,"zra","زِرَاعَة","013","","","земледелие","dehqonchilik","",""],
+[1193,"zra","مَزْرَعَة","123","مَزَارِع","134","ферма","ferma","",""],
+[1194,"hsd","حَصَاد","013","","","жатва, сбор урожая","o‘rim, hosil yig‘imi","",""],
+[1195,"nfq","نَفَقَة","012","نَفَقَات","012","расход, содержание","xarajat, nafaqa","",""],
+[1196,"rmy","رَمْي","012","","","бросание, стрельба","tashlash, otish","",""],
+[1197,"bql","بَقَّال","013","","","бакалейщик","baqqol","",""],
+[1198,"tam","مَطْعَم","123","مَطَاعِم","134","ресторан, столовая","restoran, oshxona","",""],
+[1199,"tam","أَطْعَمَ","123","","","накормил","ovqatlantirdi","",""]
 ].map(([id,r,ar,i,pl,j,ru,uz,kk,src])=>({id,r,ar,i,pl,j,ru,uz,kk:kk||uz,en:uz,src,x:1,n:0}));
-const XR={17:"dxl",21:"xrj",27:"sdq",29:"kdb",37:"kbr",38:"sgr",39:"jdd",40:"qdm",49:"tlb",50:"sjd",46:"dhb",51:"jls",53:"qra",54:"fhm",55:"akl",56:"crb",59:"wqf",60:"bya",64:"glq",62:"bda",63:"nhy",45:"byt",65:"syr",67:"slw",70:"drb",71:"hsn",72:"mna",73:"njh",74:"blg",75:"mtr",77:"dyn",79:"gny",80:"nzl",81:"rja",82:"slm",83:"krm",84:"lqy"},rk=w=>w.r||XR[w.id]; // корни слов, у которых в WORDS корень не указан
+const XR={17:"dxl",21:"xrj",27:"sdq",29:"kdb",37:"kbr",38:"sgr",39:"jdd",40:"qdm",49:"tlb",50:"sjd",46:"dhb",51:"jls",53:"qra",54:"fhm",55:"akl",56:"crb",59:"wqf",60:"bya",64:"glq",62:"bda",63:"nhy",45:"byt",65:"syr",67:"slw",70:"drb",71:"hsn",72:"mna",73:"njh",74:"blg",75:"mtr",77:"dyn",79:"gny",80:"nzl",81:"rja",82:"slm",83:"krm",84:"lqy",88:"bql",89:"tam",90:"srq",91:"zra",92:"hsd",93:"nfq",94:"rmy"},rk=w=>w.r||XR[w.id]; // корни слов, у которых в WORDS корень не указан
 const WORDS=[
 [1,"ktb","كَتَبَ","012","","","написал","yozdi","жазды","wrote","7/12"],
 [2,"ktb","كِتَاب","013","كُتُب","012","книга","kitob","кітап","book","2/48"],
@@ -333,7 +343,17 @@ const WORDS=[
 [81,"","رَجَعَ","012","","","вернулся","qaytdi","","","урок 6"],
 [82,"","أَسْلَمَ","123","","","принял ислам","islomni qabul qildi","","","урок 6"],
 [83,"","أَكْرَمَ","123","","","оказал почёт","izzat qildi","","","урок 6"],
-[84,"","لَقِيَ","012","","","встретил","uchratdi","","","урок 6"]
+[84,"","لَقِيَ","012","","","встретил","uchratdi","","","урок 6"],
+[85,"","أَسَد","012","أُسُود","013","лев","sher","","","урок 7"],
+[86,"","سَهْم","012","سِهَام","013","стрела","kamon o‘qi","","","урок 7"],
+[87,"","قَوْس","012","أَقْوَاس","124","лук (оружие)","yoy (qurol)","","","урок 7"],
+[88,"","بَقَّالَة","013","بَقَّالَات","013","магазин, бакалея","do‘kon, baqqollik","","","урок 7"],
+[89,"","طَعَام","013","أَطْعِمَة","123","еда, пища","ovqat, taom","","","урок 7"],
+[90,"","سَرَقَ","012","","","украл","o‘g‘irladi","","","урок 7"],
+[91,"","زَرَعَ","012","","","посеял","ekdi","","","урок 7"],
+[92,"","حَصَدَ","012","","","собрал урожай","hosil yig‘di","","","урок 7"],
+[93,"","أَنْفَقَ","123","","","потратил, израсходовал","sarfladi, ishlatdi","","","урок 7"],
+[94,"","رَمَى","012","","","бросил, выстрелил","tashladi, otdi","","","урок 7"]
 ].map(([id,r,ar,i,pl,j,ru,uz,kk,en,src])=>({id,r,ar,i,pl,j,ru,uz,kk:kk||uz,en:en||uz,src}));
 const BR=[[33,35],[46,47],[37,38],[39,40],[62,63],[60,61],[14,64],[51,59]]; // мостики: пары по смыслу
 // Предложения: [текст, id слова на каждом месте (0 — предлог), рус, узб, каз, англ]. Составлены для сада из слов выше, в словаре их нет; владелец ещё не проверял
@@ -381,7 +401,15 @@ const SENT=[
 ["رَجَعَ الغَنِيُّ إِلَى البَيْتِ",[81,79,0,45],"Богач вернулся домой.","Boy uyga qaytdi."],
 ["أَسْلَمَ الرَّجُلُ",[82,57],"Мужчина принял ислам.","Erkak islomni qabul qildi."],
 ["أَكْرَمَ الطَّالِبُ المُعَلِّمَ",[83,49,13],"Студент оказал почёт учителю.","Talaba o‘qituvchini izzat qildi."],
-["لَقِيَ الرَّجُلُ الصَّدِيقَ",[84,57,27],"Мужчина встретил друга.","Erkak do‘stini uchratdi."]
+["لَقِيَ الرَّجُلُ الصَّدِيقَ",[84,57,27],"Мужчина встретил друга.","Erkak do‘stini uchratdi."],
+["الأَسَدُ كَبِيرٌ",[85,37],"Лев большой.","Sher katta."],
+["السَّهْمُ وَالقَوْسُ",[86,87],"Стрела и лук.","O‘q va yoy."],
+["رَمَى الرَّجُلُ السَّهْمَ",[94,57,86],"Мужчина выстрелил стрелой.","Erkak o‘q otdi."],
+["خَرَجَ الطَّالِبُ مِنَ البَقَّالَةِ",[21,49,0,88],"Студент вышел из магазина.","Talaba do‘kondan chiqdi."],
+["أَكَلَ الرَّجُلُ الطَّعَامَ",[55,57,89],"Мужчина съел еду.","Erkak ovqatni yedi."],
+["سَرَقَ الرَّجُلُ المَالَ",[90,57,76],"Мужчина украл деньги.","Erkak pul o‘g‘irladi."],
+["أَنْفَقَ الغَنِيُّ المَالَ",[93,79,76],"Богач потратил деньги.","Boy pul sarfladi."],
+["زَرَعَ الرَّجُلُ وَحَصَدَ",[91,57,92],"Мужчина посеял и собрал урожай.","Erkak ekdi va hosil yig‘di."]
 ].map(([ar,ids,ru,uz,kk,en])=>({t:ar.split(" "),ids,ru,uz,kk:kk||uz,en:en||uz}));
 
 // Подписи: [рус, узб, каз, англ]
@@ -418,7 +446,7 @@ const PP=(()=>{try{return parent!==window&&parent.NAHV||null}catch{return null}}
 for(const k in U)if(k!="way")U[k][4]=SAD_TA.u[k];U.way[4]=SAD_TA.way;
 for(const k in ROOTS)ROOTS[k][5]=SAD_TA.r[k];
 {const m=Object.fromEntries(SAD_TA.w.split("\n").map(x=>x.split("|")));for(const w of[...WORDS,...KIN])w.ta=m[w.id]||w.en;const t=SAD_TA.s.split("\n");SENT.forEach((x,i)=>x.ta=t[i]||x.en)}
-const LES=[[2,6,7,13,45,1,5,46,47,21],[48,16,49,27,50,14,32,9,17,51],[33,35,52,37,39,53,54,36,55,56],[57,58,62,63,4,59,60,61,64,29],[65,66,67,68,69,70,71,72,73,74],[75,76,77,78,79,80,81,82,83,84]];
+const LES=[[2,6,7,13,45,1,5,46,47,21],[48,16,49,27,50,14,32,9,17,51],[33,35,52,37,39,53,54,36,55,56],[57,58,62,63,4,59,60,61,64,29],[65,66,67,68,69,70,71,72,73,74],[75,76,77,78,79,80,81,82,83,84],[85,86,87,88,89,90,91,92,93,94]];
 const AFT={38:37,40:39}; // антоним сверх десяти: появляется, когда его пара выросла до зелёного листа
 for(const w of WORDS)w.n=LES.findIndex(a=>a.includes(AFT[w.id]||w.id))+1;
 const ALLW=[...WORDS]; // закрытые деревья подписываем номером урока
@@ -433,7 +461,7 @@ const prog=()=>WORDS.filter(w=>!w.x), // слова уроков, без доп�
 const $=document.getElementById("app"),$$=q=>$.querySelector(q),u=k=>U[k][S.l]??U[k][1],LN=["ru","uz","kk","en","ta"],tr=w=>w[LN[S.l]],sh=w=>tr(w).split(/,| \(/)[0],by=Object.fromEntries([...WORDS,...KIN].map(w=>[w.id,w]));
 const letters=s=>s.match(/\p{L}\p{M}*/gu),A=s=>`<span class="a" lang="ar">${s}</span>`;
 const gild=(s,i)=>A(letters(s).map((c,n)=>i.includes(n)?`<b>${c}</b>`:c).join("").replaceAll("</b><b>","")),// гласная мудари’ у глаголов (сверено с en.wiktionary)
-MU={1:"у",5:"у",9:"а",14:"а",17:"у",21:"у",29:"и",32:"а",36:"и",46:"а",47:"и",51:"и",53:"а",54:"а",55:"у",56:"а",59:"и",60:"и",61:"и",64:"и",70:"и",71:"у",72:"а",73:"а",74:"у",80:"и",81:"и",82:"и",83:"и",84:"а"},mu=w=>MU[w.id]?`<em class="mu" dir="ltr">(${S.l%2||S.l==4?{а:"a",и:"i",у:"u"}[MU[w.id]]:MU[w.id]})</em>`:"",ar=w=>gild(w.ar,w.i).replace(/<\/span>$/,mu(w)+"</span>");
+MU={1:"у",5:"у",9:"а",14:"а",17:"у",21:"у",29:"и",32:"а",36:"и",46:"а",47:"и",51:"и",53:"а",54:"а",55:"у",56:"а",59:"и",60:"и",61:"и",64:"и",70:"и",71:"у",72:"а",73:"а",74:"у",80:"и",81:"и",82:"и",83:"и",84:"а",90:"и",91:"а",92:"у",93:"и",94:"и"},mu=w=>MU[w.id]?`<em class="mu" dir="ltr">(${S.l%2||S.l==4?{а:"a",и:"i",у:"u"}[MU[w.id]]:MU[w.id]})</em>`:"",ar=w=>gild(w.ar,w.i).replace(/<\/span>$/,mu(w)+"</span>");
 const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const day=(n,now)=>{const d=new Date(now);d.setHours(0,0,0,0);d.setDate(d.getDate()+n);return+d};
 const st=id=>S.w[id]||{b:0,d:0,h:0},sync=()=>{for(const w of KIN){const i=WORDS.indexOf(w),b=st(w.id).b;if(b&&i<0)WORDS.push(w);if(!b&&i>=0)WORDS.splice(i,1)}},set=(id,s)=>{S.w[id]={...s,t:Date.now()};sync();put()}, // t — когда меняли: по нему сервер складывает два телефона
@@ -487,7 +515,7 @@ const KD={al:()=>1,is:w=>!vb(w),fi:vb,nw:w=>!st(w.id).b,hd:w=>st(w.id).h},
 const kins=k=>KIN.filter(w=>w.r==k&&!st(w.id).b),fams=()=>Object.keys(ROOTS).filter(k=>trees(k).length),
  kin=w=>item(w).replace('class="ww"','class="ww kn"'),
  // Своё древо у каждого корня: корень → основное слово → производные. BASE — основное слово корня; без него слова идут прямо от корня
- BASE={ktb:1,drs:5,alm:9,fth:14,sal:32,dxl:17,xrj:21,sdq:25,kdb:29,kbr:37,sgr:38,jdd:39,qdm:40,tlb:1067,sjd:1072,dhb:46,jls:51,qra:53,fhm:54,akl:55,crb:56,wqf:59,bya:60,glq:64,bda:1116,nhy:1122,byt:45,syr:1128,slw:1131,drb:70,hsn:71,mna:72,njh:73,blg:74,mtr:75,dyn:77,gny:79,nzl:80,rja:81,slm:1173,krm:1180,lqy:84},
+ BASE={ktb:1,drs:5,alm:9,fth:14,sal:32,dxl:17,xrj:21,sdq:25,kdb:29,kbr:37,sgr:38,jdd:39,qdm:40,tlb:1067,sjd:1072,dhb:46,jls:51,qra:53,fhm:54,akl:55,crb:56,wqf:59,bya:60,glq:64,bda:1116,nhy:1122,byt:45,syr:1128,slw:1131,drb:70,hsn:71,mna:72,njh:73,blg:74,mtr:75,dyn:77,gny:79,nzl:80,rja:81,slm:1173,krm:1180,lqy:84,srq:90,zra:91,hsd:92,nfq:93,rmy:94,bql:88,tam:89},
  node=(w,k)=>{const s=!w.x||st(w.id).b?st(w.id):0;return`<button data-t="${k}" data-i="${w.id}" class="${s?"s"+stage(s.b):"kl"}" ${V=="tree"&&T.i==w.id?'aria-current="true"':""}>${gild(w.ar,w.i)}<small>${sh(w)}</small></button>`},
  tt=k=>{const A0=[...trees(k),...kins(k)],b=A0.find(w=>w.id==BASE[k]),li=(w,x="",c="")=>`<li class="${c} ${grown(w.id)?"on":""}">${node(w,k)}${x}</li>`,kids=A0.filter(w=>w!=b).map(w=>li(w)).join("");
   return`<div class="tt"><button class="ro" data-t="${k}"><span class="a" lang="ar">${ROOTS[k][0].split(" ").map(c=>`<span>${c}</span>`).join("")}</span><small>${ROOTS[k][S.l+1]}</small></button><ul>${b?li(b,kids?`<ul>${kids}</ul>`:"","bs"):kids}</ul></div>`};
