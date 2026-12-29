@@ -124,7 +124,7 @@ button.sr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:ce
 .o .a,.hwm .o .a{font-size:37px}.o button,.hwm .o button{font-size:20px}.hwg:is(.c2,.c3) .o button{font-size:19px}.ask,.it .ask,.hwm .ask{font-size:24px}.qa,.hwm .qa{font-size:54px}.it .qa{font-size:46px}.hwseq .a{font-size:27px}
 </style></head><body><div id="app"></div><div id="tabs" role="navigation" hidden></div><dialog id="dlg"></dialog>
 <script>const LESSONS=[]</script>
-<script>if("serviceWorker"in navigator&&isSecureContext)navigator.serviceWorker.register("sw.js").catch(()=>{})</script><script src="config.js"></script><script>/* перевод грузим только выбранный: LNG — какой загружен (1 каз, 2 англ, 3 тамил: ему нужен и англ) */var KK={},EN={},TA={},LNG=0;try{LNG=+JSON.parse(localStorage.getItem("nahv-1")).k||0}catch{}({1:["kk"],2:["en"],3:["en","ta"]}[LNG]||[]).forEach(f=>document.write(`<script src="${f}.js"><\/script>`))</script><script src="words.js"></script><script src="uz.js"></script>
+<script>if("serviceWorker"in navigator&&isSecureContext)navigator.serviceWorker.register("sw.js").catch(()=>{})</script><script src="config.js"></script><script src="../nahv/plr/plr.js" defer></script><script>/* перевод грузим только выбранный: LNG — какой загружен (1 каз, 2 англ, 3 тамил: ему нужен и англ) */var KK={},EN={},TA={},LNG=0;try{LNG=+JSON.parse(localStorage.getItem("nahv-1")).k||0}catch{}({1:["kk"],2:["en"],3:["en","ta"]}[LNG]||[]).forEach(f=>document.write(`<script src="${f}.js"><\/script>`))</script><script src="words.js"></script><script src="uz.js"></script>
 <script src="lessons/1.js"></script><script src="lessons/1-audio.js"></script>
 <script>{
 const K=[["‎اسم‎","‎اسم‎"],["‎فعل‎","‎فعل‎"],["‎حرف‎","‎حرف‎"]];
@@ -434,18 +434,25 @@ const vseq=()=>Object.keys(VP).filter(i=>i!="2t8"&&L.topics.some(t=>t.id==i));
 const VSK="nahv-vs",vsn=()=>{try{return JSON.parse(localStorage.getItem(VSK))||{}}catch{return{}}},vsee=id=>{const o=vsn();if(!o[id]){o[id]=1;try{localStorage.setItem(VSK,JSON.stringify(o))}catch{}}};let vdn=false;
 // длительность кусочков, секунды; новый кусочек — новое число (ffprobe)
 const VL={"2t1":50,"2t2":25,"2t3":88,"2t4":130,"2t5":25,"2t6":169,"2t7":94,"2t8":52,"3t1":15,"3t2":63,"3t3":49,"3t4":70,"3t5":52,"3t6":27,"4t11":72,"4t12":21,"4t13":51,"4t14":53,"4t15":34,"4t16":39,"4t17":10,"4t18":10,"4t20":12,"5t1":48,"5t10":59,"5t2":76,"5t3":103,"5t4":37,"5t5":50,"5t6":28,"5t7":42,"5t8":44,"5t9":42,"6t1":37,"6t10":22,"6t11":50,"6t12":27,"6t13":35,"6t14":19,"6t2":55,"6t3":26,"6t4":45,"6t5":21,"6t6":38,"6t7":23,"6t8":58,"6t9":26,"t1":38,"t2":38,"t3":61,"t4":27,"t5":66,"t6":10,"_":0},vdur=a=>{const s=(a||[]).reduce((n,i)=>n+(VL[i]||0),0);return s?" · "+mmss(s):""};
+// плеер поверх ролика: подписи на языке сайта. Урок 1 открыт в plr/1.js, платные — строка 100+урок листа «Уроки».
+// Нет строки, языка или темы — виден сам ролик.
+const PLC={},plang=()=>({0:"ru",1:"uz",2:"kk",4:"uzc"})[lb()],pload=n=>PLC[n]||(PLC[n]=(async()=>{const k="/nahv/p1/"+n,c=await caches.open(VC).catch(()=>0),h=c&&await c.match(k);if(h)return h.text();
+ let js="";if(n==1){const q=await fetch("../nahv/plr/1.js");if(!q.ok)throw 0;js=await q.text()}else{const r=await call({a:"lesson",n:W.n,t:W.t,id:100+n});if(r.e)throw 0;js=r.js}
+ if(js&&c)c.put(k,new Response(js));return js})().catch(()=>{delete PLC[n];return""}));
 const vmake=l=>{const b=document.createElement("div"),v=document.createElement("video"),q=c=>b.querySelector(c),go=["▶ Смотреть","▶ Ko‘rish","▶ Көру","▶ Watch","","▶ பார்க்க"];b.className="vx";
  b.innerHTML=`<button class="vb"></button><div class="vc"><button class="vp">▶</button><input type="range" min="0" max="1" step="any" value="0"><span></span><button class="vf">⛶</button></div>`;b.prepend(v);
  v.playsInline=true;v.setAttribute("controlslist","nodownload");v.oncontextmenu=e=>e.preventDefault();
  const cov=q(".vb"),r=q("input"),play=()=>v.play().catch(()=>show());let i=0,no=0,on=0; // i — кусок, no — номер запроса, on — в плеере настоящее видео
- let fr=0;const show=()=>{const d=on&&v.duration||0;r.max=d||1;if(!r.drag)r.value=d?v.ended?d:v.currentTime:0;r.style.setProperty("--p",d?r.value/d:0);cancelAnimationFrame(fr);if(d&&!v.paused&&b.isConnected)fr=requestAnimationFrame(show); // ползунок идёт плавно, а не рывками
+ let pl=null,plid="";const pdraw=()=>{if(!pl)return;const L_=plang(),ok=on&&L_&&pl.has(plid);pl.host.hidden=!ok;if(ok)try{pl.show(plid,L_,v.currentTime)}catch(e){console.warn(e);pl.host.remove();pl=null}};
+  const pset=id=>{plid=id;pdraw();if(!window.PLR)return;const n=vles(id);pload(n).then(js=>{if(!js||plid!=id)return;if(!pl||pl.n!=n){pl&&pl.host.remove();try{pl=window.PLR(js)}catch(e){console.warn(e);pl=null;return}pl.n=n;v.after(pl.host)}pdraw()})};
+  let fr=0;const show=()=>{pdraw();const d=on&&v.duration||0;r.max=d||1;if(!r.drag)r.value=d?v.ended?d:v.currentTime:0;r.style.setProperty("--p",d?r.value/d:0);cancelAnimationFrame(fr);if(d&&!v.paused&&b.isConnected)fr=requestAnimationFrame(show); // ползунок идёт плавно, а не рывками
   q(".vc>span").textContent=mmss(on?v.currentTime:0)+" / "+mmss(d);q(".vp").textContent=v.paused?"▶":"❚❚"};
  const text=x=>{cov.innerHTML=`<b>${mix(String((b.t||l).n[S.l]))}</b><span>${x||go[lg()]+vdur(b.list)}</span>`;cov.hidden=false};
  const mark=()=>app.querySelectorAll(".vch button").forEach(x=>x.classList.toggle("on",on&&x.dataset.x==b.list[i]));
  b.v=v;b.busy=()=>on&&!v.paused;b.set=t=>{const k=t?t.id:"";if(b.k!==k){b.k=k;b.t=t;b.list=t?[t.id]:vseq();i=on=0;no++;v.pause();text()}else if(!on&&!b.w)text();mark();show()};
  b.open=async(n,tap)=>{const my=++no,id=b.list[n];i=n;b.w=1;if(tap&&!on){v.src=HUSH;play()} // телефон разрешает звук только сразу по нажатию
   const w=setTimeout(()=>{if(my==no)text("…")},tap?0:300),x=await vload(id);clearTimeout(w);if(my!=no)return;b.w=0;if(x.e){on=0;text(ERR.net[S.l]);return}
-  if(!b.isConnected)return text();on=1;v.src=x.u;cov.hidden=true;show();play();mark();const y=b.list[n+1];if(y)setTimeout(()=>{if(my==no&&on)vload(y)},3000)}; // следующий кусок грузим заранее
+  if(!b.isConnected)return text();on=1;v.src=x.u;cov.hidden=true;pset(id);show();play();mark();const y=b.list[n+1];if(y)setTimeout(()=>{if(my==no&&on)vload(y)},3000)}; // следующий кусок грузим заранее
  cov.onclick=()=>b.w||b.open(i,1);const tog=()=>v.paused?play():v.pause();q(".vp").onclick=tog;
  let zz;const wake=()=>{b.classList.remove("idle");clearTimeout(zz);zz=setTimeout(()=>{if(!v.paused&&on&&!r.drag&&!b.querySelector(":focus-visible"))b.classList.add("idle")},2200)}; // кнопки сами прячутся, чтобы не закрывать видео
  b.onpointermove=e=>{if(e.pointerType=="mouse")wake()};b.addEventListener("focusin",wake);b.addEventListener("click",()=>setTimeout(wake));v.onclick=()=>{if(!b.classList.contains("idle"))tog()};
